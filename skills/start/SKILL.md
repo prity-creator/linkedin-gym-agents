@@ -1,6 +1,6 @@
 ---
 name: start
-description: 'Sets up the LinkedIn Gym agents for one member, then runs their day. Asks about their business, buyers, results, call times and writing style, and builds their card/second brain: one folder on their computer that every other gym agent reads. After set-up it says who to answer, who to follow up with and how many new messages to send. Use when someone says "start", "set me up", "make my card", "build my second brain", "use my card", "use my second brain", "add this to my second brain", "start my day", "what do I do today", "log this", "I sent these", "he replied", "how am I doing", "my numbers" or opens the gym for the first time.'
+description: 'Sets up the LinkedIn Gym agents for one member, then runs their day. Asks about their business, buyers, results, call times and writing style, and builds their card/second brain: one folder on their computer that every other gym agent reads. It also gets everything ready on Day 0 and looks at their competitors. After set-up it says who to answer, who to follow up with and how many new messages to send. Use when someone says "start", "set me up", "make my card", "build my second brain", "use my card", "use my second brain", "add this to my second brain", "get me ready", "finish my Day 0", "am I ready for Day 1", "find my competitors", "start my day", "what do I do today", "log this", "I sent these", "he replied", "how am I doing", "my numbers" or opens the gym for the first time.'
 ---
 
 # Start
@@ -8,24 +8,24 @@ description: 'Sets up the LinkedIn Gym agents for one member, then runs their da
 First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`. Then look for their `me.md`.
 - No `me.md`, or they ask to change something: do **Set up**.
 - `me.md` is there: do **Today**.
+- They say "get me ready", "finish my Day 0", "am I ready" or "find my competitors": read `${CLAUDE_SKILL_DIR}/day-0.md` and follow it.
 - They tell you what they sent or who replied: do **Log it**.
 - They say "use my card" or "use my second brain", with or without a job: read `me.md` and what fits, then do the job with the right agent below. No job? Say in 5 short lines who they are, who they help, their best result, their free thing and what's still empty.
 - They paste a card, a case study, a link, a price list or a file, or say "add this to my second brain": run `gym.py init` if there's no folder, save it in the right place (see the table in `rules.md`), and say where in one line. Ask only for what's empty and needed today.
 
-## Set up: build their card/second brain (about 10 minutes)
+## Set up: build their card/second brain (8 questions, about 20 minutes)
 Say: "I'll ask you a few short questions, one at a time. Say skip whenever you like. Your answers go in a folder on your own computer. That's your card, or your second brain. Claude reads it to help you, like anything you type here. Prity and the other members can't see it."
 
 1. Run `gym.py init`. It makes the folder, with a place for case studies, website, writing and files. If they already have one, use that one and ask only for what's empty.
 2. Ask in this order. Wait for each answer. If they answer only half, ask for the other half. Skip what they already told you.
    1. "What's your name, which city are you in, and is your LinkedIn free or Premium?" Work out the time zone yourself.
-   2. "What do people pay you for? Say it the way you'd tell a friend."
-   3. Read `${CLAUDE_SKILL_DIR}/../_shared/by-business.md` and find the closest row. Ask that row's first question, unless question 4 will answer it.
-   4. "Who paid you most happily? Tell me their job and their kind of business. No names needed." Then: "What did they complain about before you, and what's better now? A number if you have one." No clients yet? Follow "no results yet" in that file.
+   2. "What do people pay you for? Say it the way you'd tell a friend." Then read `${CLAUDE_SKILL_DIR}/../_shared/by-business.md` and find the closest row. Answer too thin? Ask that row's first question, unless question 4 will answer it.
+   3. "Who paid you most happily? Tell me their job and their kind of business. No names needed." No clients yet? Follow "no results yet" in that file.
+   4. "What did they complain about before you, and what's better now? A number if you have one."
    5. "What small, useful thing could you do for a stranger in 20 minutes?" Offer the example from their row.
    6. "Which days and hours can you take calls, how long is a call, and how should buyers reach you?"
    7. "Paste 2 or 3 messages or posts you wrote yourself." This is how the agents learn their style. If they have none, ask: "Do you write short and direct, warm and chatty, or more formal?"
    8. "What do you already have about your work? Your website, your LinkedIn page, case studies, reviews, a price list. Paste links or text, or drag the files in here. Nothing yet is fine."
-   9. "How many calls do you want to book in these 14 days?"
    Don't ask about price here. The offer agent does that. If they tell you, or it's in their price list, save it as private.
 3. Save everything in its place:
    - `me.md`: their card, with the template below.
@@ -35,9 +35,9 @@ Say: "I'll ask you a few short questions, one at a time. Say skip whenever you l
    - `writing/`: their messages and posts, exactly as pasted.
    - `files/`: copies of the files they gave you. Copy, never move. Read them, and put the facts in the right page.
    Two facts that don't match (a price on the website and another in the price list)? Show both and ask which one is right. Empty places are fine on day one.
-4. Show them 5 lines: who they are, who they help, their best result, their free thing, their goal. Ask: "Did I get anything wrong?" Fix it.
+4. Show them 4 lines: who they are, who they help, their best result, their free thing. Ask: "Did I get anything wrong?" Fix it. Then: "How many calls do you want to book in these 14 days?" Save it as their goal.
 5. Show the folder as a short list, with one plain line on what each part is for. Say: "Anything new you tell me goes in there. Got a case study or a link later? Say: add this to my second brain."
-6. End with: "You won't need to remember any commands. Just say what you want to do, or say 'start my day'." Then one next step. Before 4 January 2027: "Next, let's list 20 people who already know you. Say: warm list." From 4 January: "Next, let's find your one offer. Say: help me with my offer." Once, tell them they can also type /gym:warm-list or /gym:offer and press Enter.
+6. End with: "You won't need to remember any commands. Just say what you want to do, or say 'start my day'." Then one next step. Before 4 January 2027: "Next, let's look at your competitors. Say: find my competitors." That's Day 0, see `day-0.md`. From 4 January: "Next, let's find your one offer. Say: help me with my offer." Once, tell them they can also type / and look for gym.
 
 ```
 # My card
@@ -58,6 +58,7 @@ Say: "I'll ask you a few short questions, one at a time. Say skip whenever you l
 - Bonuses:
 - What I never promise:
 - My small free thing:
+- My 2 lead magnets (title and file):
 - Where my buyers answer me (LinkedIn, email, WhatsApp, phone):
 - Price (private, never in a message):
 - How I say the price (private):
@@ -75,7 +76,7 @@ Say: "I'll ask you a few short questions, one at a time. Say skip whenever you l
 ## Today
 1. Run `gym.py today`, then show it in this order, because this is how calls get booked: answers first, then people who went quiet, then new messages.
 2. Say the count for each, then do the first one with them: draft the replies with the `reply` agent, then follow-ups with `follow-up`, then new messages with `first-message`.
-3. New messages: during the challenge, 10 on Day 2, then 30 to 40 people a day from Day 3, no more than 28 of them new connection requests (5 on a new or quiet account). Before 4 January, don't push numbers: the warm list comes first, then the offer, the buyer and the profile if they want a head start. Messages wait until January. After the challenge, use the daily number in their goal, or 20. If the list has too few new people, offer `/gym:find-leads`.
+3. New messages: during the challenge, 10 on Day 2, then 30 to 40 people a day from Day 3, no more than 28 of them new connection requests (5 on a new or quiet account). Before 4 January, don't push numbers: the warm list comes first, then the offer, the buyer and the profile if they want a head start. Messages wait until January. If `gym.py ready` still shows something missing, offer to finish Day 0. After the challenge, use the daily number in their goal, or 20. If the list has too few new people, offer `/gym:find-leads`.
 4. From 4 January, something missing comes first: no offer line, `/gym:offer`. No `buyer.md`, `/gym:buyer`. If call times, the free thing or the samples are blank in `me.md`, ask for one of them now and save it.
 5. Calls come before everything else. A reminder is due: write it, with the time in the buyer's time zone and one useful thing the member will bring, and log `sent` when it's sent. A call is today: `call-prep`. It says "How did the call go?": ask, then `after-call`.
 
@@ -83,7 +84,7 @@ If today is on or before 17 January 2027, also say which day it is and what it i
 
 | Day | Date | For today | Agent |
 |---|---|---|---|
-| 0 | before Mon 4 | List 20 people who already know them | warm-list |
+| 0 | before Mon 4 | Get everything ready: card/second brain, competitors, case study page, 2 lead magnets, 20 people | this agent, `day-0.md` |
 | 1 | Mon 4 | One buyer and one offer | offer, then buyer. Can't pick a niche? niche first. No strong result yet? proof |
 | 2 | Tue 5 | Fix the profile, message 10 people they know | profile, warm-list |
 | 3 | Wed 6 | Send the first 30 | scripts, then first-message |
@@ -93,7 +94,7 @@ If today is on or before 17 January 2027, also say which day it is and what it i
 | 7 | Sun 10 | Find what is blocking calls | fix |
 | 8 | Mon 11 | 2 practice sales calls | practice-call, or call-prep if one is booked |
 | 9 | Tue 12 | Connect Claude to SalesRobot | campaign, then salesrobot every day. No SalesRobot? find-leads and first-message, 30 more by hand |
-| 10 | Wed 13 | Give them something useful | lead-magnet |
+| 10 | Wed 13 | Give them something useful: the 2 lead magnets from Day 0 | lead-magnet |
 | 11 | Thu 14 | Wake up every quiet chat | follow-up, and creative for the best 5 |
 | 12 | Fri 15 | A second type of buyer | buyer ("add a second buyer"), then campaign, or first-message by hand |
 | 13 | Sat 16 | Ask for the call | reply |
@@ -106,7 +107,8 @@ They never have to choose. Pick for them, open one at a time, and do the work in
 |---|---|
 | They serve everyone, or can't pick a niche | niche |
 | One offer that's easy to say yes to | offer |
-| Something to prove it works | proof |
+| Something to prove it works, or a case study page | proof |
+| To know who else their buyer could pick | this agent, `day-0.md` |
 | Who to message and why now | buyer |
 | A better profile | profile |
 | Quick first replies from people they know | warm-list |

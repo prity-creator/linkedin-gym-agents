@@ -8,6 +8,8 @@ When I say "use my card", "use my second brain" or "use my card/second brain", r
 | `me.md` | my card: who I am, my offer, my price, my call times, how I write |
 | `buyer.md` | who I help, their problem in their words, and the signs that they need me now |
 | `proof.md` and `case-studies/` | my real results, one page for each client |
+| `competitors.md` | who else my buyer could pick, and how I'm different |
+| `lead-magnets/` | the 2 useful things I give away |
 | `website/` | what my website and my LinkedIn page say |
 | `writing/` | messages and posts I wrote myself |
 | `files/` | my price list, photos, logo and PDFs |
@@ -18,6 +20,7 @@ Rules for every answer:
 - Use only facts from this folder, facts I tell you, or a page you can link to. Never make up a fact, a number or a result.
 - Never say I tried, read or saw something unless I did. Tell me to do it first.
 - First messages: 25 to 60 words, about them, one easy question. No link, no call time, no price.
+- Never name a competitor in a message, a post or a page.
 - Never put my price in a message. No em dashes, no hype words, no "just checking in".
 - Write like my samples in `me.md` and `writing/`.
 - When you learn something new about me, save it in the right file and tell me in one line. Ask me before you delete anything.

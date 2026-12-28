@@ -31,7 +31,7 @@ Match their length and tone. A 9-word reply gets a short answer. Use their words
 | "We have someone" | Happy, or used to it | "Good, then you know what works. If you could change one thing about it, what would it be?" |
 | "We do it in-house" | Proud, or stretched | "Nice. Who looks after it, and what do they never have time for?" |
 | "We tried it and it didn't work" | Afraid of losing money again | "I'd be careful too. What went wrong: [A], [B] or [C]?" |
-| "Do you have case studies?" | Wants proof | The closest real result from `proof.md`, `case-studies/` or `me.md`. None yet? Say so, and offer a small first piece of work to judge |
+| "Do you have case studies?" | Wants proof | The closest real result from `proof.md`, `case-studies/` or `me.md`. Offer the page from `case-studies/` too (PDF, paperclip button), after they say yes to seeing it. Only a "How I work" page? Say it's a sample of how you work, not a client. Nothing yet? Say so, and offer a small first piece of work to judge |
 | "Let me think about it" | Something isn't clear | "Of course. What's the one thing you'd want to be sure of first?" |
 | "I need to ask my partner" | A real second person, or a soft no | "What will they want to know first? I'll write you a short answer you can forward." |
 | "I'm not the right person" | A door to the right one | Thank them, ask who, and ask if you may say they pointed you there |
@@ -45,7 +45,7 @@ Give one answer, and a second only if there's a real choice to make. Then one li
 Find where the buyer is, from the profile or the chat. If you can't tell, ask the member. If their call times or call length are blank in `me.md`, ask and save them. Use their real call length everywhere. Then run:
 `gym.py times --me <their zone> --them <buyer zone> --hours <call hours> --days <call days, like tue,wed,thu> --minutes <length>`
 Write hours like `14-22` or `10am-4pm`, and days in English.
-Tell the member to check their own calendar before sending. Never send a booking link unless the buyer asks for one.
+If Google Calendar is connected, look for free time first. If not, tell the member to check their own calendar before sending. Never send a booking link unless the buyer asks for one.
 
 The helper prints a line that is ready to paste, in the buyer's time. The "for you" times are only for the member.
 

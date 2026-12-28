@@ -47,6 +47,8 @@ LinkedIn Gym
   case-studies/   one page for each client
   website/        what your website and LinkedIn page say
   writing/        messages and posts you wrote yourself
+  competitors.md  who else your buyer could pick, and how you're different
+  lead-magnets/   the small useful things you give away
   files/          price list, photos, PDFs
   CLAUDE.md       tells Claude to read all of this
 ```
@@ -82,15 +84,18 @@ You don't have to remember the commands. Say it in your own words and the right 
 | | `/gym:posts` | "Write a post" | Posts in your voice that warm up the people you message |
 | | `/gym:creative` | "Make them a mock-up" | A mock-up, a teardown, a video script or a meme for one buyer |
 
+**Getting ready before Day 1?** Say "set me up for the LinkedIn Gym", then "find my competitors", "make my case study page", "make my 2 lead magnets" and "warm list". At the end, ask "am I ready for Day 1?"
+
 Start with these, in this order: **start, niche (only if you can't pick), offer, buyer, profile, warm-list.** After that, say "start my day" and it picks for you.
 
 ## Good to know
 
 - **Nothing is sent without you.** You read every message, check the fact and send it yourself. If you use SalesRobot, a campaign starts only when you say "start".
-- **Your answers stay in a folder on your computer:** `LinkedIn Gym`, in your home folder. Claude reads them when you use an agent.
+- **Your answers stay in a folder on your computer:** `LinkedIn Gym`, usually in Documents. Claude reads them when you use an agent.
 - **It never asks for your LinkedIn password.** SalesRobot is optional. LinkedIn's rules don't allow automation tools, so using one is your choice and your risk.
 - **It doesn't make up facts or results.** If it can't find a real reason to write, it tells you.
 - **Finding leads is free with web search.** It can also use Treg or Apify if you have them. They can cost money, so it says the price first.
+- **It can use the tools you connected to Claude:** your calendar for free call times, your mail and Drive to find people and files, Firecrawl to read websites. It writes drafts only, and never sends an email.
 - It works in the language you write in.
 
 ## Update

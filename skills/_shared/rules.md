@@ -20,7 +20,8 @@ Everything is in one folder on their computer, called LinkedIn Gym. `me.md` is t
 |---|---|
 | `me.md` | their card: who they are, their offer line, real results, price, call times, how they write |
 | `buyer.md` | their one buyer, that buyer's problem, the signals, where to look |
-| `proof.md`, `case-studies/` | their results, and one page for each client |
+| `proof.md`, `case-studies/` | their results, and one page for each client. The page they can send is the PDF in there |
+| `competitors.md` | who else their buyer could pick, and how the member is different |
 | `website/`, `profile.md` | what their website and LinkedIn page say |
 | `writing/` | messages and posts they wrote themselves |
 | `files/` | price list, photos, logo, PDFs |
@@ -37,6 +38,15 @@ A `buyer.md` with no signs in it yet is only a start: treat it as missing, so th
 If `me.md` is missing, don't send them away. Ask only what you need for this job, save the answers to `me.md`, and carry on. At the end, tell them `/gym:start` finishes the set-up.
 If you can't save files (for example in a normal chat), ask them to paste what you need, and give the result as text.
 When you learn something new about them, save it in the right file and say so in one line. Never delete a line without asking.
+
+## Tools they connected
+On Day 0 they may connect Gmail, Google Calendar, Google Drive, Firecrawl and Treg. If a tool is there, use it to save them work. If it isn't, do the job without it, and don't send them off to set it up.
+- **Google Calendar:** before you offer call times, look for free time inside the hours on their card. Put a call in only after they say yes.
+- **Gmail:** look for people they already know, or the last mail with someone. Ask first, and say what you'll search for. You may make a draft. Never press send.
+- **Google Drive:** find their case studies, price list or notes. Ask which file, then save a copy of what matters in their folder.
+- **Firecrawl:** read a public website or search the web when the normal search isn't enough. Never for LinkedIn pages.
+- **Treg:** paid data. Always say the price first, and wait for a yes.
+Never change, delete, share or send anything in these tools unless they asked for exactly that. Never copy private mail into a message to someone else.
 
 ## The helper
 `gym.py` sits next to this file. It keeps the list of people, says who needs an answer, checks messages, works out call times and makes a page with copy buttons. Run it with `python3` (on Windows: `py` or `python`). It needs nothing installed. If Python is missing, do the same job by hand. Don't make them install it.

@@ -3,6 +3,7 @@
 
   gym.py init                                    make the card/second brain folder and the people list
   gym.py where                                   say which folder is used
+  gym.py ready                                   what is done for Day 0, and what is still missing
   gym.py add --name "Ana Diaz" --company Acme --role Founder --signal "hiring an editor" --how invite
   gym.py add --file leads/2027-01-06.csv         add many people (.csv or a messages .json), skips anyone already there
   gym.py log "Ana Diaz" sent                     sent, accepted, replied, answered, yes, booked, called, won, no, stop
@@ -121,7 +122,10 @@ def link_key(u):
 def same(a, b):
     if a["link"] and b["link"]:
         return link_key(a["link"]) == link_key(b["link"])
-    return (a["name"].lower(), a["company"].lower()) == (b["name"].lower(), b["company"].lower())
+    if a["name"].lower() != b["name"].lower():
+        return False
+    # one row may not know the company yet: the same name is then the same person, so nobody gets two first messages
+    return a["company"].lower() == b["company"].lower() or not a["company"] or not b["company"]
 
 
 def find(rows, name, company="", missing_ok=False):
@@ -150,7 +154,7 @@ def label(r):
 
 
 def cmd_init(a, d, today):
-    for x in ("case-studies", "website", "writing", "files", "messages", "leads"):
+    for x in ("case-studies", "website", "writing", "files", "messages", "leads", "lead-magnets"):
         (d / x).mkdir(parents=True, exist_ok=True)
     note = d / "CLAUDE.md"  # Claude reads this by itself whenever the folder is open
     if not note.exists():
@@ -162,6 +166,47 @@ def cmd_init(a, d, today):
 
 def cmd_where(a, d, today):
     print(f"{d}\n{'Card found.' if there(d / 'me.md') else 'No card here yet.'}")
+
+
+def filled(d, name):
+    """The lines of a file that say something: not a heading, not an empty label, not a placeholder."""
+    p = d / name
+    return said(p.read_text(encoding="utf-8-sig", errors="replace")) if there(p) else []
+
+
+def said(text):
+    lines = [x.strip().lstrip("-* ").strip() for x in text.splitlines()]
+    return [x for x in lines if x and x[0] not in "#`|" and not x.endswith(":") and not re.search(r":\s*(<.*>|\(empty.*\)|later|skip)\.?$", x, re.I)]
+
+
+def cmd_ready(a, d, today):
+    """Day 0 in one look. It counts what is really in the folder, not what was planned."""
+    me = filled(d, "me.md")
+    rivals = d / "competitors.md"
+    parts = re.split(r"^#{1,2} +", rivals.read_text(encoding="utf-8-sig", errors="replace"), flags=re.M)[1:] if there(rivals) else []
+    names = [x.splitlines()[0] for x in parts if not re.match(r"<|My competitors|What this means", x) and len(said("\n".join(x.splitlines()[1:]))) >= 4]
+
+    def pages(x):
+        """PDFs only, because a web page can't be sent on LinkedIn. Two versions of one page count once."""
+        files = [f for f in (d / x).glob("*") if f.is_file()] if there(d / x) else []
+        name = lambda f: re.sub(r"[-_ ](v?\d|draft|final|old|new|copy)$", "", f.stem.lower())
+        done = {name(f) for f in files if f.suffix.lower() == ".pdf" and f.stat().st_size > 3000}
+        return sorted(done), sorted({name(f) for f in files if f.suffix.lower() == ".html"} - done)
+
+    (page, page_web), (gifts, gifts_web) = pages("case-studies"), pages("lead-magnets")
+    web = lambda x: f". Not a PDF yet: {', '.join(x)}" if x else ""
+    known = [r for r in load(d) if not r["source"].startswith("http")]  # strangers from a lead list don't count
+    people = sum(1 for r in known if r["signal"])
+    blank = f", {len(known) - people} more need a line on how you know them" if len(known) > people else ""
+    steps = [("Card/second brain", len(me) >= 6, f"{len(me)} lines filled in", "set me up"),
+             ("Competitors", len(names) >= 3, f"{len(names)} saved, 3 is enough", "find my competitors"),
+             ("Case study page, or How I work page", bool(page), (", ".join(page) or "none yet") + web(page_web), "make my case study page"),
+             ("2 lead magnets", len(gifts) >= 2, f"{len(gifts)} saved" + (f": {', '.join(gifts)}" if gifts else "") + web(gifts_web), "make my 2 lead magnets"),
+             ("20 people who know you", people >= 20, f"{people} saved{blank}", "warm list")]
+    for name, ok, note, _ in steps:
+        print(f"{'DONE   ' if ok else 'MISSING'}  {name} ({note})")
+    todo = [s for s in steps if not s[1]]
+    print(f"{len(steps) - len(todo)} of {len(steps)} done. " + (f"Next, say: {todo[0][3]}" if todo else "Ready for Day 1."))
 
 
 def cmd_add(a, d, today):
@@ -571,7 +616,16 @@ def cmd_picture(a, d, today):
         pass
     if not out.exists():
         fail("The browser didn't make the file. " + by_hand)
-    print(out)
+    note = ""
+    if a.pdf:
+        raw = out.read_bytes()
+        box, count = re.search(rb"/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)", raw), len(re.findall(rb"/Type\s*/Page\b", raw))
+        if box and count:
+            w, h = (round(float(x) * 25.4 / 72) for x in box.groups())
+            note = f" ({count} page{'s' * (count > 1)}, {w} x {h} mm)"
+            if w > 160:
+                note += ". Too wide for a phone, the words will look tiny. Put @page{size:148mm 210mm;margin:0} in the page and make it again."
+    print(f"{out}{note}")
 
 
 def main():
@@ -587,6 +641,7 @@ def main():
     new = lambda n: sub.add_parser(n, parents=[base])
     new("init")
     new("where")
+    new("ready")
     p = new("add")
     for x in COLS[:6] + ["notes", "file"]:
         p.add_argument("--" + x)

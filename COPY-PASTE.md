@@ -40,6 +40,7 @@ What they get, the first win and the bonuses: (empty until then)
 My price (private, never in a message):
 My best real result:
 My small free thing:
+My 2 lead magnets (title and file): (empty until I make them)
 My call days, hours and length:
 How I write, with my 2 samples:
 
@@ -49,6 +50,7 @@ A folder called case-studies: one page for each client I told you about: the pro
 A folder called website: what my website and my LinkedIn page say, in short.
 A folder called writing: my messages and posts, exactly as I wrote them.
 A folder called files: copies of the files I gave you.
+Later I'll add competitors.md, warm-list.md and a folder called lead-magnets. Don't make them yet.
 CLAUDE.md: write this in it, word for word:
 
 This folder is my card/second brain. When I say "use my card", "use my second brain" or "use my card/second brain", read me.md first, then every file here that fits the job.
@@ -118,12 +120,12 @@ Look in my case-studies and website folders first, and skip what you know. Ask m
 Then write:
 1. One line for a chat, under 20 words: from [before] to [after] in [time]. Leave the time out if I don't know it.
 2. A 60-word story for when someone asks for case studies. End with "Is that close to what you're seeing?"
-3. A one-page case study: client type, problem, what I did, result, how it was measured.
+3. A case study page I can send: the result as the headline, the problem, before and after next to each other and big, what I did in 3 steps, how I know, and "Is that close to what you're seeing?" with my name. 1 or 2 small pages, 148 x 210 mm, big letters, easy to read on a phone. Save it as a PDF, or tell me how to print it to PDF.
 4. A 2-line message asking that client if I can quote them.
 
 Take out names unless I say I have permission. Take out any number I can't prove. Then save it in my folder: the line and the story in proof.md, the one-page case study in case-studies, and my best result in me.md. If you can't save files here, give me the new lines in one block.
 
-If I have no result yet, say it's fine. Plan one small free test I can finish in 48 hours, and write the message that offers it.
+If I have no result yet, say it's fine. Offer to make a "How I work" page: the problem I fix, my 3 steps, and one small sample that says "Sample, not a client", with no made-up names or numbers. Then plan one small free test I can finish in 48 hours, and write the message that offers it.
 ```
 
 ### Buyer
@@ -166,6 +168,8 @@ Put each one in its own block so I can copy it. Then ask me which headline I'd s
 ```
 Use my card/second brain. Help me find 20 people who already know me, and write to them.
 
+If my folder already has a warm-list.md, use that list and don't ask again. Is it my Day 0, or do I say "only names"? Then save the names, the companies and how we know each other as warm-list.md, and stop there. No messages yet.
+
 Ask me one at a time, and let me list names while I scroll through WhatsApp and email:
 - Who paid me in the last 3 years?
 - Who asked for a price and went quiet?
@@ -173,7 +177,7 @@ Ask me one at a time, and let me list names while I scroll through WhatsApp and 
 - Who did I work with, who now runs a team or a company?
 - Who sent me a client once?
 - Who always likes my posts?
-I can also give you my LinkedIn connections file. If I do, pick the people who fit my buyer.
+I can also give you my LinkedIn connections file. It only has names, links and dates, so show me the names in small groups and ask who I know.
 
 Rank them: 1 paid me or asked for a price, 2 worked with me, 3 connected but never spoke. Ask me for one real memory for each person in groups 1 and 2.
 
@@ -414,13 +418,15 @@ Turns something you know into a guide your buyer wants.
 ```
 Use my card/second brain. Help me turn one thing I know into something my buyer would save.
 
-Ask me: what question do buyers ask me most, and what do I tell them? Rough notes are fine.
+If my lead-magnets folder already has something, ask if we should make that one better first.
+
+Ask me: what question do buyers ask me most, and what do I tell them? Rough notes are fine. If nobody has asked yet, ask what people get wrong before they come to someone like me.
 
 Give me 3 ideas: a checklist, a score sheet, a calculator, a set of ready-to-use lines, or a before and after. Each title names my buyer or the result. Wait for me to pick.
 
 Then make it, under 500 words: the mistake most of them make, the fix in 3 to 7 steps they can do today, one real example of mine, and one line on how I can help. Mark anything you don't know with [ASK ME].
 
-Make it as one good-looking page I can save as a PDF: clear headings, lots of space, one colour, easy to read on a phone. Then tell me how to save it as a PDF, because LinkedIn can't send a web page.
+Make it easy to read on a phone: small pages, 148 x 210 mm, big letters, clear headings, one colour. Save it in lead-magnets as a PDF, because LinkedIn can't send a web page. If you can't make the PDF, tell me how to print it to PDF.
 
 Then write: the message that offers it (one real fact about them, then "Want me to send it?"), the message that goes with it after they say yes, a question for 2 days later, and one LinkedIn post that gives the best part away for free.
 ```
