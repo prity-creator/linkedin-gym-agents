@@ -2,27 +2,29 @@
 
 No Claude Code? Use these in the normal Claude app. Nothing to install.
 
-1. Paste **Start** into Claude and answer its questions. It gives you your card.
-2. Save the card. Best place: a Claude Project called "LinkedIn Gym", in its instructions. Then every chat in that project knows you. When an agent gives you a new card, put it in place of the old one.
-3. Paste any other agent when you need it. In a chat outside the project, paste your card first.
+1. Paste **Start** into Claude and answer its 7 questions. It gives you your card.
+2. Save the card once. Go to claude.ai/projects and make a project called "LinkedIn Gym". Press "Set project instructions", paste your card there, and save.
+3. From now on, open that project first, start a new chat in it, and paste any other agent. Claude already knows you. When an agent gives you a new card, put it in place of the old one.
+
+Not using a project? Then paste your card at the start of the chat.
 
 ## Set up
 
 ### Start
 Makes your card, so no agent has to ask you twice.
 ```
-Be my set-up coach. Ask me these one at a time, and wait for each answer:
+Be my set-up coach. Ask me these one at a time, and wait for each answer. If I answer only half, ask for the other half:
 1. What's your name, which city are you in, and is your LinkedIn free or Premium?
 2. What do people pay you for, and how much? Say it like you'd tell a friend. The price stays private.
-3. Who paid you most happily, and what kind of business do they run?
-4. What changed for them? A number if you have one.
+3. Who paid you most happily? Tell me their job and their kind of business. No names needed.
+4. What did they complain about before you, and what's better now? A number if you have one. None yet is fine.
 5. What small, useful thing could you do for a stranger in 20 minutes?
 6. Which days and hours can you take calls, and how long is a call?
 7. Paste 2 messages you wrote yourself, so you can learn my style. If I have none, ask: short and direct, warm, or formal?
 
-Then fill in this card and give it back in one block I can copy:
+If I don't know an answer, write "later" and go on. Work out my time zone from my city. Then fill in this card. Put the card and the rules together in one box, so I can copy it with one click:
 
-MY CARD
+MY CARD (when I say "use my card", I mean this)
 Name, city, time zone:
 LinkedIn (free or Premium), and how buyers can reach me:
 What people pay me for:
@@ -44,6 +46,8 @@ RULES FOR EVERY ANSWER
 - First messages: 25 to 60 words, about them, one easy question. No link, no call, no price.
 - Never put my price in a message. No em dashes, no hype words, no "just checking in".
 - Write like my samples.
+
+After the card, tell me in 4 short lines how to save it: press Copy on the box. Open claude.ai/projects and make a project called "LinkedIn Gym". Press "Set project instructions", paste, and save. Then start every LinkedIn chat inside that project.
 ```
 
 ### Niche
@@ -178,23 +182,25 @@ Show a table with the best first, and say how many you checked.
 ```
 
 ### Scripts
-Your outreach messages, built on the 8 scripts that led to booked calls.
+Your outreach messages, built on 8 scripts from Prity's real campaigns.
 ```
 Use my card. Write my outreach scripts for one group of buyers.
 
-These 8 openers led to booked calls in about 300 real chats. Pick the 2 that fit me best and say why in one line each:
-1. The idea gift: "Hey [name].. had a look at [company] and got an idea for [what they want]. [The idea in 1 or 2 lines.] [Why it would work.] Want me to make a quick version so you can see it?"
-2. The small present: "Hey [name].. I made something small for [company]: [what, with a number]. [Why it matters this week.] No call needed. Want it?"
-3. The honest question: "Hey [name].. I'm trying to learn how [kind of company] in [place] deal with [problem]. Is that on your desk, or does someone else get that headache?"
-4. What I noticed: "Hey [name].. saw [company] just [fact]. Congrats! That usually means [small annoying thing]. Is that you this week, or are you already on top of it?"
-5. We've met before: "Hey [name].. it's been a while! Last time we spoke, you were [doing this]. I've been helping [kind of client] with [thing], and you popped into my head. How did that go in the end?"
-6. The easy no: "Hey [name].. saw you're looking for [a role or helper]. Still looking? Yes or no, both are fine: would you be open to [my way] for that?"
-7. Normal first, joke second: the invite says something normal about their post. After they accept: "Hey [name].. I know [their news, turned into a small funny problem]. Am I right?"
-8. Never said hello: "Hey [name].. we've been connected for ages and never said hello, which is on me. What's harder at [company] right now: [A] or [B]?"
+These 8 openers come from Prity's real campaigns. Pick the 2 that fit me best and say why in one line each:
+1. The mock-up: "Hey [name].. had a look at [company] and had an idea for getting you more [clients they want]. Find [these people] who just [did this], and offer them [a small free thing]. If one says "yeah, send it over", [why they need you now]. Want me to mock it up for you, with [what's inside]?"
+2. The 2 or 3 people: "Hey [name].. saw you went from [old job] to starting [company], all about [what they focus on]. If I could connect you with 2 or 3 [their buyers] looking for [what they sell], would you be open to a short chat?"
+3. Already made for you: "Hey [name].. saw [company] [what they do, or what just happened], so I thought this might help. I made you [what it is, with a number]. If [what they want] matters right now, want the link?"
+4. Would that be a win? "Hey [name].. saw [company] just [fact]. Congrats! That usually means [the small problem that comes with it]. If I helped you [fix it, in plain words], would that be a win for you?"
+5. We've met before: "Hey [name].. it's been a while! Last time we spoke, you were [what they were doing]. I just helped [kind of client] [true result], and you popped into my head. Want to see how we did it?"
+6. The 3 day offer: "Hey [name].. [the thing you saw, in one line]. If I helped you [small clear result] in the next 3 days, would you want to hear more about it?"
+7. Still looking? "Hey [name].. saw you're looking for [a role, a tool, a helper]. Still looking? If so, any chance you'd be open to [your way of doing it], or no?"
+8. The honest question: "Hey [name].. I help [kind of company] with [problem], and I'm trying to learn how people in [place] do it today. Do you look after that, or is it someone else on your team?"
 
-For each of the 2, write: the invite note under 200 characters (skip it if I have free LinkedIn), the first message (25 to 60 words), the next one for day 3 to 5 ("so I'm guessing [the idea] wouldn't work for [company]? Or is [goal] just not a priority right now?"), a new idea for day 7, a kind last one, and what to say after yes, with two times.
+Check these before you pick. 1: if my work isn't finding clients, keep the shape: my idea for them, why it works, then "Want me to mock it up for you?" 2: only if I can really introduce those people today. If I still have to find them, write "If I could help you find 2 or 3..". 3: only something I can make before I send it, and a number only if I counted it. 4: "Congrats!" only for good news, and if the problem is a guess, write "I'm guessing". 5: no result yet? End with "How did that go in the end?" 6: only something I can finish in 3 days.
 
-Fill in the blanks for 2 examples so I hear how it sounds. Like a friendly text to someone I respect: short lines, proper spelling, words a 10-year-old knows. One small joke only if it's true and it fits. Write like my samples. Never pretend: no fake referral, no buyers who don't exist, no "I read your post" if I didn't.
+For each of the 2, write: the invite note under 200 characters (on free LinkedIn, tell me to connect with no note, and send the first message after they accept), the first message (25 to 60 words), the next one for day 3 to 5 ("so I'm guessing [the idea] wouldn't work for [company]? Or is [goal] just not a priority right now?"), a new idea for day 7 from what's on my card, a kind last one, and what to say after yes: one question first, then two times in their time zone, inside my call hours.
+
+Fill in the blanks for 2 examples so I hear how it sounds, and mark them MADE UP. Like a friendly text to someone I respect: short lines, proper spelling, words a 10-year-old knows. One small joke only if it's true and it fits. Write like my samples. Never pretend: no fake referral, no buyers who don't exist, no "I read your post" if I didn't.
 
 Then tell me how to test them: 25 people each, same kind of people, same days.
 ```

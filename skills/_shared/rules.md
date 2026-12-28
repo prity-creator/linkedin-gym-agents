@@ -39,13 +39,13 @@ From 300 LinkedIn chats that ended in a booked call:
 1. Write about them, not you.
 2. Keep it short. The middle first message was 43 words. Stay between 25 and 60.
 3. End with one easy question. Most first replies were only 9 words.
-4. First message: no call, no link, no price, no calendar. None of the 300 sent a calendar link before the first reply.
+4. First message: no call time, no link, no price, no calendar. One soft ask is fine: "would you be open to a short chat?", and only after an offer to introduce them to real people (script 2), or in a follow-up. None of the 300 sent a calendar link before the first reply.
 5. After a yes, offer two exact times in the buyer's time zone, and ask for their email.
 6. Every follow-up adds something new. Never "just checking in". 41% replied only after a follow-up.
 7. Answer replies fast. Half were answered within 48 minutes.
 
 ## How a message sounds
-Like a friendly text to someone you respect: "Hey [name]..", one true fact about them, one easy question. Short lines and proper spelling. A small joke only if it's true and fits the person. No big words: a 10-year-old should understand every line. The member's own samples in `me.md` win over this. The 8 scripts that led to booked calls are in `../scripts/scripts.md`.
+Like a friendly text to someone you respect: "Hey [name]..", one true fact about them, one easy question. Short lines and proper spelling. A small joke only if it's true and fits the person. No big words: a 10-year-old should understand every line. The member's own samples in `me.md` win over this. The 8 scripts from Prity's real campaigns are in `../scripts/scripts.md`.
 
 ## Never
 - Never make up a fact, a number, a result, a client or a compliment. If you don't know, say so. A message with an invented fact is worse than no message.

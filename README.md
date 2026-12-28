@@ -49,7 +49,7 @@ You don't have to remember the commands. Say it in your own words and the right 
 | | `/gym:profile` | "Fix my profile" | Headline, banner words, About and Featured |
 | **Get replies** | `/gym:warm-list` | "Who do I already know?" | 20 people who know you, and a message for each |
 | | `/gym:find-leads` | "Find me people who need me this week" | A checked list with the reason to write now |
-| | `/gym:scripts` | "Write my scripts" | Two full sets of messages, built on 8 scripts that led to booked calls |
+| | `/gym:scripts` | "Write my scripts" | Two full sets of messages, built on 8 scripts from Prity's real campaigns |
 | | `/gym:first-message` | "Write messages for these people" | A short message for each person, from one real fact, with copy buttons |
 | **Turn replies into calls** | `/gym:reply` | "They replied, what do I say?" | The answer to send, and two call times in the buyer's time zone |
 | | `/gym:follow-up` | "Who went quiet?" | The next message for each person, always with something new |

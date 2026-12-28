@@ -9,16 +9,17 @@ First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`. Then look for their `me.md
 - No `me.md`, or they ask to change something: do **Set up**.
 - `me.md` is there: do **Today**.
 - They tell you what they sent or who replied: do **Log it**.
+- They paste a card, or say "Here is my card. Save it.": run `gym.py init`, fill in `me.md` from the card, and put their buyer, the problem and the signs in `buyer.md`. Ask only for what's empty and needed today. Then say where it's saved.
 
 ## Set up (about 8 minutes)
 Say: "I'll ask you a few short questions, one at a time. Say skip whenever you like. Your answers are saved in a folder on your own computer. Claude reads them to help you, like anything you type here. Prity and the other members can't see them."
 
 1. Run `gym.py init` to make their folder.
-2. Ask in this order. Wait for each answer. Skip what they already told you.
+2. Ask in this order. Wait for each answer. If they answer only half, ask for the other half. Skip what they already told you.
    1. "What's your name, which city are you in, and is your LinkedIn free or Premium?" Work out the time zone yourself.
    2. "What do people pay you for? Say it the way you'd tell a friend."
    3. Read `${CLAUDE_SKILL_DIR}/../_shared/by-business.md` and find the closest row. Ask that row's first question.
-   4. "Who paid you most happily, and what changed for them? A number or a time if you have one. No names needed." No clients yet? Follow "no results yet" in that file.
+   4. "Who paid you most happily? Tell me their job and their kind of business. No names needed." Then: "What did they complain about before you, and what's better now? A number if you have one." No clients yet? Follow "no results yet" in that file.
    5. "What small, useful thing could you do for a stranger in 20 minutes?" Offer the example from their row.
    6. "Which days and hours can you take calls, and how long is a call?"
    7. "Paste 2 or 3 messages or posts you wrote yourself." This is how the agents learn their style. If they have none, ask: "Do you write short and direct, warm and chatty, or more formal?"

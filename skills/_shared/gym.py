@@ -380,7 +380,7 @@ def problems(text, kind):
     if kind != "reply":
         if LINK.search(t):
             out.append("has a link")
-        if CALL.search(re.sub(r"(no rush on|instead of|no need for) a call", "", t, flags=re.I)):
+        if CALL.search(re.sub(r"(no rush on|instead of|no need for) a call|would you be open to a (short |quick )?(chat|conversation)\?", "", t, flags=re.I)):
             out.append("asks for a call or names a time too early")
     if kind in ("first", "note") and len(ME.findall(t)) > 2 * len(YOU.findall(t)):
         out.append("talks about you more than about them")
