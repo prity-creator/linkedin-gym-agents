@@ -1,12 +1,17 @@
 {
   "name": "linkedin-gym",
-  "owner": { "name": "Prity Kar", "url": "https://github.com/prity-creator" },
-  "metadata": { "description": "Agents for the Ultimate 14-Day LinkedIn Gym Challenge by Prity Kar." },
+  "owner": {
+    "name": "Prity Kar",
+    "url": "https://github.com/prity-creator"
+  },
+  "metadata": {
+    "description": "Agents for the Ultimate 14-Day LinkedIn Gym Challenge by Prity Kar."
+  },
   "plugins": [
     {
       "name": "gym",
       "source": "./",
-      "description": "Set-up, offer, profile, buyer, first messages, replies, follow-ups, sales-call practice and lead finding."
+      "description": "18 agents for the LinkedIn Gym: offer, proof, buyer, profile, warm list, leads, messages, replies, follow-ups, call prep, practice calls, proposals, campaigns, lead magnets, posts and mock-ups. They ask about your business first, then work for it."
     }
   ]
 }

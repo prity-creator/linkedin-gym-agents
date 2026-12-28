@@ -1,9 +1,11 @@
 # LinkedIn Gym agents
 
-9 agents for Claude Code that help you go from "I do everything" to booked calls on LinkedIn.
+18 agents that help you go from "I do everything" to booked calls on LinkedIn.
 Made by Prity Kar for the Ultimate 14-Day LinkedIn Gym Challenge.
 
 They ask you about your business first. Then every agent works for **your** offer, **your** buyers and **your** way of writing.
+
+**No Claude Code?** Every agent also has a copy-paste version for the normal Claude app: see [COPY-PASTE.md](COPY-PASTE.md).
 
 ## Install (2 minutes)
 
@@ -37,25 +39,34 @@ claude plugin install gym@linkedin-gym
 
 You don't have to remember the commands. Say it in your own words and the right agent opens.
 
-| Type this | Or say | What you get |
-|---|---|---|
-| `/gym:start` | "Set me up", "Start my day" | Set-up once. After that: who to answer, who to follow up with, how many new messages |
-| `/gym:offer` | "Help me with my offer" | One buyer, one offer line, and a price you can say out loud |
-| `/gym:buyer` | "Who should I message?" | Your buyer, 3 signs they need help now, and the searches to find them |
-| `/gym:profile` | "Fix my profile" | Headline, banner words, About and Featured |
-| `/gym:first-message` | "Write messages for these people" | A short message for each person, from one real fact, with copy buttons |
-| `/gym:reply` | "They replied, what do I say?" | The answer to send, and two call times in the buyer's time zone |
-| `/gym:follow-up` | "Who went quiet?" | The next message for each person, always with something new |
-| `/gym:practice-call` | "Play the buyer" | A practice sales call, a score, and your weakest line made better |
-| `/gym:find-leads` | "Find me people who need me this week" | A checked list with the reason to write now |
+| | Type this | Or say | What you get |
+|---|---|---|---|
+| **Set up** | `/gym:start` | "Set me up", "Start my day" | Set-up once. After that: who to answer, who to follow up with, how many new messages |
+| | `/gym:offer` | "Help me with my offer" | One buyer, one offer that's easy to say yes to, and a price you can say out loud |
+| | `/gym:proof` | "I have no case study" | One line, a short story and a case study. No results yet? The fastest honest way to earn one |
+| | `/gym:buyer` | "Who should I message?" | Your buyer, 3 signs they need help now, and the searches to find them |
+| | `/gym:profile` | "Fix my profile" | Headline, banner words, About and Featured |
+| **Get replies** | `/gym:warm-list` | "Who do I already know?" | 20 people who know you, and a message for each |
+| | `/gym:find-leads` | "Find me people who need me this week" | A checked list with the reason to write now |
+| | `/gym:first-message` | "Write messages for these people" | A short message for each person, from one real fact, with copy buttons |
+| **Turn replies into calls** | `/gym:reply` | "They replied, what do I say?" | The answer to send, and two call times in the buyer's time zone |
+| | `/gym:follow-up` | "Who went quiet?" | The next message for each person, always with something new |
+| | `/gym:fix` | "It isn't working" | The one thing blocking your calls, fixed in the same chat |
+| **Win the call** | `/gym:call-prep` | "I have a call tomorrow" | One screen: who they are, what to ask, the likely worry, your price line |
+| | `/gym:practice-call` | "Play the buyer" | A practice sales call, a score, and your weakest line made better |
+| | `/gym:after-call` | "I just had a call" | The recap, a one-page proposal and the follow-ups |
+| **Do more** | `/gym:campaign` | "Set up my SalesRobot campaign" | Your best message, sent inside safe limits. Nothing starts without your yes |
+| | `/gym:lead-magnet` | "Make a guide for my buyer" | A finished one-page guide, and the messages that offer it |
+| | `/gym:posts` | "Write a post" | Posts in your voice that warm up the people you message |
+| | `/gym:creative` | "Make them a mock-up" | A mock-up, a teardown, a video script or a meme for one buyer |
 
-Start with these, in this order: **start, offer, buyer, profile, first-message.**
+Start with these, in this order: **start, offer, buyer, profile, warm-list.** After that, say "start my day" and it picks for you.
 
 ## Good to know
 
-- **Nothing is sent for you.** You read every message, check the fact and send it yourself.
+- **Nothing is sent without you.** You read every message, check the fact and send it yourself. If you use SalesRobot, a campaign starts only when you say "start".
 - **Your answers stay in a folder on your computer:** `LinkedIn Gym`, in your home folder. Claude reads them when you use an agent.
-- **It never asks for your LinkedIn password** and never uses a tool that needs your LinkedIn login.
+- **It never asks for your LinkedIn password.** SalesRobot is optional. LinkedIn's rules don't allow automation tools, so using one is your choice and your risk.
 - **It doesn't make up facts or results.** If it can't find a real reason to write, it tells you.
 - **Finding leads is free with web search.** It can also use Treg or Apify if you have them. They can cost money, so it says the price first.
 - It works in the language you write in.

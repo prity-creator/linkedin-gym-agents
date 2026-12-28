@@ -35,6 +35,7 @@ If you can search the web, run signal 2 yourself and find 3 real companies that 
 # My buyer
 - Who: <role> at <type of company>, <size>, <countries>
 - Who signs:
+- Language to write in:
 - Their problem, in their words:
 - What it costs them:
 - What they hate about the usual fix:

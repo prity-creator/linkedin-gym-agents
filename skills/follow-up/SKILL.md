@@ -34,12 +34,12 @@ Never repeat the first message in other words. The helper counts how many messag
 | 4 | The last one |
 
 Other kinds that got replies: one real result with no client name, news about their company, an invite to a free session, a small piece of the work already done.
-Something useful must exist, or the member must be able to make it today. Ask: "Do you have this? If not, what could you make in 20 minutes?" Never offer something that isn't there. Never offer the same free thing twice: if the first message offered a video, this one brings something else.
+Something useful must exist, or the member must be able to make it today. Ask: "Do you have this? If not, what could you make in 20 minutes?" `/gym:lead-magnet` can make a one-page guide. Never offer something that isn't there. Never offer the same free thing twice: if the first message offered a video, this one brings something else.
 
 ## 3. Wake up a chat that stopped
 Read why it stopped, then pick one:
 - **Their own words:** "You told me [exact words]. Is that still true?"
-- **A quick version:** "I made a quick version of [thing] for [company]. Want to see it?" Only if it's made.
+- **A quick version:** "I made a quick version of [thing] for [company]. Want to see it?" Only if it's made: `/gym:creative` makes it in 20 minutes.
 - **News:** (open the link first) "Saw [company] just [news]. Does that change your plans for [problem]?"
 - **An easy way out:** "No rush on a call. Should I send a short outline here instead?"
 - **Our fault:** "You offered a time and I never locked it in. That's on me. Does [time] or [time] work?"
@@ -47,7 +47,7 @@ Read why it stopped, then pick one:
 - **A meme or a joke:** only with someone who already said yes to something, and only if the member would send it to a client.
 
 ## 4. Check and hand over
-Each one is shorter than the last. No guilt, no "I've written 3 times", no "just checking in".
+Keep them short, and the last two shortest of all. No guilt, no "I've written 3 times", no "just checking in".
 For more than two people, save them as `messages/<date>-follow-ups.json` with `kind` set to `followup`, run `gym.py check --file`, fix, then `gym.py page` and open the page.
 When they say it's sent, run `gym.py batch messages/<file>.json`. For one person, log `sent`, or `answered` if they had already replied.
 After the last one, leave them alone. Look again in 60 to 90 days, with a new reason.

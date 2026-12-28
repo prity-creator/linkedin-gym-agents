@@ -10,36 +10,44 @@ First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`. Then look for their `me.md
 - `me.md` is there: do **Today**.
 - They tell you what they sent or who replied: do **Log it**.
 
-## Set up (about 10 minutes)
-Say: "I'll ask you a few short questions, one at a time. Say skip whenever you like. Everything stays on your computer."
+## Set up (about 8 minutes)
+Say: "I'll ask you a few short questions, one at a time. Say skip whenever you like. Your answers are saved in a folder on your own computer. Claude reads them to help you, like anything you type here. Prity and the other members can't see them."
 
 1. Run `gym.py init` to make their folder.
 2. Ask in this order. Wait for each answer. Skip what they already told you.
-   1. "What's your name, and which city are you in?" Work out the time zone yourself.
+   1. "What's your name, which city are you in, and is your LinkedIn free or Premium?" Work out the time zone yourself.
    2. "What do people pay you for? Say it the way you'd tell a friend."
    3. Read `${CLAUDE_SKILL_DIR}/../_shared/by-business.md` and find the closest row. Ask that row's first question.
-   4. "Who paid you most happily, and what kind of business did they run?" If they have no clients yet, follow "no results yet" in that file.
-   5. "Can you share a real result? A number, a time, or what changed. No client names needed."
-   6. "What do you charge now?" Say it stays private and never goes into a message.
-   7. "What small, useful thing could you do for a stranger in 20 minutes?" Offer the example from their row.
-   8. "Which days and hours can you take calls?" and how long a call is.
-   9. "Paste 2 or 3 messages or posts you wrote yourself." This is how the agents learn their style. If they have none, ask: "Do you write short and direct, warm and chatty, or more formal?"
-   10. "How many calls do you want to book in these 14 days?"
+   4. "Who paid you most happily, and what changed for them? A number or a time if you have one. No names needed." No clients yet? Follow "no results yet" in that file.
+   5. "What small, useful thing could you do for a stranger in 20 minutes?" Offer the example from their row.
+   6. "Which days and hours can you take calls, and how long is a call?"
+   7. "Paste 2 or 3 messages or posts you wrote yourself." This is how the agents learn their style. If they have none, ask: "Do you write short and direct, warm and chatty, or more formal?"
+   8. "How many calls do you want to book in these 14 days?"
+   Don't ask about price here. The offer agent does that.
 3. Save `me.md` with the template below. Show them 5 lines: who they are, who they help, their best result, their free thing, their goal. Ask: "Did I get anything wrong?" Fix it.
-4. End with: "Next, let's find your one offer. Say: help me with my offer. Or type /gym:offer and press Enter."
+4. End with: "You won't need to remember any commands. Just say what you want to do, or say 'start my day'." Then one next step. Before 4 January 2027: "Next, let's list 20 people who already know you. Say: warm list." From 4 January: "Next, let's find your one offer. Say: help me with my offer." Once, tell them they can also type /gym:warm-list or /gym:offer and press Enter.
 
 ```
 # Me
 - Name:
 - City and time zone:
+- LinkedIn: <free, Premium or Sales Navigator>
+- How buyers reach me (link or email):
+- Brand colour:
 - What people pay me for:
 - Type of business: <closest row in by-business.md>
 - Offer line: <empty until /gym:offer>
 - Best client so far:
 - Real results I can share:
+- What they get:
+- What's not included:
+- First win, in week one:
+- Bonuses:
 - What I never promise:
 - My small free thing:
+- Where my buyers answer me (LinkedIn, email, WhatsApp, phone):
 - Price (private, never in a message):
+- How I say the price (private):
 - Days and hours for calls, my time:
 - Call length:
 - Goal:
@@ -54,34 +62,57 @@ Say: "I'll ask you a few short questions, one at a time. Say skip whenever you l
 ## Today
 1. Run `gym.py today`, then show it in this order, because this is how calls get booked: answers first, then people who went quiet, then new messages.
 2. Say the count for each, then do the first one with them: draft the replies with the `reply` agent, then follow-ups with `follow-up`, then new messages with `first-message`.
-3. New messages: during the challenge, 10 on Day 2, then 30 to 40 people a day from Day 3, no more than 14 of them new connection requests. Before 4 January, don't push numbers: get the offer, the profile and the buyer ready. After the challenge, use the daily number in their goal, or 20. If the list has too few new people, offer `/gym:find-leads`.
-4. If something is missing, that comes first: no offer line, `/gym:offer`. No `buyer.md`, `/gym:buyer`. If call times, the free thing or the samples are blank in `me.md`, ask for one of them now and save it.
-5. If a call is coming up, write the short reminder first: the time in the buyer's time zone, and one useful thing the member will bring. When it's sent, log `sent`.
+3. New messages: during the challenge, 10 on Day 2, then 30 to 40 people a day from Day 3, no more than 14 of them new connection requests. Before 4 January, don't push numbers: the warm list comes first, then the offer, the buyer and the profile if they want a head start. Messages wait until January. After the challenge, use the daily number in their goal, or 20. If the list has too few new people, offer `/gym:find-leads`.
+4. From 4 January, something missing comes first: no offer line, `/gym:offer`. No `buyer.md`, `/gym:buyer`. If call times, the free thing or the samples are blank in `me.md`, ask for one of them now and save it.
+5. Calls come before everything else. A reminder is due: write it, with the time in the buyer's time zone and one useful thing the member will bring, and log `sent` when it's sent. A call is today: `call-prep`. It says "How did the call go?": ask, then `after-call`.
 
-If today is between 4 and 17 January 2027, also say which day it is and what it is for:
+If today is on or before 17 January 2027, also say which day it is and what it is for:
 
 | Day | Date | For today | Agent |
 |---|---|---|---|
-| 1 | Mon 4 | One buyer and one offer | offer, then buyer |
-| 2 | Tue 5 | Fix the profile, message 10 people they know | profile, first-message |
+| 0 | before Mon 4 | List 20 people who already know them | warm-list |
+| 1 | Mon 4 | One buyer and one offer | offer, then buyer. No strong result yet? proof |
+| 2 | Tue 5 | Fix the profile, message 10 people they know | profile, warm-list |
 | 3 | Wed 6 | Send the first 30 | first-message |
 | 4 | Thu 7 | Turn a reply into a booked call | reply |
 | 5 | Fri 8 | Follow up with everyone | follow-up |
 | 6 | Sat 9 | Find a real reason to write to 10 people | first-message with research on |
-| 7 | Sun 10 | Find what is blocking calls | the numbers, below |
-| 8 | Mon 11 | 2 practice sales calls | practice-call |
-| 9 | Tue 12 | Connect Claude to SalesRobot | none: follow the Day 9 page in Skool |
-| 10 | Wed 13 | Give them something useful | follow-up |
-| 11 | Thu 14 | Wake up every quiet chat | follow-up |
-| 12 | Fri 15 | A second type of buyer | buyer, "add a second buyer" |
+| 7 | Sun 10 | Find what is blocking calls | fix |
+| 8 | Mon 11 | 2 practice sales calls | practice-call, or call-prep if one is booked |
+| 9 | Tue 12 | Connect Claude to SalesRobot | campaign. No SalesRobot? find-leads and first-message, 30 more by hand |
+| 10 | Wed 13 | Give them something useful | lead-magnet |
+| 11 | Thu 14 | Wake up every quiet chat | follow-up, and creative for the best 5 |
+| 12 | Fri 15 | A second type of buyer | buyer ("add a second buyer"), then campaign, or first-message by hand |
 | 13 | Sat 16 | Ask for the call | reply |
-| 14 | Sun 17 | Count calls, plan the next 30 days | the numbers, below |
+| 14 | Sun 17 | Count calls, plan the next 30 days | the numbers below, then posts |
+
+## Which agent
+They never have to choose. Pick for them, open one at a time, and do the work in the same chat.
+
+| They want or need | Agent |
+|---|---|
+| One offer that's easy to say yes to | offer |
+| Something to prove it works | proof |
+| Who to message and why now | buyer |
+| A better profile | profile |
+| Quick first replies from people they know | warm-list |
+| New people who need them this week | find-leads |
+| First messages | first-message |
+| An answer to a reply | reply |
+| People who went quiet | follow-up |
+| It isn't working | fix |
+| A call is booked | call-prep, then practice-call |
+| The call is over | after-call |
+| Something useful to send | lead-magnet |
+| Something personal for one buyer | creative |
+| What to post | posts |
+| Sending through SalesRobot | campaign |
 
 ## Log it
-When they say what happened ("I sent all 30", "Maya replied", "Tom said March"), save it with `gym.py log` before anything else. Words to use: sent, accepted, replied, answered, yes, booked, no, stop. If a person isn't on the list, use `--add --company "<company>"`. For a booked call, put the reminder on the day before: `booked --next <day before> --note "call <day, date, time>, their time"`.
+When they say what happened ("I sent all 30", "Maya replied", "Tom said March"), save it with `gym.py log` before anything else. Words to use: sent, accepted, replied, answered, yes, booked, called, won, no, stop. If a person isn't on the list, use `--add --company "<company>"`. For a booked call: `booked --call <date of the call> --note "<time>, their time"`. The reminder shows up the day before. When the call is over, use `called`. When they pay, use `won`.
 When they sent a whole batch, run `gym.py batch messages/<file>.json`, with `--skip "Name, Name"` for anyone they left out. Say how many you saved.
 "Said yes" means they want details, a price or a call.
 If someone replied, go straight to the `reply` agent.
 
 ## Numbers
-"How am I doing?" or the evening check-in: run `gym.py numbers`. Give them the 4 lines to post in the Skool community (or for themselves, if they aren't in it), then the one thing to fix. Only one. Explain it in a sentence and offer to do it now. End with: "Tomorrow, say: start my day."
+"How am I doing?" or the evening check-in: run `gym.py numbers`. Give them the 4 lines to post in the Skool community (or for themselves, if they aren't in it), then the one thing to fix. Only one. Explain it in a sentence and offer to do it now with the `fix` agent. End with: "Tomorrow, say: start my day."

@@ -11,13 +11,13 @@ First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md` and `buyer.md`. Th
 They can paste names, profile text, a screenshot or a file, or say "use today's list" (people in `people.csv` who weren't contacted yet).
 For each person you need: first name, role, company, and **one real fact**. A fact is something that happened, with a date or a place where you can see it.
 Ask only what you can't already see, one at a time:
-- **Are you already connected?** Connected means a normal message (`how` is `dm`). Not connected means a connection note first, then the message after they accept (`how` is `invite`). For InMail use `inmail`, for email use `email`.
+- **Are you already connected?** Connected means a normal message (`how` is `dm`). Not connected means an invite first, then the message after they accept (`how` is `invite`). On Premium the invite carries a note. On a free account it goes without one: see "Keep LinkedIn safe" in the rules. For InMail use `inmail`, for email use `email`.
 - **Profile links**, if you don't have them. The Copy page opens each profile from the link. Carry on without them if they don't have them.
 - **Why these people?** Only if you can't tell. For example, they viewed the profile.
 - **The free thing**, if it's blank in `me.md`: "What could you make for a stranger in 20 minutes?" Save it.
 
 ## 2. No fact? Look for one
-If you can search the web, look up each person's company: jobs page, news, website, reviews, podcasts, their own posts if public. Use the freshest one from the last 60 days. Keep the link and the date.
+If you can search the web, look up each person's company: jobs page, news, website, reviews, podcasts, their own posts if public. Use the freshest one, from the last 30 days if you can, 60 at most. Keep the link and the date.
 - Make sure it's the right person and the right company. Same names are common.
 - Work through a list in groups of 10. Show the first 3 messages and ask "Does this sound like you?" before you write the rest.
 - People from a lead list already have a `signal` and a `source` in `people.csv`. Open the source and check it's still true before you use it. If it says "not checked", find proof first. No proof? Use another fact, or put them in the "needs a fact" list.
@@ -54,7 +54,7 @@ Don't copy the examples. Take their shape.
 **Different people need different messages:**
 - **Someone who knows them** (past client, old lead): no 4 parts. Ask how one real thing is going, say what they do now in half a line, ask if that would be useful right now. Under 45 words.
 - **Viewed the profile or liked a post:** mention the topic, not the view count. One question about how they handle it.
-- **Not connected yet:** write two things. A connection note under 200 characters: the fact and half an idea, no ask. Then the full message to send after they accept.
+- **Not connected yet:** on Premium, write two things: a connection note under 200 characters (the fact and half an idea, no ask), then the full message for after they accept. On a free account, write only the full message, with `kind` as `first`, `how` as `invite` and `check` as "Send the invite without a note. Send this when they accept." Add a note only for the best 3 people of the month.
 - **They sell the same thing as the member:** skip them, or offer to work together.
 
 If the message needs the member to do something first (try the site, read the post), say it in `check`.

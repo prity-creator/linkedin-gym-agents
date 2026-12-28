@@ -41,4 +41,4 @@ Give 3 lines at most: what's clear, what's missing, and the one thing to change 
 ## 5. Finish
 Show each part in its own block, ready to copy. Ask: "Which headline would you say out loud?" Save the final version as `profile.md` in their folder.
 Tell them to turn off "Share profile updates with network" while editing, then turn it back on if they want.
-Next step: `/gym:first-message`, starting with 10 people who already know them. If `buyer.md` is still missing, `/gym:buyer` comes first.
+Next step: `/gym:warm-list`, to message 10 people who already know them. If `buyer.md` is still missing, `/gym:buyer` comes first.

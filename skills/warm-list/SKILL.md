@@ -1,0 +1,36 @@
+---
+name: warm-list
+description: 'Finds the people who already know the member (past clients, old leads, colleagues, LinkedIn connections), ranks who to message first and writes a short, friendly message for each. The fastest way to a first reply. Use when someone says "who do I already know", "my 20 people", "Day 0 list", "warm list", "go through my connections", "message my old clients", or drops in a LinkedIn connections file.'
+---
+
+# Warm list
+
+First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md` and, if it's there, `buyer.md`. People who know you answer first, so this comes before strangers. Aim for 20 names in 10 minutes.
+
+## 1. Collect names, the easy way
+Offer both, and let them pick:
+- **From memory (5 minutes).** Ask one at a time, and write names as they come: "Who paid you in the last 3 years?" "Who asked for a price and went quiet?" "Who said 'later'?" "Who did you work with, who now runs a team or a company?" "Who sent you a client once?" "Who always likes your posts?" Tell them to open WhatsApp and email and scroll while they answer.
+- **From LinkedIn (finds more).** On LinkedIn: Settings & Privacy, then Data privacy, then Get a copy of your data, then Connections. LinkedIn emails a file, sometimes in 10 minutes, sometimes the next day. They drop `Connections.csv` in the chat. Skip the notes at the top of the file. It has name, company, position, link and the date they connected.
+Start from memory today, even if they asked for the file.
+
+## 2. Pick the 20
+Sort into: **1** paid you or asked for a price, **2** worked with you or sent you someone, **3** connected, fits `buyer.md`, never spoke.
+From a file, match position and company to `buyer.md`, and say how many you looked at and how many fit. Leave out competitors, students, people looking for a job, and anyone on "never message".
+Show a table: name, how they know you, why now, group. Ask: "Anyone here you'd feel strange writing to?" Take them out.
+
+## 3. Write to each one
+Ask for one real memory or fact per person from groups 1 and 2: "What did you last talk about?" That line does the work.
+Under 45 words. Friendly, no 4 parts, no pitch:
+- **Past client:** how is [the thing you did together] going? Then half a line on who they help now, and one easy question.
+- **Asked before, went quiet:** "Back in [month] you said [their words]. Is that still on your list, or did you solve it?"
+- **Colleague or friend:** say what they do now and ask who comes to mind. "Who do you know that [problem]?" is easier to answer than "do you need this?"
+- **Connected, never spoke:** "We've been connected for a while and never spoken, which is on me." Then one real thing about their company, and one question.
+No fact for someone? Ask, or leave the message empty. Never pretend to remember something.
+
+## 4. Hand over
+Save `messages/<date>-warm.json` as in the first-message agent, with `kind` as `warm`, `source` as `memory`, and `how` as the place they'll really send it: `dm`, `whatsapp` or `email`. Then run these, with the real file name:
+- `gym.py check --file messages/<date>-warm.json`, and fix what it finds
+- `gym.py page messages/<date>-warm.json`, and open the page
+- `gym.py add --file messages/<date>-warm.json`
+
+Next step, by date. Between 24 December and 4 January: "They're saved. Many people are away now, so send the first 10 on Tuesday 5 January." After that: "Send 10 now. Tell me when they're sent."

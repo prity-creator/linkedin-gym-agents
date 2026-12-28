@@ -4,17 +4,19 @@
   gym.py init                                    make the folder and the people list
   gym.py add --name "Ana Diaz" --company Acme --role Founder --signal "hiring an editor" --how invite
   gym.py add --file leads/2027-01-06.csv         add many people (.csv or a messages .json), skips anyone already there
-  gym.py log "Ana Diaz" sent                     sent, accepted, replied, answered, yes, booked, no, stop
+  gym.py log "Ana Diaz" sent                     sent, accepted, replied, answered, yes, booked, called, won, no, stop
   gym.py log "Ana Diaz" answered --next 2027-03-01 --note "said March"
   gym.py log "Ana Diaz" replied --add --company Acme    also puts them on the list if they're missing
-  gym.py log "Ana Diaz" booked --next 2027-01-11 --note "call Tue 12 Jan, 2 PM their time"
+  gym.py log "Ana Diaz" booked --call 2027-01-12 --note "2 PM their time"    reminder the day before, then the call shows up
+  gym.py log "Ana Diaz" called                   the call is over: follow-ups on day 2, 5 and 10 until they decide
   gym.py batch messages/2027-01-06.json          mark everyone in that file as sent, --skip "Ana, Ravi"
   gym.py today                                   who to answer, who to follow up with, who is new
   gym.py numbers                                 sent, replies, yes, calls, and what to fix first
-  gym.py check --kind first "message text"       kinds: first, note, followup, reply
+  gym.py check --kind first "message text"       kinds: first, warm, note, followup, reply
   gym.py check --kind first --file messages/2027-01-06.json
   gym.py times --me Asia/Kolkata --them America/New_York --hours 14-22 --days tue,wed,thu --minutes 20
   gym.py page messages/2027-01-06.json           a page with copy buttons
+  gym.py picture creative/acme/idea.html         a PNG to attach to a LinkedIn message, --pdf for a PDF, --size 1080x1350
 
 Add --dir "<folder>" to use a folder other than the current one or ~/LinkedIn Gym.
 Add --date YYYY-MM-DD to act as if it were another day.
@@ -24,17 +26,21 @@ import csv
 import html
 import json
 import re
+import shutil
+import subprocess
 import sys
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 COLS = ["name", "role", "company", "link", "signal", "source", "how", "first_sent", "last_sent", "touches",
-        "accepted", "replied", "last_reply", "yes", "booked", "closed", "waiting_on", "next_touch", "notes"]
+        "accepted", "replied", "last_reply", "yes", "booked", "call_day", "called", "closed", "waiting_on", "next_touch", "notes"]
 GAPS = {1: 3, 2: 4, 3: 7, 4: 7}  # never replied: next message on day 3, 7, 14, then a last one on day 21
 WARM = {1: 2, 2: 3, 3: 7, 4: 9}  # replied, then went quiet: day 2, 5, 12, then a last one on day 21
+CALLED = {1: 3, 2: 5}  # after a call: the first message on day 2, then day 5 and day 10
+NEXT_CALLED = {0: "answer their worry", 1: "something useful", 2: "an easy out"}
 NEXT = {1: "one question", 2: "something useful", 3: "an easy no", 4: "the last one"}
-HOW = ["invite", "dm", "inmail", "email", "whatsapp", "other"]
-EVENTS = ["sent", "accepted", "replied", "answered", "yes", "booked", "no", "stop"]
+HOW = ["invite", "dm", "inmail", "email", "whatsapp", "campaign", "other"]  # campaign: a sending tool does the follow-ups
+EVENTS = ["sent", "accepted", "replied", "answered", "yes", "booked", "called", "won", "no", "stop"]
 
 
 def fail(msg):
@@ -182,6 +188,8 @@ def cmd_batch(a, d, today):
             missing += [probe["name"]] if probe["name"] else []
         elif r["closed"].startswith("stop"):
             print(f"Skipped {r['name']}: they asked you to stop.")
+        elif r["how"] == "invite" and r["first_sent"] and not r["accepted"] and not r["replied"]:
+            print(f"Skipped {r['name']}: the invite is already out, and they haven't accepted yet.")
         elif r["last_sent"] == today.isoformat():
             print(f"Skipped {r['name']}: already saved today.")
         else:
@@ -199,10 +207,13 @@ def cmd_log(a, d, today):
         r.update(name=a.person, company=a.company or "", touches="0")
         rows.append(r)
         print(f"New on the list: {label(r)}.")
-    if a.next and not day(a.next):
-        fail("Write --next as YYYY-MM-DD.")
+    if (a.next and not day(a.next)) or (a.call and not day(a.call)):
+        fail("Write --next and --call as YYYY-MM-DD.")
     r["how"] = a.how or r["how"]
     update(r, a.event, today)
+    if a.call:
+        r["call_day"] = a.call
+        r["next_touch"] = max(day(a.call) - timedelta(days=1), today).isoformat()
     if a.next:
         r["next_touch"] = a.next
     if a.note:
@@ -217,11 +228,11 @@ def update(r, e, today):
         if r["closed"].startswith("stop"):
             fail(f"{r['name']} asked you to stop. Don't write to them again.")
         r["last_sent"], r["first_sent"] = t, r["first_sent"] or t
-        if r["booked"]:
+        if r["booked"] and not r["called"]:
             r["next_touch"] = ""  # the reminder before the call is done
             return
         # touches = messages sent since they last said something
-        n, gaps = int(r["touches"] or 0) + 1, WARM if r["replied"] else GAPS
+        n, gaps = int(r["touches"] or 0) + 1, CALLED if r["called"] else WARM if r["replied"] else GAPS
         r["touches"], r["waiting_on"] = str(n), "them"
         r["next_touch"] = (today + timedelta(days=gaps[n])).isoformat() if n in gaps else ""
         if n > max(gaps):
@@ -238,17 +249,21 @@ def update(r, e, today):
         r["waiting_on"], r["next_touch"], r["closed"] = "me", t, "" if not r["closed"].startswith("stop") else r["closed"]
     elif e == "booked":
         r["replied"], r["yes"], r["booked"], r["last_reply"] = r["replied"] or t, r["yes"] or t, r["booked"] or t, t
-        r["waiting_on"], r["next_touch"] = "", ""
+        r["waiting_on"], r["next_touch"], r["call_day"], r["called"] = "", "", "", ""
+    elif e == "called":
+        r["replied"], r["yes"], r["booked"] = r["replied"] or t, r["yes"] or t, r["booked"] or t
+        r["called"], r["last_reply"], r["touches"], r["waiting_on"] = t, t, "0", "them"
+        r["next_touch"], r["closed"] = (today + timedelta(days=2)).isoformat(), ""
     else:
         r["last_reply"] = t
-        if e == "no":  # "stop" isn't counted as a reply, so the numbers stay honest
+        if e in ("no", "won"):  # "stop" isn't counted as a reply, so the numbers stay honest
             r["replied"] = r["replied"] or t
         r["closed"], r["waiting_on"], r["next_touch"] = f"{e} {t}", "", ""
 
 
 def cmd_today(a, d, today):
     live = [r for r in load(d) if not r["closed"]]
-    rows = [r for r in live if not r["booked"]]
+    rows = [r for r in live if (not r["booked"] or r["called"]) and (r["how"] != "campaign" or r["replied"])]
     due = lambda r: day(r["next_touch"]) and day(r["next_touch"]) <= today
     ans = [r for r in rows if r["waiting_on"] == "me"]
     warm = [r for r in rows if r["waiting_on"] == "them" and r["replied"] and due(r)]
@@ -259,16 +274,21 @@ def cmd_today(a, d, today):
     new = [r for r in rows if not r["first_sent"]]
     print(f"{today:%A} {today.day} {today:%B %Y}")
     n = lambda r: int(r["touches"] or 0)
-    calls = [r for r in live if r["booked"] and due(r)]
-    if calls:
-        print(f"\nBOOKED CALLS THAT NEED A MESSAGE TODAY: {len(calls)}")
-        for r in calls:
-            print(f"- {label(r)}" + (f" [{r['notes']}]" if r["notes"] else ""))
+    ahead = [r for r in live if r["booked"] and not r["called"]]
+    is_today = [r for r in ahead if day(r["call_day"]) == today]
+    over = [r for r in ahead if (day(r["call_day"]) or today) < today or
+            (not r["call_day"] and not r["next_touch"] and (day(r["last_sent"]) or today) < today)]
+    remind = [r for r in ahead if due(r) and r not in is_today and r not in over]
+    for title, group in [("CALL TODAY, get ready", is_today), ("HOW DID THE CALL GO?", over), ("BOOKED CALLS THAT NEED A MESSAGE TODAY", remind)]:
+        if group:
+            print(f"\n{title}: {len(group)}")
+            for r in group:
+                print(f"- {label(r)}" + (f", call {r['call_day']}" if r["call_day"] else "") + (f" [{r['notes']}]" if r["notes"] else ""))
     for title, group, extra in [
         ("1. ANSWER THESE FIRST", ans, lambda r: "said yes, offer two times" if r["yes"] else "replied " + r["replied"]),
-        ("2. THEY TALKED TO YOU, THEN WENT QUIET", warm, lambda r: f"your last message {r['last_sent']}, next: {NEXT.get(n(r), '')}"),
+        ("2. THEY TALKED TO YOU, THEN WENT QUIET", warm, lambda r: f"call on {r['called']}, next: {NEXT_CALLED.get(n(r), '')}" if r["called"] else f"your last message {r['last_sent']}, next: {NEXT.get(n(r), '')}"),
         ("3. FOLLOW UP", quiet, lambda r: f"last message {r['last_sent']}, next: {NEXT.get(n(r), '')}" if n(r) else "accepted, send your first message"),
-        ("4. NEW, NOT CONTACTED YET", new, lambda r: r["signal"] + (", NOT CHECKED YET" if r["signal"] and not r["source"].startswith("http") else "")),
+        ("4. NEW, NOT CONTACTED YET", new, lambda r: r["signal"] + (", NOT CHECKED YET" if r["signal"] and not r["source"].startswith("http") and r["source"] != "memory" else "")),
         ("INVITE NOT ACCEPTED YET (try email or InMail, or wait)", stuck, lambda r: "sent " + r["first_sent"])]:
         print(f"\n{title}: {len(group)}")
         for r in group[:a.limit]:
@@ -284,11 +304,14 @@ def pct(x, n):
 
 def cmd_numbers(a, d, today):
     rows, t = load(d), today.isoformat()
-    sent = [r for r in rows if r["first_sent"]]
+    tool = [r for r in rows if r["how"] == "campaign" and r["first_sent"]]
+    sent = [r for r in rows if r["first_sent"] and r["how"] != "campaign"]  # by hand
     inv = [r for r in sent if r["how"] == "invite"]
-    week = [r for r in inv if day(r["first_sent"]) and 0 <= (today - day(r["first_sent"])).days < 7]
+    week = [r for r in inv + tool if day(r["first_sent"]) and 0 <= (today - day(r["first_sent"])).days < 7]
     acc = [r for r in inv if r["accepted"]]
-    rep, yes, book = ([r for r in sent if r[k]] for k in ("replied", "yes", "booked"))
+    rep = [r for r in sent if r["replied"]]
+    yes, book = ([r for r in sent + tool if r[k]] for k in ("yes", "booked"))
+    talk = len(rep) + sum(bool(r["replied"]) for r in tool)
     on = lambda k: sum(r[k] == t for r in rows)
     fresh = on("first_sent")
     print("TONIGHT'S CHECK-IN\n"
@@ -297,15 +320,19 @@ def cmd_numbers(a, d, today):
     could = len(sent) - len(inv) + len(acc)  # people who were able to read a message
     print(f"\nSO FAR\nPeople contacted: {len(sent)}\n" + (f"Invites accepted: {len(acc)} of {len(inv)} ({pct(len(acc), len(inv))})\n" if inv else "") +
           f"Replied: {len(rep)} of {could} who could read it ({pct(len(rep), could)})\n"
-          f"Said yes: {len(yes)} of {len(rep)} ({pct(len(yes), len(rep))})\nBooked: {len(book)} of {len(yes)} ({pct(len(book), len(yes))})")
+          f"Said yes: {len(yes)} of {talk} ({pct(len(yes), talk)})\nBooked: {len(book)} of {len(yes)} ({pct(len(book), len(yes))})")
+    if tool:
+        print(f"In a campaign, not counted above until they reply: {len(tool)}. Its own numbers are in the sending tool.")
     print(f"Invites in the last 7 days: {len(week)}. Stay under 100." + (" STOP sending invites for now." if len(week) >= 95 else ""))
-    if len(sent) < 30:
-        print("\nFIX FIRST: send more. Under 30 people is too early to judge anything.")
+    if any(r["closed"].startswith("won") for r in rows):
+        print(f"New clients: {sum(r['closed'].startswith('won') for r in rows)}")
+    if len(sent) < 50:
+        print("\nFIX FIRST: send more. Under 50 people is too early to judge anything.")
         return
     # Compare each step with a rough "fine" level, and fix the first weak one that has enough people in it.
     steps = [(len(acc), len(inv), .25, 20, "who you invite, or your headline. Few people accept."),
              (len(rep), could, .10, 20, "your first line or your signal. They read it and don't answer."),
-             (len(yes), len(rep), .30, 4, "what you say after a reply. Ask about them before you offer anything."),
+             (len(yes), talk, .30, 4, "what you say after a reply. Ask about them before you offer anything."),
              (len(book), len(yes), .50, 2, "how you ask for the call. Offer two exact times and ask for their email.")]
     for x, n, ok, need, msg in steps:
         if n >= need and x / n < ok:
@@ -321,13 +348,14 @@ CALL = re.compile(
     r"(for|have|got|spare|quick|grab|free) (a )?(quick )?\d+[- ]?min(ute)?s?\b(?! (video|clip|recording|read|audit|review)))|"
     r"\b\d+ ?min(ute)?s?( (this|next) week)?\s*\?", re.I)
 LINK = re.compile(r"https?://|www\.|\b[a-z0-9-]+\.(com|io|co|ai|me|app|so|in|net|org)\b", re.I)
-PRICE = re.compile(r"[$€£₹]\s?\d|\b\d[\d,.]*\s?(usd|inr|eur|gbp|dollars|rupees|lakh|per month|a month)\b", re.I)
+PRICE = re.compile(r"[$€£₹]\s?\d|\b(rs\.?|inr|usd|eur|gbp)\s?\d|\b\d[\d,.]*\s?(usd|inr|eur|gbp|dollars|rupees|lakh|per month|a month)\b|"
+                   r"\d\s?/-|\d\s?/\s?(month|mo|hour|hr|project|video|post)\b|\b\d[\d.]*k\b(?!\s+(\w+\s+)?(followers|views|people|employees|users|subscribers|downloads|students|members|customers|likes))", re.I)
 HYPE = ["unlock", "game-changer", "game changer", "revolutioni", "leverage", "seamless", "cutting-edge", "cutting edge",
         "supercharge", "delve", "synergy", "hope this finds you", "hope you're doing well", "hope you are doing well"]
 EMPTY = ["checking in", "following up on this", "just following up", "circling back", "touching base", "touch base", "bumping this"]
 YOU = re.compile(r"\b(you|your|yours|you're|you've|you'll|you'd)\b", re.I)
 ME = re.compile(r"\b(i|i'm|i've|i'll|i'd|me|my|we|we're|we've|we'll|our|us)\b", re.I)
-LIMITS = {"first": (25, 60), "note": (5, 45), "followup": (4, 50), "reply": (3, 70)}
+LIMITS = {"first": (25, 60), "warm": (8, 50), "note": (5, 45), "followup": (4, 50), "reply": (3, 70)}
 
 
 def problems(text, kind):
@@ -352,11 +380,11 @@ def problems(text, kind):
     if kind != "reply":
         if LINK.search(t):
             out.append("has a link")
-        if CALL.search(t):
+        if CALL.search(re.sub(r"(no rush on|instead of|no need for) a call", "", t, flags=re.I)):
             out.append("asks for a call or names a time too early")
     if kind in ("first", "note") and len(ME.findall(t)) > 2 * len(YOU.findall(t)):
         out.append("talks about you more than about them")
-    if kind == "first" and not re.search(r"\?[\"')\s]*$", t):
+    if kind in ("first", "warm") and not re.search(r"\?[\"')\s]*$", t):
         out.append("doesn't end with a question")
     if t.count("?") > 2:
         out.append("asks too many questions")
@@ -396,15 +424,28 @@ def cmd_times(a, d, today):
     except Exception:
         fail("I can't read one of those time zones. Use names like Asia/Kolkata or America/New_York. On Windows, work the times out by hand.")
 
-    def span(s):
-        x, y = s.split("-")
-        mins = lambda v: int(v.split(":")[0]) * 60 + (int(v.split(":")[1]) if ":" in v else 0)
-        x, y = mins(x), mins(y)
-        return x, y if y > x else y + 1440  # hours can run past midnight, like 18-02
+    def spans(s):
+        """Reads 14-22, 10 to 16, 10am-4pm, 10:30-12,14-16."""
+        out = []
+        for part in s.lower().split(","):
+            hit = re.fullmatch(r"\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\s*(?:-|\u2013|to|until)\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\s*", part)
+            if not hit:
+                fail(f"I can't read the hours '{part.strip()}'. Write them like 14-22 or 10am-4pm.")
+            h0, n0, p0, h1, n1, p1 = hit.groups()
+            mins = lambda h, n, p: ((int(h) % 12 + (12 if p == "pm" else 0)) if p else int(h)) * 60 + int(n or 0)
+            if p1 and not p0:  # 2-6pm means 2 pm, 10-4pm means 10 am
+                p0 = p1 if int(h0) % 12 < int(h1) % 12 else ("am" if p1 == "pm" else "pm")
+            x, y = mins(h0, n0, p0), mins(h1, n1, p1)
+            out.append((x, y if y > x else y + 1440))  # hours can run past midnight, like 18-02
+        return out
 
-    (m0, m1), (t0, t1) = span(a.hours), span(a.their_hours)
+    mine_ok, theirs_ok = spans(a.hours), spans(a.their_hours)
     week = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
-    days = {week.index(x.strip()[:3].lower()) for x in a.days.split(",") if x.strip()[:3].lower() in week} or set(range(7))
+    asked = [x for x in re.split(r"[,\s]+", a.days.lower()) if x and x != "and"]
+    odd = [x for x in asked if x[:3] not in week]
+    if odd:
+        fail(f"I don't know the day '{odd[0]}'. Write the days in English: mon,tue,wed,thu,fri,sat,sun.")
+    days = {week.index(x[:3]) for x in asked} or set(range(7))
     now, picks = datetime.now(them), []
     d0 = today + timedelta(days=1)
     for n in range(21):
@@ -418,8 +459,8 @@ def cmd_times(a, d, today):
             s = datetime.combine(dd, time(q // 60, q % 60), tzinfo=them)
             mine = s.astimezone(me)
             mm = mine.hour * 60 + mine.minute
-            ok = any(m0 <= x and x + a.minutes <= m1 for x in (mm, mm + 1440))
-            if s > now and t0 <= q and q + a.minutes <= t1 and ok and mine.weekday() in days:
+            ok = any(m0 <= x and x + a.minutes <= m1 for x in (mm, mm + 1440) for m0, m1 in mine_ok)
+            if s > now and any(t0 <= q and q + a.minutes <= t1 for t0, t1 in theirs_ok) and ok and mine.weekday() in days:
                 picks.append(s)
                 break
     if len(picks) < 2:
@@ -477,6 +518,34 @@ def cmd_page(a, d, today):
     print(out)
 
 
+def cmd_picture(a, d, today):
+    """Turn an HTML page into a PNG or PDF with the browser that's already installed. LinkedIn messages can't carry web pages."""
+    p = locate(a.path, d).resolve()
+    names = ["google-chrome", "chromium", "chromium-browser", "chrome", "msedge", "microsoft-edge"]
+    places = ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+              "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+              "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"]
+    app = next((x for x in places if Path(x).exists()), None) or next((shutil.which(n) for n in names if shutil.which(n)), None)
+    by_hand = ("Do it by hand: open the page in a browser, then " + ("press Print and choose Save as PDF." if a.pdf else
+               "take a screenshot (Mac: Shift + Cmd + 4, Windows: Windows + Shift + S)."))
+    if not app:
+        fail("I can't find Chrome or Edge on this computer. " + by_hand)
+    size = re.fullmatch(r"(\d+)x(\d+)", a.size)
+    if not size:
+        fail("Write --size like 1080x1350.")
+    out = p.with_suffix(".pdf" if a.pdf else ".png")
+    if out.exists():
+        out.unlink()
+    how = ["--no-pdf-header-footer", f"--print-to-pdf={out}"] if a.pdf else ["--hide-scrollbars", "--force-device-scale-factor=2", f"--window-size={size[1]},{size[2]}", f"--screenshot={out}"]
+    try:
+        subprocess.run([app, "--headless=new", "--disable-gpu", *how, p.as_uri()], capture_output=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+    if not out.exists():
+        fail("The browser didn't make the file. " + by_hand)
+    print(out)
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -499,6 +568,7 @@ def main():
     p.add_argument("--company")
     p.add_argument("--how", choices=HOW)
     p.add_argument("--next")
+    p.add_argument("--call", help="the day of the call, YYYY-MM-DD")
     p.add_argument("--add", action="store_true")
     p.add_argument("--note")
     p = new("batch")
@@ -520,6 +590,10 @@ def main():
     p.add_argument("--minutes", type=int, default=20)
     p = new("page")
     p.add_argument("path")
+    p = new("picture")
+    p.add_argument("path")
+    p.add_argument("--pdf", action="store_true")
+    p.add_argument("--size", default="1080x1350")
     a = ap.parse_args()
     today = day(a.date) if a.date else date.today()
     if not today:
