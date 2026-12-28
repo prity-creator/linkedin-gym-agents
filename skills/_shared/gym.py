@@ -430,7 +430,8 @@ def cmd_times(a, d, today):
         print(f"{s:%A} {s.day} {s:%B}, {clock(s)} for the buyer = {mine:%A}, {clock(mine)} for you")
     if any((s.month, s.day) >= (12, 24) or (s.month, s.day) <= (1, 2) for s in picks):
         print("Many people are away between 24 December and 2 January. Check the buyer is working, or offer the week after.")
-    day = lambda s: f"{s:%A}, {s.day} {s:%B} at {clock(s)}" if (s.date() - today).days > 5 else f"{s:%A} {clock(s)}"
+    far = (picks[1].date() - today).days > 5  # say the date when the weekday alone could be misread
+    day = lambda s: f"{s:%A}, {s.day} {s:%B} at {clock(s)}" if far else f"{s:%A} {clock(s)}"
     print(f"\nReady to paste, in the buyer's time:\nDoes {day(picks[0])} or {day(picks[1])} your time work for {a.minutes} minutes? If so, what's the best email for the invite?")
 
 
