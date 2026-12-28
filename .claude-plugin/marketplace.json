@@ -1,0 +1,12 @@
+{
+  "name": "linkedin-gym",
+  "owner": { "name": "Prity Kar", "url": "https://github.com/prity-creator" },
+  "metadata": { "description": "Agents for the Ultimate 14-Day LinkedIn Gym Challenge by Prity Kar." },
+  "plugins": [
+    {
+      "name": "gym",
+      "source": "./",
+      "description": "Set-up, offer, profile, buyer, first messages, replies, follow-ups, sales-call practice and lead finding."
+    }
+  ]
+}
