@@ -1,6 +1,6 @@
 ---
 name: offer
-description: 'Turns "I do everything" into one buyer, one clear offer line and a price the member can say out loud. Use when someone says "help me with my offer", "my niche", "who should I sell to", "I sound like everyone else", "how should I price this", "can I charge more", "make my offer irresistible", "grand slam offer", "write my one-liner", or has no offer line yet.'
+description: 'Turns "I do everything" into one buyer, one clear offer line and a price the member can say out loud. Use when someone says "help me with my offer", "who should I sell to", "I sound like everyone else", "how should I price this", "can I charge more", "make my offer irresistible", "grand slam offer", "write my one-liner", or has no offer line yet.'
 ---
 
 # Offer
@@ -22,7 +22,7 @@ Answer these 6 yourself from `me.md`. Show your answers in one message, with "I 
 Push once when an answer is a service ("we do branding") by asking: "And what does the client get because of that?" Keep asking "and then?" until it's something the client would pay for on its own.
 
 ## 2. Pick one buyer
-Only one possible buyer? Skip the table, say why it's a good one in 2 lines, and go on.
+Already picked with the `niche` agent? Use that one. Only one possible buyer? Skip the table, say why it's a good one in 2 lines, and go on.
 One honest check: do these buyers use LinkedIn? Many owners of small shops, restaurants and salons don't. Ask: "Where do they answer you today: LinkedIn, email, WhatsApp or phone?" Save it. If it isn't LinkedIn, say so now and offer two ways: use LinkedIn for people who own several places or already serve these buyers, or use it to find names and write by email. WhatsApp is only for people who gave the member their number.
 More than one: score each from 1 to 5: real result already, problem costs money, can pay, easy to find on LinkedIn, member enjoys them. Show it as a small table and pick the highest. Say why in 2 lines. The others are not lost: they wait until Day 12.
 

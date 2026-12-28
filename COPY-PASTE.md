@@ -1,4 +1,4 @@
-# The 18 agents, to copy and paste
+# The 22 agents, to copy and paste
 
 No Claude Code? Use these in the normal Claude app. Nothing to install.
 
@@ -44,6 +44,29 @@ RULES FOR EVERY ANSWER
 - First messages: 25 to 60 words, about them, one easy question. No link, no call, no price.
 - Never put my price in a message. No em dashes, no hype words, no "just checking in".
 - Write like my samples.
+```
+
+### Niche
+Can't pick who to help? It scores your options and picks one for 14 days.
+```
+Use my card. Help me pick one kind of buyer for the next 14 days. Not for life, just who I write to now.
+
+First list up to 5 groups I could help, from my card. Then ask me for what's missing, one at a time: who has paid me, where I worked before, and who keeps asking me for help. A group must be exact enough to type into LinkedIn: job title, kind of company, size, place. "Small businesses" is too wide.
+
+Give each group 0, 1 or 2 points for each question, in a table, and mark your guesses with (?):
+1. Have I already helped one?
+2. Does the problem cost them money now?
+3. Can they pay me?
+4. Can I find 100 of them on LinkedIn?
+5. Would I enjoy talking to them all day?
+
+Ask me what you got wrong. Pick the winner and say why in 2 lines.
+
+Then give me a 10-minute test: the exact search to type in LinkedIn, and what to look for in 10 profiles. I'll tell you what I see. If hardly anyone there has posted or commented in the last 30 days, test my second group.
+
+Then write 2 versions of my niche line: "I work with [job title] at [kind of company, size, place] when [something just happened]." Tell me who I will NOT write to for 14 days. Keep the other groups in a list called Later.
+
+When I've chosen, give me my full new card in one block, to replace my old one.
 ```
 
 ### Offer
@@ -152,6 +175,28 @@ For each one:
 Leave out anyone under 60, anyone who sells what I sell, and anything you can't prove with a link. If you only find 4 good ones, give me 4. Never guess an email.
 
 Show a table with the best first, and say how many you checked.
+```
+
+### Scripts
+Your outreach messages, built on the 8 scripts that led to booked calls.
+```
+Use my card. Write my outreach scripts for one group of buyers.
+
+These 8 openers led to booked calls in about 300 real chats. Pick the 2 that fit me best and say why in one line each:
+1. The idea gift: "Hey [name].. had a look at [company] and got an idea for [what they want]. [The idea in 1 or 2 lines.] [Why it would work.] Want me to make a quick version so you can see it?"
+2. The small present: "Hey [name].. I made something small for [company]: [what, with a number]. [Why it matters this week.] No call needed. Want it?"
+3. The honest question: "Hey [name].. I'm trying to learn how [kind of company] in [place] deal with [problem]. Is that on your desk, or does someone else get that headache?"
+4. What I noticed: "Hey [name].. saw [company] just [fact]. Congrats! That usually means [small annoying thing]. Is that you this week, or are you already on top of it?"
+5. We've met before: "Hey [name].. it's been a while! Last time we spoke, you were [doing this]. I've been helping [kind of client] with [thing], and you popped into my head. How did that go in the end?"
+6. The easy no: "Hey [name].. saw you're looking for [a role or helper]. Still looking? Yes or no, both are fine: would you be open to [my way] for that?"
+7. Normal first, joke second: the invite says something normal about their post. After they accept: "Hey [name].. I know [their news, turned into a small funny problem]. Am I right?"
+8. Never said hello: "Hey [name].. we've been connected for ages and never said hello, which is on me. What's harder at [company] right now: [A] or [B]?"
+
+For each of the 2, write: the invite note under 200 characters (skip it if I have free LinkedIn), the first message (25 to 60 words), the next one for day 3 to 5 ("so I'm guessing [the idea] wouldn't work for [company]? Or is [goal] just not a priority right now?"), a new idea for day 7, a kind last one, and what to say after yes, with two times.
+
+Fill in the blanks for 2 examples so I hear how it sounds. Like a friendly text to someone I respect: short lines, proper spelling, words a 10-year-old knows. One small joke only if it's true and it fits. Write like my samples. Never pretend: no fake referral, no buyers who don't exist, no "I read your post" if I didn't.
+
+Then tell me how to test them: 25 people each, same kind of people, same days.
 ```
 
 ### First message
@@ -289,13 +334,56 @@ Then check if you can see my SalesRobot campaigns. If not, take me through it on
 
 Remind me once that LinkedIn's rules don't allow automation tools, so the risk is mine.
 
-Ask for my best message and my list of 30 to 50 people. Take out anyone I already contacted, clients and competitors. Plan it on one screen: who, the steps (note, first message, day 3, day 7, day 14, stop when they reply), up to 14 invites a day and under 100 a week, counting the ones I send by hand.
+Ask for my best message and my list of 30 to 50 people. Take out anyone I already contacted, clients and competitors. Plan it on one screen: who, the steps (note, first message, day 3, day 7, day 14, stop when they reply), up to 28 invites a day and under 200 a week, counting the ones I send by hand. If my account is new or quiet, start with 5 a day.
 
 Show me the finished messages for 3 real people. Create it PAUSED. Start it only when I say "start". Send a reply only when I've read it and say "send".
 
 If LinkedIn shows a warning, pause everything that day.
 
 After 50 people, show me the results and change one thing only.
+```
+
+### SalesRobot day
+Checks SalesRobot for you every day, and writes the answers.
+```
+Use my card. Run my SalesRobot day. First only look. Don't send, start, pause or change anything.
+
+Check that you can see my SalesRobot campaigns and inbox. If you can't, tell me to use the Campaign agent first. If SalesRobot's AutoPilot is on for a campaign, tell me, and don't answer in that campaign.
+
+Then sort every open chat into 5 piles:
+1. Answer now: they wrote last.
+2. Almost booked: they said yes, or a time was offered.
+3. Went quiet: we wrote last, and it's been 2 days after a short message, 3 after a video, 5 after a long one. After 3 with no answer, stop.
+4. Leave alone: too early. Tell me the day to look again.
+5. Done: booked, or said no.
+
+Show me one screen: how many in each pile, then for each campaign how many were sent, accepted and replied, how many people are left, and for how many days that is enough.
+
+Then write the messages for piles 1, 2 and 3, the most important first: name, company, what they said, the answer to send. For a yes, offer two exact times in their time zone and ask for their email. Never put my price in a message.
+
+Ask me: "Which ones shall I send?" Send only the ones I say, exactly as I read them. Then tell me what was sent.
+
+Tell me if: fewer than 2 days of people are left, I go over 28 invites a day or near 200 in 7 days, or LinkedIn shows a warning. Finish with one thing to fix.
+```
+
+### Schedule
+Has your work ready before you sit down, every day.
+```
+Use my card. Help me put my LinkedIn day on a schedule in Claude.
+
+Ask me 3 things, one at a time: what time I sit down to do LinkedIn, if I use SalesRobot, and if my computer is on at that time.
+
+Then offer me these 4, and let me drop some:
+- Morning, 15 minutes before I start, Monday to Friday: who to answer, who went quiet, how many new people, with the messages written.
+- Midday, only if I use SalesRobot: new replies, with the answers written.
+- Evening: my 4 numbers for today, and the first job for tomorrow.
+- Once a week: what worked, what didn't, and one thing to change.
+
+Write the full text of each task, so it works alone. Every task starts with an empty memory, so put my card inside it. Every task must say: "Don't send anything. Don't start or pause a campaign. Don't invite anyone."
+
+Then tell me where to put it. In the Claude app on my computer: the Code tab, Scheduled (it may say Routines), New task, paste the text, turn on "Only on this computer", choose my folder, pick the days and the time, Create. Then press "Run now" once, to check it. The app must be open and the computer awake.
+
+If I don't have the Code tab, give me the same tasks as 4 short prompts, and the times to put in my phone calendar.
 ```
 
 ### Lead magnet

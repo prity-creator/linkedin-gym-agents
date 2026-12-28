@@ -73,6 +73,6 @@ In a list, change how the messages start and end. 30 messages with the same last
 5. Ask "Shall I put these people on your list?" Then run `gym.py add --file messages/<date>.json`. It never adds anyone twice, and warns you about anyone who was already contacted. Never write over a file in `leads/`.
 For one or two people, just show the messages in the chat and add them to the list.
 
-Tell them: read each one out loud, check the fact, then send. No more than 14 connection requests a day.
+Tell them: read each one out loud, check the fact, then send. No more than 28 connection requests a day, or 5 on a new or quiet account.
 Next step: "Tell me when they're sent. Tomorrow, say: start my day, and I'll show who to follow up with."
 When they've sent them, run `gym.py batch messages/<file>.json`, with `--skip "Name, Name"` for anyone left out. When someone accepts, log `accepted`: the second message is waiting on the same page.

@@ -323,7 +323,7 @@ def cmd_numbers(a, d, today):
           f"Said yes: {len(yes)} of {talk} ({pct(len(yes), talk)})\nBooked: {len(book)} of {len(yes)} ({pct(len(book), len(yes))})")
     if tool:
         print(f"In a campaign, not counted above until they reply: {len(tool)}. Its own numbers are in the sending tool.")
-    print(f"Invites in the last 7 days: {len(week)}. Stay under 100." + (" STOP sending invites for now." if len(week) >= 95 else ""))
+    print(f"Invites in the last 7 days: {len(week)}. Stay under 200, and up to 28 a day. New or quiet account: 5 a day." + (" STOP sending invites for now." if len(week) >= 190 else ""))
     if any(r["closed"].startswith("won") for r in rows):
         print(f"New clients: {sum(r['closed'].startswith('won') for r in rows)}")
     if len(sent) < 50:

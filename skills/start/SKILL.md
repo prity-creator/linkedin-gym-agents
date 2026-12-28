@@ -62,7 +62,7 @@ Say: "I'll ask you a few short questions, one at a time. Say skip whenever you l
 ## Today
 1. Run `gym.py today`, then show it in this order, because this is how calls get booked: answers first, then people who went quiet, then new messages.
 2. Say the count for each, then do the first one with them: draft the replies with the `reply` agent, then follow-ups with `follow-up`, then new messages with `first-message`.
-3. New messages: during the challenge, 10 on Day 2, then 30 to 40 people a day from Day 3, no more than 14 of them new connection requests. Before 4 January, don't push numbers: the warm list comes first, then the offer, the buyer and the profile if they want a head start. Messages wait until January. After the challenge, use the daily number in their goal, or 20. If the list has too few new people, offer `/gym:find-leads`.
+3. New messages: during the challenge, 10 on Day 2, then 30 to 40 people a day from Day 3, no more than 28 of them new connection requests (5 on a new or quiet account). Before 4 January, don't push numbers: the warm list comes first, then the offer, the buyer and the profile if they want a head start. Messages wait until January. After the challenge, use the daily number in their goal, or 20. If the list has too few new people, offer `/gym:find-leads`.
 4. From 4 January, something missing comes first: no offer line, `/gym:offer`. No `buyer.md`, `/gym:buyer`. If call times, the free thing or the samples are blank in `me.md`, ask for one of them now and save it.
 5. Calls come before everything else. A reminder is due: write it, with the time in the buyer's time zone and one useful thing the member will bring, and log `sent` when it's sent. A call is today: `call-prep`. It says "How did the call go?": ask, then `after-call`.
 
@@ -71,15 +71,15 @@ If today is on or before 17 January 2027, also say which day it is and what it i
 | Day | Date | For today | Agent |
 |---|---|---|---|
 | 0 | before Mon 4 | List 20 people who already know them | warm-list |
-| 1 | Mon 4 | One buyer and one offer | offer, then buyer. No strong result yet? proof |
+| 1 | Mon 4 | One buyer and one offer | offer, then buyer. Can't pick a niche? niche first. No strong result yet? proof |
 | 2 | Tue 5 | Fix the profile, message 10 people they know | profile, warm-list |
-| 3 | Wed 6 | Send the first 30 | first-message |
+| 3 | Wed 6 | Send the first 30 | scripts, then first-message |
 | 4 | Thu 7 | Turn a reply into a booked call | reply |
 | 5 | Fri 8 | Follow up with everyone | follow-up |
 | 6 | Sat 9 | Find a real reason to write to 10 people | first-message with research on |
 | 7 | Sun 10 | Find what is blocking calls | fix |
 | 8 | Mon 11 | 2 practice sales calls | practice-call, or call-prep if one is booked |
-| 9 | Tue 12 | Connect Claude to SalesRobot | campaign. No SalesRobot? find-leads and first-message, 30 more by hand |
+| 9 | Tue 12 | Connect Claude to SalesRobot | campaign, then salesrobot every day. No SalesRobot? find-leads and first-message, 30 more by hand |
 | 10 | Wed 13 | Give them something useful | lead-magnet |
 | 11 | Thu 14 | Wake up every quiet chat | follow-up, and creative for the best 5 |
 | 12 | Fri 15 | A second type of buyer | buyer ("add a second buyer"), then campaign, or first-message by hand |
@@ -91,12 +91,14 @@ They never have to choose. Pick for them, open one at a time, and do the work in
 
 | They want or need | Agent |
 |---|---|
+| They serve everyone, or can't pick a niche | niche |
 | One offer that's easy to say yes to | offer |
 | Something to prove it works | proof |
 | Who to message and why now | buyer |
 | A better profile | profile |
 | Quick first replies from people they know | warm-list |
 | New people who need them this week | find-leads |
+| A script or a sequence for a whole group | scripts |
 | First messages | first-message |
 | An answer to a reply | reply |
 | People who went quiet | follow-up |
@@ -107,6 +109,8 @@ They never have to choose. Pick for them, open one at a time, and do the work in
 | Something personal for one buyer | creative |
 | What to post | posts |
 | Sending through SalesRobot | campaign |
+| Checking SalesRobot every day | salesrobot |
+| The same work ready every morning | schedule |
 
 ## Log it
 When they say what happened ("I sent all 30", "Maya replied", "Tom said March"), save it with `gym.py log` before anything else. Words to use: sent, accepted, replied, answered, yes, booked, called, won, no, stop. If a person isn't on the list, use `--add --company "<company>"`. For a booked call: `booked --call <date of the call> --note "<time>, their time"`. The reminder shows up the day before. When the call is over, use `called`. When they pay, use `won`.

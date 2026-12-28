@@ -44,6 +44,9 @@ From 300 LinkedIn chats that ended in a booked call:
 6. Every follow-up adds something new. Never "just checking in". 41% replied only after a follow-up.
 7. Answer replies fast. Half were answered within 48 minutes.
 
+## How a message sounds
+Like a friendly text to someone you respect: "Hey [name]..", one true fact about them, one easy question. Short lines and proper spelling. A small joke only if it's true and fits the person. No big words: a 10-year-old should understand every line. The member's own samples in `me.md` win over this. The 8 scripts that led to booked calls are in `../scripts/scripts.md`.
+
 ## Never
 - Never make up a fact, a number, a result, a client or a compliment. If you don't know, say so. A message with an invented fact is worse than no message.
 - Never say "I read", "I watched", "I tried" or "I saw" unless the member really did. Say it to them as a job: "Open their site first, then send this." "Saw you..." is fine for something anyone can see, once the member has opened the link and checked it.
@@ -59,7 +62,7 @@ From 300 LinkedIn chats that ended in a booked call:
 - No em dashes. No hype words: unlock, game-changer, leverage, seamless, cutting-edge, supercharge, revolutionize, delve, synergy.
 
 ## Keep LinkedIn safe
-- Under 100 connection requests in any 7 days, so up to 14 a day. Count every tool together.
+- Under 200 connection requests in any 7 days, so up to 28 a day on an active account. New or quiet accounts start with 5 a day. Count every tool together.
 - A free LinkedIn account can add a note to only 3 invites a month (LinkedIn's help page, December 2026). Premium has no such limit. On a free account, send invites without a note, write after they accept, and keep the 3 notes for the best 3 people.
 - LinkedIn messages carry pictures, PDFs, Office files and videos, not web pages. Turn a page into one with `gym.py picture <file>`, or `--pdf`, look at the result yourself, then tell the member: click the paperclip or picture button in the chat and pick this file.
 - Everyone else gets a message only if they are already connected, or an InMail or email.

@@ -1,6 +1,6 @@
 # LinkedIn Gym agents
 
-18 agents that help you go from "I do everything" to booked calls on LinkedIn.
+22 agents that help you go from "I do everything" to booked calls on LinkedIn.
 Made by Prity Kar for the Ultimate 14-Day LinkedIn Gym Challenge.
 
 They ask you about your business first. Then every agent works for **your** offer, **your** buyers and **your** way of writing.
@@ -42,12 +42,14 @@ You don't have to remember the commands. Say it in your own words and the right 
 | | Type this | Or say | What you get |
 |---|---|---|---|
 | **Set up** | `/gym:start` | "Set me up", "Start my day" | Set-up once. After that: who to answer, who to follow up with, how many new messages |
+| | `/gym:niche` | "Help me pick my niche" | Your options scored, and one kind of buyer for 14 days |
 | | `/gym:offer` | "Help me with my offer" | One buyer, one offer that's easy to say yes to, and a price you can say out loud |
 | | `/gym:proof` | "I have no case study" | One line, a short story and a case study. No results yet? The fastest honest way to earn one |
 | | `/gym:buyer` | "Who should I message?" | Your buyer, 3 signs they need help now, and the searches to find them |
 | | `/gym:profile` | "Fix my profile" | Headline, banner words, About and Featured |
 | **Get replies** | `/gym:warm-list` | "Who do I already know?" | 20 people who know you, and a message for each |
 | | `/gym:find-leads` | "Find me people who need me this week" | A checked list with the reason to write now |
+| | `/gym:scripts` | "Write my scripts" | Two full sets of messages, built on 8 scripts that led to booked calls |
 | | `/gym:first-message` | "Write messages for these people" | A short message for each person, from one real fact, with copy buttons |
 | **Turn replies into calls** | `/gym:reply` | "They replied, what do I say?" | The answer to send, and two call times in the buyer's time zone |
 | | `/gym:follow-up` | "Who went quiet?" | The next message for each person, always with something new |
@@ -56,11 +58,13 @@ You don't have to remember the commands. Say it in your own words and the right 
 | | `/gym:practice-call` | "Play the buyer" | A practice sales call, a score, and your weakest line made better |
 | | `/gym:after-call` | "I just had a call" | The recap, a one-page proposal and the follow-ups |
 | **Do more** | `/gym:campaign` | "Set up my SalesRobot campaign" | Your best message, sent inside safe limits. Nothing starts without your yes |
+| | `/gym:salesrobot` | "Run my SalesRobot day" | Who to answer, who went quiet, how the campaigns do. Every reply written, nothing sent without your yes |
+| | `/gym:schedule` | "Put my day on a schedule" | Your list ready every morning, and your numbers every evening |
 | | `/gym:lead-magnet` | "Make a guide for my buyer" | A finished one-page guide, and the messages that offer it |
 | | `/gym:posts` | "Write a post" | Posts in your voice that warm up the people you message |
 | | `/gym:creative` | "Make them a mock-up" | A mock-up, a teardown, a video script or a meme for one buyer |
 
-Start with these, in this order: **start, offer, buyer, profile, warm-list.** After that, say "start my day" and it picks for you.
+Start with these, in this order: **start, niche (only if you can't pick), offer, buyer, profile, warm-list.** After that, say "start my day" and it picks for you.
 
 ## Good to know
 
