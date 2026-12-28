@@ -1,7 +1,7 @@
 {
   "name": "gym",
-  "version": "1.3.0",
-  "description": "22 agents for the LinkedIn Gym: niche, offer, proof, buyer, profile, warm list, leads, scripts, messages, replies, follow-ups, call prep, practice calls, proposals, campaigns, a daily SalesRobot check, a schedule, lead magnets, posts and mock-ups. They ask about your business first, then work for it.",
+  "version": "1.4.0",
+  "description": "22 agents for the LinkedIn Gym: niche, offer, proof, buyer, profile, warm list, leads, scripts, messages, replies, follow-ups, call prep, practice calls, proposals, campaigns, a daily SalesRobot check, a schedule, lead magnets, posts and mock-ups. They ask about your business first, save it in a card/second brain folder on your computer, then work from it.",
   "author": {
     "name": "Prity Kar",
     "url": "https://github.com/prity-creator"

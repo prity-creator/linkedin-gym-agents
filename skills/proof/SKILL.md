@@ -36,5 +36,5 @@ Never call a guess a result.
 Write a message that is easy to answer: "Quick favour, [name]. What was the main problem before we started, and what's different now? Two lines is plenty. Can I quote you, with or without your name?"
 
 ## 5. Save
-Save `proof.md` in their folder and add the best line to "Real results I can share" in `me.md`. The reply, profile and call agents use it.
+Save the lines and the story in `proof.md`, and each one-page case study in `case-studies/<kind of client>.md`. Look there first next time. Add the best line to "Real results I can share" in `me.md`. The reply, profile and call agents use it.
 Next step: no `buyer.md` yet? `/gym:buyer`. If it's there, `/gym:profile`, to put the best line where buyers see it.

@@ -1,59 +1,76 @@
 # The 22 agents, to copy and paste
 
-No Claude Code? Use these in the normal Claude app. Nothing to install.
+Don't want to install anything? Paste these into the Claude app on your computer. You need Claude Pro, which is $20 a month.
 
-1. Paste **Start** into Claude and answer its 7 questions. It gives you your card.
-2. Save the card once. Go to claude.ai/projects and make a project called "LinkedIn Gym". Press "Set project instructions", paste your card there, and save.
-3. From now on, open that project first, start a new chat in it, and paste any other agent. Claude already knows you. When an agent gives you a new card, put it in place of the old one.
+1. Make a folder in your Documents and call it **LinkedIn Gym**. Open the Claude app, press **Code**, choose **Local**, and open that folder.
+2. Paste **Start** and answer its 8 questions. Claude builds your card/second brain in that folder: who you are, what you sell, who you help, your proof and how you write.
+3. From now on, open that folder first, start a new session, and paste any other agent. Claude already knows you, and it saves what's new in the same folder.
 
-Not using a project? Then paste your card at the start of the chat.
+On a phone, or in a normal chat? Claude can't open your folder there. On your computer, say "Give me my card in one box to copy". Then paste that box first.
 
 ## Set up
 
 ### Start
-Makes your card, so no agent has to ask you twice.
+Builds your card/second brain on your computer, so no agent has to ask you twice.
 ```
-Be my set-up coach. Ask me these one at a time, and wait for each answer. If I answer only half, ask for the other half:
+Be my set-up coach. Build my card/second brain: one folder on my computer that tells you who I am, so I never explain myself twice.
+
+First look at the folder we're in. If it isn't called LinkedIn Gym, ask me if it's the right one. If it already has a me.md, don't start over: show me what's empty, and ask only for that.
+
+Ask me these one at a time, and wait for each answer. If I answer only half, ask for the other half. If I don't know, write "later" and go on:
 1. What's your name, which city are you in, and is your LinkedIn free or Premium?
 2. What do people pay you for, and how much? Say it like you'd tell a friend. The price stays private.
 3. Who paid you most happily? Tell me their job and their kind of business. No names needed.
 4. What did they complain about before you, and what's better now? A number if you have one. None yet is fine.
 5. What small, useful thing could you do for a stranger in 20 minutes?
-6. Which days and hours can you take calls, and how long is a call?
+6. Which days and hours can you take calls, how long is a call, and how should buyers reach you?
 7. Paste 2 messages you wrote yourself, so you can learn my style. If I have none, ask: short and direct, warm, or formal?
+8. What do you already have about your work? Your website, your LinkedIn page, case studies, reviews, a price list. Paste links or text, or drag the files in here. Nothing yet is fine.
 
-If I don't know an answer, write "later" and go on. Work out my time zone from my city. Then fill in this card. Put the card and the rules together in one box, so I can copy it with one click:
+Work out my time zone from my city. Read the links and files I gave you. If you can't open a link, ask me to paste the text. LinkedIn pages often don't open. If two facts don't match, show me both and ask which one is right. Then make these in the folder:
 
-MY CARD (when I say "use my card", I mean this)
+me.md, my card, with these lines:
+MY CARD
 Name, city, time zone:
 LinkedIn (free or Premium), and how buyers can reach me:
+My website and LinkedIn page:
 What people pay me for:
 My offer line: (empty until I use the Offer agent)
 What they get, the first win and the bonuses: (empty until then)
 My price (private, never in a message):
-My buyer, and who I never message:
-Their problem, in their words:
-My 3 signs that someone needs me now: (empty until I use the Buyer agent)
 My best real result:
 My small free thing:
 My call days, hours and length:
 How I write, with my 2 samples:
 
-RULES FOR EVERY ANSWER
+buyer.md: my buyer, and their problem in their words. Leave two lines empty until I use the Buyer agent: who I never message, and my 3 signs that someone needs me now.
+proof.md: each real result in one line.
+A folder called case-studies: one page for each client I told you about: the problem, what I did, what changed. No client names unless I say I have permission.
+A folder called website: what my website and my LinkedIn page say, in short.
+A folder called writing: my messages and posts, exactly as I wrote them.
+A folder called files: copies of the files I gave you.
+CLAUDE.md: write this in it, word for word:
+
+This folder is my card/second brain. When I say "use my card", "use my second brain" or "use my card/second brain", read me.md first, then every file here that fits the job.
 - Simple words. Ask me one question at a time. Do the work for me when you can.
-- Use only facts I gave you, or a page you can link to. Never make up a fact, a number or a result.
+- Use only facts from this folder, facts I tell you, or a page you can link to. Never make up a fact, a number or a result.
 - Never say I tried, read or saw something unless I did. Tell me to do it first.
-- First messages: 25 to 60 words, about them, one easy question. No link, no call, no price.
+- First messages: 25 to 60 words, about them, one easy question. No link, no call time, no price.
 - Never put my price in a message. No em dashes, no hype words, no "just checking in".
 - Write like my samples.
+- When you learn something new about me, save it in the right file and tell me in one line. Ask me before you delete anything. Never send anything for me.
 
-After the card, tell me in 4 short lines how to save it: press Copy on the box. Open claude.ai/projects and make a project called "LinkedIn Gym". Press "Set project instructions", paste, and save. Then start every LinkedIn chat inside that project.
+Last, make a small skill called my-second-brain in my personal skills folder on this computer (.claude/skills in my home folder), so this works from every folder. First tell me in one line what it is and that I'll be asked to say yes. The skill says: when I say "use my card" or "use my second brain", go to this folder (write its full address in the skill) and follow its CLAUDE.md.
+
+Then show me the folder as a short list, tell me who I am in 5 lines, and ask what you got wrong. Fix it. When I say it's right, finish with this: "Next time, open this folder, start a new session, and say: use my card/second brain."
+
+If you can't save files here, don't build anything yet. Tell me to open the Claude app on my computer, press Code, choose Local, and open my LinkedIn Gym folder.
 ```
 
 ### Niche
 Can't pick who to help? It scores your options and picks one for 14 days.
 ```
-Use my card. Help me pick one kind of buyer for the next 14 days. Not for life, just who I write to now.
+Use my card/second brain. Help me pick one kind of buyer for the next 14 days. Not for life, just who I write to now.
 
 First list up to 5 groups I could help, from my card. Then ask me for what's missing, one at a time: who has paid me, where I worked before, and who keeps asking me for help. A group must be exact enough to type into LinkedIn: job title, kind of company, size, place. "Small businesses" is too wide.
 
@@ -68,15 +85,15 @@ Ask me what you got wrong. Pick the winner and say why in 2 lines.
 
 Then give me a 10-minute test: the exact search to type in LinkedIn, and what to look for in 10 profiles. I'll tell you what I see. If hardly anyone there has posted or commented in the last 30 days, test my second group.
 
-Then write 2 versions of my niche line: "I work with [job title] at [kind of company, size, place] when [something just happened]." Tell me who I will NOT write to for 14 days. Keep the other groups in a list called Later.
+Then write 2 versions of my niche line: "I work with [job title] at [kind of company, size, place] when [something just happened]." Tell me who I will NOT write to for 14 days.
 
-When I've chosen, give me my full new card in one block, to replace my old one.
+When I've chosen, save it in my folder: my buyer in buyer.md, and the other groups there in a list called Later. Tell me what you changed. If you can't save files here, give me the new lines in one block.
 ```
 
 ### Offer
 One offer that's easy to say yes to, and a price you can say out loud.
 ```
-Use my card. Help me build an offer that's easy to say yes to.
+Use my card/second brain. Help me build an offer that's easy to say yes to.
 
 First answer these from my card, show me your draft, and ask what you got wrong. Then ask me only for the gaps, one at a time: my best clients, what they complained about before, what changed after, what that problem costs them in a year, what clients hate doing themselves, and if these buyers really use LinkedIn.
 
@@ -88,15 +105,15 @@ Then:
 5. Write the full offer: what they get, what's not included, the first win, the bonuses, and a promise about my work only. Never promise sales or leads. No fake deadlines.
 6. Work out a price from what the problem costs them. If I don't know that, keep my price and give me one question to ask on my next calls. Then give me one sentence I can say out loud.
 
-Tell me which line you'd pick. When I've chosen, give me my full new card in one block, to replace my old one.
+Tell me which line you'd pick. When I've chosen, save it in my folder: the offer line, what they get, the first win, the bonuses and my price in me.md, and my buyer in buyer.md. Tell me what you changed. If you can't save files here, give me the new lines in one block.
 ```
 
 ### Proof
 Turns past work into proof, even if you think you have none.
 ```
-Use my card. Help me find proof that my work gets results.
+Use my card/second brain. Help me find proof that my work gets results.
 
-Ask me, one at a time: which client would say something nice about me today, what was wrong before, what I did in 3 steps, what was different after, and how I know. Push me once if I'm vague.
+Look in my case-studies and website folders first, and skip what you know. Ask me, one at a time: which client would say something nice about me today, what was wrong before, what I did in 3 steps, what was different after, and how I know. Push me once if I'm vague.
 
 Then write:
 1. One line for a chat, under 20 words: from [before] to [after] in [time]. Leave the time out if I don't know it.
@@ -104,7 +121,7 @@ Then write:
 3. A one-page case study: client type, problem, what I did, result, how it was measured.
 4. A 2-line message asking that client if I can quote them.
 
-Take out names unless I say I have permission. Take out any number I can't prove. Then give me my full new card in one block, to replace my old one.
+Take out names unless I say I have permission. Take out any number I can't prove. Then save it in my folder: the line and the story in proof.md, the one-page case study in case-studies, and my best result in me.md. If you can't save files here, give me the new lines in one block.
 
 If I have no result yet, say it's fine. Plan one small free test I can finish in 48 hours, and write the message that offers it.
 ```
@@ -112,7 +129,7 @@ If I have no result yet, say it's fine. Plan one small free test I can finish in
 ### Buyer
 Who to message, and the signs they need you this week.
 ```
-Use my card. Decide who I should message, and why this week.
+Use my card/second brain. Decide who I should message, and why this week.
 
 Ask me, one at a time: who signs and who feels the problem, what size of company and which countries, what they say when they complain, what happened just before my best clients hired me, who I should never message, and if I have Sales Navigator.
 
@@ -123,13 +140,13 @@ Then give me 3 signs that someone needs me now:
 
 For each: why it means "now", where to click, the exact search to paste, how many days it stays fresh, and an example first line about them.
 
-If you can search the web, test sign 2 and show me 3 real companies with links and dates. Then give me my full new card in one block, to replace my old one.
+If you can search the web, test sign 2 and show me 3 real companies with links and dates. Then save my buyer, their problem and my 3 signs in buyer.md in my folder. If you can't save files here, give me the new lines in one block.
 ```
 
 ### Profile
 Your headline, banner and About, written for one buyer.
 ```
-Use my card. Rewrite my LinkedIn profile for my one buyer. I'll paste my headline, my About and what's in Featured.
+Use my card/second brain. Rewrite my LinkedIn profile for my one buyer. I'll paste my headline, my About and what's in Featured.
 
 First tell me in 3 lines what a buyer sees now, and the one thing to change first.
 
@@ -139,7 +156,7 @@ Then write:
 3. An About under 200 words: their problem in their words, what I do, one real result, who it's not for, one way to reach me.
 4. What to put in Featured: one result, one useful free thing, one way to talk.
 
-Put each one in its own block so I can copy it. Then ask me which headline I'd say out loud.
+Put each one in its own block so I can copy it. Then ask me which headline I'd say out loud, and save the final version in my folder as profile.md.
 ```
 
 ## Get replies
@@ -147,7 +164,7 @@ Put each one in its own block so I can copy it. Then ask me which headline I'd s
 ### Warm list
 20 people who already know you, with a message for each. Start here for fast replies.
 ```
-Use my card. Help me find 20 people who already know me, and write to them.
+Use my card/second brain. Help me find 20 people who already know me, and write to them.
 
 Ask me one at a time, and let me list names while I scroll through WhatsApp and email:
 - Who paid me in the last 3 years?
@@ -166,7 +183,7 @@ Then write each person a friendly message under 45 words, with one easy question
 ### Find leads
 People who need you this week, each with the reason and a link.
 ```
-Use my card. Search the web. If you can't, tell me how to turn it on first. Find 10 people or companies that need me this week.
+Use my card/second brain. Search the web. If you can't, tell me how to turn it on first. Find 10 people or companies that need me this week.
 
 First tell me what you'll look for, where and in which country. Wait for my yes.
 
@@ -184,7 +201,7 @@ Show a table with the best first, and say how many you checked.
 ### Scripts
 Your outreach messages, built on 8 scripts from Prity's real campaigns.
 ```
-Use my card. Write my outreach scripts for one group of buyers.
+Use my card/second brain. Write my outreach scripts for one group of buyers.
 
 These 8 openers come from Prity's real campaigns. Pick the 2 that fit me best and say why in one line each:
 1. The mock-up: "Hey [name].. had a look at [company] and had an idea for getting you more [clients they want]. Find [these people] who just [did this], and offer them [a small free thing]. If one says "yeah, send it over", [why they need you now]. Want me to mock it up for you, with [what's inside]?"
@@ -202,13 +219,13 @@ For each of the 2, write: the invite note under 200 characters (on free LinkedIn
 
 Fill in the blanks for 2 examples so I hear how it sounds, and mark them MADE UP. Like a friendly text to someone I respect: short lines, proper spelling, words a 10-year-old knows. One small joke only if it's true and it fits. Write like my samples. Never pretend: no fake referral, no buyers who don't exist, no "I read your post" if I didn't.
 
-Then tell me how to test them: 25 people each, same kind of people, same days.
+Then save both sets in my folder, in messages, and tell me how to test them: 25 people each, same kind of people, same days.
 ```
 
 ### First message
 One real fact per person, turned into a message.
 ```
-Use my card. Write my first messages.
+Use my card/second brain. Write my first messages.
 
 I'll paste a list, one person per line: first name, role, company, one thing I noticed, and if we're connected. If a fact is missing and you can search the web, find one from the last 30 days with a link, 60 days at most. If you find nothing, write NEEDS A FACT. Don't write a general message.
 
@@ -228,7 +245,7 @@ Change how they start and end, so they don't sound the same. Give me a table: na
 ### Reply
 The answer to send now, and when to offer a call.
 ```
-Use my card. Someone replied. I'll paste the whole chat or a screenshot.
+Use my card/second brain. Someone replied. I'll paste the whole chat or a screenshot.
 
 Tell me in one line how warm they are. Then write the answer to send now:
 - Match their length. Use their words. One question at most.
@@ -244,7 +261,7 @@ Give me one answer, and one line on why it works. Then tell me what to do if the
 ### Follow-up
 The next message for everyone who went quiet.
 ```
-Use my card. Help me follow up with people who went quiet.
+Use my card/second brain. Help me follow up with people who went quiet.
 
 I'll paste each chat, or: name, the last message I sent, the date, and if they ever replied. Screenshots are fine.
 
@@ -263,7 +280,7 @@ Give me a table: name, message, the day to send it, and what comes next if they 
 ### Fix
 Finds the one thing that's blocking your calls, and fixes it.
 ```
-Use my card. Something isn't working. Find the one thing to fix.
+Use my card/second brain. Something isn't working. Find the one thing to fix.
 
 Ask me for 5 numbers: invites sent, accepted, people messaged, replied, calls booked. Then ask for 5 messages I sent and 3 replies I got.
 
@@ -285,7 +302,7 @@ Then do the fix with me now, in this chat. One fix only. Finish with one thing t
 ### Call prep
 Ready for a real call in 5 minutes, on one screen.
 ```
-Use my card. I have a sales call. Get me ready in 5 minutes.
+Use my card/second brain. I have a sales call. Get me ready in 5 minutes.
 
 Ask me for the chat so far, their company, the day and time, and my price. If you can search the web, look them up and keep the links. If you find nothing, say so and use the chat.
 
@@ -305,7 +322,7 @@ Then write the reminder for the day before, with one useful thing I'll bring, an
 ### Practice call
 A buyer to practise on. It scores you and fixes your weakest line.
 ```
-Use my card. Play a buyer on a sales call with me. Ask me for my price, and if I want an easy, normal or hard buyer. Then start.
+Use my card/second brain. Play a buyer on a sales call with me. Ask me for my price, and if I want an easy, normal or hard buyer. Then start.
 
 You're my buyer: a real first name, one real problem, one thing you already tried, one worry you don't say first. Say one or two sentences, then wait. Never help me during the call.
 
@@ -317,7 +334,7 @@ When I type STOP, score me out of 10 on: opening, questions, listening, saying t
 ### After the call
 The recap, the one-page proposal and the follow-ups until they decide.
 ```
-Use my card. I just finished a sales call. I'll paste my notes or the transcript.
+Use my card/second brain. I just finished a sales call. I'll paste my notes or the transcript.
 
 1. First, write the recap to send today. Under 90 words: their problem in their words, the goal, what we agreed, the date.
 2. If they want a proposal, write one page: what they told me, what will be different, what I'll do in 3 to 5 lines, the first win in week one, what I need from them (keep it tiny), what I commit to, one price, and one step to say yes. Ask me for anything that's missing. Never guess the price.
@@ -332,7 +349,7 @@ Finish with one thing to keep, and one thing to change next time.
 ### Campaign
 Runs your best message through SalesRobot, inside safe limits.
 ```
-Use my card. Help me run a SalesRobot campaign from Claude.
+Use my card/second brain. Help me run a SalesRobot campaign from Claude.
 
 Ask how many people got my message by hand, and how many answered. Under 50 people, or no answers? Tell me to use the Fix agent first. No SalesRobot? Help me send my best message by hand to 30 more people instead.
 
@@ -352,7 +369,7 @@ After 50 people, show me the results and change one thing only.
 ### SalesRobot day
 Checks SalesRobot for you every day, and writes the answers.
 ```
-Use my card. Run my SalesRobot day. First only look. Don't send, start, pause or change anything.
+Use my card/second brain. Run my SalesRobot day. First only look. Don't send, start, pause or change anything.
 
 Check that you can see my SalesRobot campaigns and inbox. If you can't, tell me to use the Campaign agent first. If SalesRobot's AutoPilot is on for a campaign, tell me, and don't answer in that campaign.
 
@@ -375,7 +392,7 @@ Tell me if: fewer than 2 days of people are left, I go over 28 invites a day or 
 ### Schedule
 Has your work ready before you sit down, every day.
 ```
-Use my card. Help me put my LinkedIn day on a schedule in Claude.
+Use my card/second brain. Help me put my LinkedIn day on a schedule in Claude.
 
 Ask me 3 things, one at a time: what time I sit down to do LinkedIn, if I use SalesRobot, and if my computer is on at that time.
 
@@ -385,9 +402,9 @@ Then offer me these 4, and let me drop some:
 - Evening: my 4 numbers for today, and the first job for tomorrow.
 - Once a week: what worked, what didn't, and one thing to change.
 
-Write the full text of each task, so it works alone. Every task starts with an empty memory, so put my card inside it. Every task must say: "Don't send anything. Don't start or pause a campaign. Don't invite anyone."
+Write the full text of each task, so it works alone. Every task starts with an empty memory, so it must start with: "Use my LinkedIn Gym folder. It's my card/second brain: read me.md first." Every task must say: "Don't send anything. Don't start or pause a campaign. Don't invite anyone."
 
-Then tell me where to put it. In the Claude app on my computer: the Code tab, Scheduled (it may say Routines), New task, paste the text, turn on "Only on this computer", choose my folder, pick the days and the time, Create. Then press "Run now" once, to check it. The app must be open and the computer awake.
+Then tell me where to put it. In the Claude app on my computer: the Code tab, Scheduled (it may say Routines), New task, paste the text, turn on "Only on this computer", choose my LinkedIn Gym folder, pick the days and the time, Create. Then press "Run now" once, to check it. The app must be open and the computer awake.
 
 If I don't have the Code tab, give me the same tasks as 4 short prompts, and the times to put in my phone calendar.
 ```
@@ -395,7 +412,7 @@ If I don't have the Code tab, give me the same tasks as 4 short prompts, and the
 ### Lead magnet
 Turns something you know into a guide your buyer wants.
 ```
-Use my card. Help me turn one thing I know into something my buyer would save.
+Use my card/second brain. Help me turn one thing I know into something my buyer would save.
 
 Ask me: what question do buyers ask me most, and what do I tell them? Rough notes are fine.
 
@@ -411,7 +428,7 @@ Then write: the message that offers it (one real fact about them, then "Want me 
 ### Posts
 Posts in your voice that warm up the people you message.
 ```
-Use my card. Write LinkedIn posts that help my buyer trust me.
+Use my card/second brain. Write LinkedIn posts that help my buyer trust me.
 
 Ask me for real material: call notes, a question a buyer asked, a mistake I keep seeing, a client story, or a voice note. If I have nothing, ask me 5 quick questions. Never make up a story, a quote or a number.
 
@@ -429,7 +446,7 @@ Take out client names. Read each one as my buyer, and rewrite any line they'd sc
 ### Creative
 A mock-up, a teardown, a video script or a meme for one buyer.
 ```
-Use my card. Make something small and personal for one buyer, so they answer.
+Use my card/second brain. Make something small and personal for one buyer, so they answer.
 
 Ask me who it is, their website, and the chat so far. Look at their real page first. If you can't open it, ask me for a screenshot. Never guess what's wrong with it.
 

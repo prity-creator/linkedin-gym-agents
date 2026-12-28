@@ -31,7 +31,7 @@ Match their length and tone. A 9-word reply gets a short answer. Use their words
 | "We have someone" | Happy, or used to it | "Good, then you know what works. If you could change one thing about it, what would it be?" |
 | "We do it in-house" | Proud, or stretched | "Nice. Who looks after it, and what do they never have time for?" |
 | "We tried it and it didn't work" | Afraid of losing money again | "I'd be careful too. What went wrong: [A], [B] or [C]?" |
-| "Do you have case studies?" | Wants proof | The closest real result from `proof.md` or `me.md`. None yet? Say so, and offer a small first piece of work to judge |
+| "Do you have case studies?" | Wants proof | The closest real result from `proof.md`, `case-studies/` or `me.md`. None yet? Say so, and offer a small first piece of work to judge |
 | "Let me think about it" | Something isn't clear | "Of course. What's the one thing you'd want to be sure of first?" |
 | "I need to ask my partner" | A real second person, or a soft no | "What will they want to know first? I'll write you a short answer you can forward." |
 | "I'm not the right person" | A door to the right one | Thank them, ask who, and ask if you may say they pointed you there |

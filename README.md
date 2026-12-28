@@ -3,9 +3,9 @@
 22 agents that help you go from "I do everything" to booked calls on LinkedIn.
 Made by Prity Kar for the Ultimate 14-Day LinkedIn Gym Challenge.
 
-They ask you about your business first. Then every agent works for **your** offer, **your** buyers and **your** way of writing.
+They ask you about your business first, and build your **card/second brain**: one folder on your computer with who you are, what you sell, who you help, your case studies, your website and how you write. Then every agent reads that folder and works for **your** offer, **your** buyers and **your** way of writing.
 
-**No Claude Code?** Every agent also has a copy-paste version for the normal Claude app: see [COPY-PASTE.md](COPY-PASTE.md).
+**Don't want to install anything?** Every agent also has a copy-paste version, with nothing to install: see [COPY-PASTE.md](COPY-PASTE.md).
 
 ## Install (2 minutes)
 
@@ -34,6 +34,24 @@ claude plugin marketplace add prity-creator/linkedin-gym-agents
 ```
 claude plugin install gym@linkedin-gym
 ```
+
+## Your card/second brain
+
+The first agent makes a folder called `LinkedIn Gym` on your computer:
+
+```
+LinkedIn Gym
+  me.md           your card: who you are, your offer, your call times, how you write
+  buyer.md        who you help, and the signs that they need you now
+  proof.md        your real results
+  case-studies/   one page for each client
+  website/        what your website and LinkedIn page say
+  writing/        messages and posts you wrote yourself
+  files/          price list, photos, PDFs
+  CLAUDE.md       tells Claude to read all of this
+```
+
+Say "use my card" or "use my second brain" in any folder, and Claude finds it. Got something new? Say "add this to my second brain". You made it with the copy-paste version first? The agents use the same folder, so you don't start again.
 
 ## The agents
 

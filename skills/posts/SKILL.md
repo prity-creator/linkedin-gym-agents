@@ -5,7 +5,7 @@ description: 'Writes LinkedIn posts that warm up the exact people the member is 
 
 # Posts
 
-First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md`, `buyer.md` and, if it's there, `proof.md`. People look at your last few posts before they answer your message. That is what posts are for here: helping the messages work. Messages come first, posts second.
+First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md`, `buyer.md` and, if they're there, `proof.md`, `case-studies/` and `writing/`. People look at your last few posts before they answer your message. That is what posts are for here: helping the messages work. Messages come first, posts second.
 
 ## 1. Get real material
 Never write from nothing. Ask for one of these for one post, and at least 3 different ones for two weeks: a call transcript or notes, a question a buyer asked, a mistake they keep seeing, a client story, or a 3-minute voice note. No material? Ask 5 quick questions: "What did a buyer ask you this week?" "What do people in your field get wrong?" "What did you change your mind about?" "What small thing got a client a result?" "What would you never do?"

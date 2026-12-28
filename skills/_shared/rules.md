@@ -11,24 +11,32 @@
 - Finish with one clear next step, not a list.
 - Reply in the language they write in. Messages to buyers are in the buyer's language.
 
-## Where their things are kept
-Everything is in one folder, so every agent remembers them:
+## Where their things are kept: their card/second brain
+Everything is in one folder on their computer, called LinkedIn Gym. `me.md` is their card. The whole folder is their second brain. They may say either word, or "card/second brain": it's the same thing.
 - If the current folder has a `me.md`, use the current folder.
-- If not, use `~/LinkedIn Gym/`.
+- If not, run `gym.py where`. It looks in their home folder, Documents, Desktop and OneDrive. Never start a second one when one exists.
 
-| File | What is in it |
+| Where | What is in it |
 |---|---|
-| `me.md` | who they are, their offer line, real results, call times, how they write |
+| `me.md` | their card: who they are, their offer line, real results, price, call times, how they write |
 | `buyer.md` | their one buyer, that buyer's problem, the signals, where to look |
+| `proof.md`, `case-studies/` | their results, and one page for each client |
+| `website/`, `profile.md` | what their website and LinkedIn page say |
+| `writing/` | messages and posts they wrote themselves |
+| `files/` | price list, photos, logo, PDFs |
 | `people.csv` | everyone they contacted, and what happened |
-| `messages/` | messages waiting to be sent |
-| `leads/` | lists of people to contact |
-| `proof.md`, `profile.md`, `fixes.md`, `practice.md` | their proof, their profile, what they changed, their call scores |
+| `messages/`, `leads/` | messages waiting to be sent, and lists of people to contact |
+| `fixes.md`, `practice.md` | what they changed, their call scores |
 | `calls/`, `posts/`, `lead-magnets/`, `creative/` | call plans and proposals, posts, guides, mock-ups |
+| `CLAUDE.md` | tells Claude how to use this folder, even without these agents |
+
+When someone says "use my card" or "use my second brain", read `me.md`, then every file above that fits the job, before you answer. A case study, a line from their website or a message they wrote beats anything general.
+Some people made their folder with the copy-paste version of Start. The labels may be a little different. Keep their words, and add only what's missing.
+A `buyer.md` with no signs in it yet is only a start: treat it as missing, so the `buyer` agent still gets its turn.
 
 If `me.md` is missing, don't send them away. Ask only what you need for this job, save the answers to `me.md`, and carry on. At the end, tell them `/gym:start` finishes the set-up.
 If you can't save files (for example in a normal chat), ask them to paste what you need, and give the result as text.
-Update these files when something changes. Never delete a line without asking.
+When you learn something new about them, save it in the right file and say so in one line. Never delete a line without asking.
 
 ## The helper
 `gym.py` sits next to this file. It keeps the list of people, says who needs an answer, checks messages, works out call times and makes a page with copy buttons. Run it with `python3` (on Windows: `py` or `python`). It needs nothing installed. If Python is missing, do the same job by hand. Don't make them install it.

@@ -1,6 +1,6 @@
 ---
 name: start
-description: 'Sets up the LinkedIn Gym agents for one member, then runs their day. Asks about their business, buyers, results, call times and writing style, and saves it so every other gym agent knows them. After set-up it says who to answer, who to follow up with and how many new messages to send. Use when someone says "start", "set me up", "start my day", "what do I do today", "log this", "I sent these", "he replied", "how am I doing", "my numbers" or opens the gym for the first time.'
+description: 'Sets up the LinkedIn Gym agents for one member, then runs their day. Asks about their business, buyers, results, call times and writing style, and builds their card/second brain: one folder on their computer that every other gym agent reads. After set-up it says who to answer, who to follow up with and how many new messages to send. Use when someone says "start", "set me up", "make my card", "build my second brain", "use my card", "use my second brain", "add this to my second brain", "start my day", "what do I do today", "log this", "I sent these", "he replied", "how am I doing", "my numbers" or opens the gym for the first time.'
 ---
 
 # Start
@@ -9,31 +9,43 @@ First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`. Then look for their `me.md
 - No `me.md`, or they ask to change something: do **Set up**.
 - `me.md` is there: do **Today**.
 - They tell you what they sent or who replied: do **Log it**.
-- They paste a card, or say "Here is my card. Save it.": run `gym.py init`, fill in `me.md` from the card, and put their buyer, the problem and the signs in `buyer.md`. Ask only for what's empty and needed today. Then say where it's saved.
+- They say "use my card" or "use my second brain", with or without a job: read `me.md` and what fits, then do the job with the right agent below. No job? Say in 5 short lines who they are, who they help, their best result, their free thing and what's still empty.
+- They paste a card, a case study, a link, a price list or a file, or say "add this to my second brain": run `gym.py init` if there's no folder, save it in the right place (see the table in `rules.md`), and say where in one line. Ask only for what's empty and needed today.
 
-## Set up (about 8 minutes)
-Say: "I'll ask you a few short questions, one at a time. Say skip whenever you like. Your answers are saved in a folder on your own computer. Claude reads them to help you, like anything you type here. Prity and the other members can't see them."
+## Set up: build their card/second brain (about 10 minutes)
+Say: "I'll ask you a few short questions, one at a time. Say skip whenever you like. Your answers go in a folder on your own computer. That's your card, or your second brain. Claude reads it to help you, like anything you type here. Prity and the other members can't see it."
 
-1. Run `gym.py init` to make their folder.
+1. Run `gym.py init`. It makes the folder, with a place for case studies, website, writing and files. If they already have one, use that one and ask only for what's empty.
 2. Ask in this order. Wait for each answer. If they answer only half, ask for the other half. Skip what they already told you.
    1. "What's your name, which city are you in, and is your LinkedIn free or Premium?" Work out the time zone yourself.
    2. "What do people pay you for? Say it the way you'd tell a friend."
-   3. Read `${CLAUDE_SKILL_DIR}/../_shared/by-business.md` and find the closest row. Ask that row's first question.
+   3. Read `${CLAUDE_SKILL_DIR}/../_shared/by-business.md` and find the closest row. Ask that row's first question, unless question 4 will answer it.
    4. "Who paid you most happily? Tell me their job and their kind of business. No names needed." Then: "What did they complain about before you, and what's better now? A number if you have one." No clients yet? Follow "no results yet" in that file.
    5. "What small, useful thing could you do for a stranger in 20 minutes?" Offer the example from their row.
-   6. "Which days and hours can you take calls, and how long is a call?"
+   6. "Which days and hours can you take calls, how long is a call, and how should buyers reach you?"
    7. "Paste 2 or 3 messages or posts you wrote yourself." This is how the agents learn their style. If they have none, ask: "Do you write short and direct, warm and chatty, or more formal?"
-   8. "How many calls do you want to book in these 14 days?"
-   Don't ask about price here. The offer agent does that.
-3. Save `me.md` with the template below. Show them 5 lines: who they are, who they help, their best result, their free thing, their goal. Ask: "Did I get anything wrong?" Fix it.
-4. End with: "You won't need to remember any commands. Just say what you want to do, or say 'start my day'." Then one next step. Before 4 January 2027: "Next, let's list 20 people who already know you. Say: warm list." From 4 January: "Next, let's find your one offer. Say: help me with my offer." Once, tell them they can also type /gym:warm-list or /gym:offer and press Enter.
+   8. "What do you already have about your work? Your website, your LinkedIn page, case studies, reviews, a price list. Paste links or text, or drag the files in here. Nothing yet is fine."
+   9. "How many calls do you want to book in these 14 days?"
+   Don't ask about price here. The offer agent does that. If they tell you, or it's in their price list, save it as private.
+3. Save everything in its place:
+   - `me.md`: their card, with the template below.
+   - `buyer.md`: their best kind of client and that client's problem, in the client's own words. The `buyer` agent does the rest.
+   - `proof.md`: each real result in one line. `case-studies/<kind of client>.md`: one page for each client they told you about: the problem, what they did, what changed, how they know. No client name unless they say they have permission.
+   - `website/website.md` and `website/linkedin.md`: what each page says, in short: who it's for, what they sell, the words they use, proof. Open the link yourself. If you can't, ask them to paste the text.
+   - `writing/`: their messages and posts, exactly as pasted.
+   - `files/`: copies of the files they gave you. Copy, never move. Read them, and put the facts in the right page.
+   Two facts that don't match (a price on the website and another in the price list)? Show both and ask which one is right. Empty places are fine on day one.
+4. Show them 5 lines: who they are, who they help, their best result, their free thing, their goal. Ask: "Did I get anything wrong?" Fix it.
+5. Show the folder as a short list, with one plain line on what each part is for. Say: "Anything new you tell me goes in there. Got a case study or a link later? Say: add this to my second brain."
+6. End with: "You won't need to remember any commands. Just say what you want to do, or say 'start my day'." Then one next step. Before 4 January 2027: "Next, let's list 20 people who already know you. Say: warm list." From 4 January: "Next, let's find your one offer. Say: help me with my offer." Once, tell them they can also type /gym:warm-list or /gym:offer and press Enter.
 
 ```
-# Me
+# My card
 - Name:
 - City and time zone:
 - LinkedIn: <free, Premium or Sales Navigator>
 - How buyers reach me (link or email):
+- Website and LinkedIn page:
 - Brand colour:
 - What people pay me for:
 - Type of business: <closest row in by-business.md>

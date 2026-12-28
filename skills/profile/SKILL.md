@@ -5,7 +5,7 @@ description: 'Rewrites a LinkedIn profile for one buyer: headline, banner words,
 
 # Profile
 
-First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md` and `buyer.md`. If there is no offer line yet, run the `offer` agent first, because the profile repeats that line. If there is no `buyer.md`, ask two things: who is this profile for, and what do they complain about? Use the answers, and send them to the `buyer` agent next.
+First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md`, `buyer.md` and, if they're there, `proof.md` and `website/`. If there is no offer line yet, run the `offer` agent first, because the profile repeats that line. If there is no `buyer.md`, ask two things: who is this profile for, and what do they complain about? Use the answers, and send them to the `buyer` agent next.
 
 People open the profile right after they read the message. It has 5 seconds to answer: is this for me, and can I trust them?
 

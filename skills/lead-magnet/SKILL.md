@@ -5,7 +5,7 @@ description: 'Turns one thing the member knows into a useful one-page guide, che
 
 # Lead magnet
 
-First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md` and `buyer.md`. The test: would the buyer feel silly not asking for it? It should take them 10 minutes to use and work even if they never hire the member. One good one beats six.
+First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md`, `buyer.md` and, if they're there, `case-studies/` and `website/`. The test: would the buyer feel silly not asking for it? It should take them 10 minutes to use and work even if they never hire the member. One good one beats six.
 
 ## 1. Pick the idea
 Ask: "What question do buyers ask you most?" and "What do you tell them?" Voice notes and messy notes are fine. Look at the replies in their chats too: the best titles are already there.

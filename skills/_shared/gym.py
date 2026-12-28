@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Helper for the LinkedIn Gym agents. Python 3.9+, nothing to install, nothing leaves the computer.
 
-  gym.py init                                    make the folder and the people list
+  gym.py init                                    make the card/second brain folder and the people list
+  gym.py where                                   say which folder is used
   gym.py add --name "Ana Diaz" --company Acme --role Founder --signal "hiring an editor" --how invite
   gym.py add --file leads/2027-01-06.csv         add many people (.csv or a messages .json), skips anyone already there
   gym.py log "Ana Diaz" sent                     sent, accepted, replied, answered, yes, booked, called, won, no, stop
@@ -18,7 +19,8 @@
   gym.py page messages/2027-01-06.json           a page with copy buttons
   gym.py picture creative/acme/idea.html         a PNG to attach to a LinkedIn message, --pdf for a PDF, --size 1080x1350
 
-Add --dir "<folder>" to use a folder other than the current one or ~/LinkedIn Gym.
+It finds the LinkedIn Gym folder by itself: this folder, then home, Documents, Desktop or OneDrive.
+Add --dir "<folder>" to use another one.
 Add --date YYYY-MM-DD to act as if it were another day.
 """
 import argparse
@@ -51,7 +53,26 @@ def fail(msg):
 def folder(a):
     if a.dir:
         return Path(a.dir).expanduser()
-    return Path.cwd() if (Path.cwd() / "me.md").exists() else Path.home() / "LinkedIn Gym"
+    here, home, name = Path.cwd(), Path.home(), "LinkedIn Gym"
+    if there(here / "me.md"):
+        return here
+    places = [home / name] + [home / x / name for x in ("Documents", "Desktop", "OneDrive/Documents", "OneDrive/Desktop")]
+    for p in places:
+        if there(p / "me.md"):
+            return p
+    if here.name.lower() == name.lower():
+        return here
+    for p in places:
+        if there(p):
+            return p
+    return places[1] if there(home / "Documents") else places[0]
+
+
+def there(p):
+    try:
+        return p.exists()
+    except OSError:  # the computer says no to this folder
+        return False
 
 
 def load(d):
@@ -129,11 +150,18 @@ def label(r):
 
 
 def cmd_init(a, d, today):
-    for x in (d, d / "messages", d / "leads"):
-        x.mkdir(parents=True, exist_ok=True)
+    for x in ("case-studies", "website", "writing", "files", "messages", "leads"):
+        (d / x).mkdir(parents=True, exist_ok=True)
+    note = d / "CLAUDE.md"  # Claude reads this by itself whenever the folder is open
+    if not note.exists():
+        note.write_text((Path(__file__).parent / "second-brain.md").read_text(encoding="utf-8"), encoding="utf-8")
     if not (d / "people.csv").exists():
         save(d, [])
     print(f"Ready: {d}")
+
+
+def cmd_where(a, d, today):
+    print(f"{d}\n{'Card found.' if there(d / 'me.md') else 'No card here yet.'}")
 
 
 def cmd_add(a, d, today):
@@ -558,6 +586,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     new = lambda n: sub.add_parser(n, parents=[base])
     new("init")
+    new("where")
     p = new("add")
     for x in COLS[:6] + ["notes", "file"]:
         p.add_argument("--" + x)

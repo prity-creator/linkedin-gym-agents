@@ -23,7 +23,7 @@ Two is a good start: morning and evening.
 
 ## 3. Write each task so it can work alone
 The task starts with an empty memory, so its text must say: the folder to use, which agent to use, what to make, and what never to do. For example, gym-morning:
-> Use my folder LinkedIn Gym. Run my day with the gym start agent. If SalesRobot is connected, also use the gym salesrobot agent. Write the answers and follow-ups and save them in messages. Make the page with copy buttons. Don't send anything, don't start or pause a campaign, don't invite anyone. Finish with 5 lines: who to answer first, how many follow-ups, how many new people, calls today, and one thing to fix. If it's after 3 PM, say that this is late and give only the replies.
+> Use my folder LinkedIn Gym. It's my card/second brain: read me.md first. Run my day with the gym start agent. If SalesRobot is connected, also use the gym salesrobot agent. Write the answers and follow-ups and save them in messages. Make the page with copy buttons. Don't send anything, don't start or pause a campaign, don't invite anyone. Finish with 5 lines: who to answer first, how many follow-ups, how many new people, calls today, and one thing to fix. If it's after 3 PM, say that this is late and give only the replies.
 
 Always keep these words: "Don't send anything."
 
