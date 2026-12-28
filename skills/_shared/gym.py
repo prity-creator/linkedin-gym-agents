@@ -13,7 +13,7 @@
   gym.py numbers                                 sent, replies, yes, calls, and what to fix first
   gym.py check --kind first "message text"       kinds: first, note, followup, reply
   gym.py check --kind first --file messages/2027-01-06.json
-  gym.py times --me Asia/Kolkata --them America/New_York --hours 14-22 --minutes 20
+  gym.py times --me Asia/Kolkata --them America/New_York --hours 14-22 --days tue,wed,thu --minutes 20
   gym.py page messages/2027-01-06.json           a page with copy buttons
 
 Add --dir "<folder>" to use a folder other than the current one or ~/LinkedIn Gym.
@@ -28,7 +28,7 @@ import sys
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
-COLS = ["name", "role", "company", "link", "signal", "how", "first_sent", "last_sent", "touches",
+COLS = ["name", "role", "company", "link", "signal", "source", "how", "first_sent", "last_sent", "touches",
         "accepted", "replied", "last_reply", "yes", "booked", "closed", "waiting_on", "next_touch", "notes"]
 GAPS = {1: 3, 2: 4, 3: 7, 4: 7}  # never replied: next message on day 3, 7, 14, then a last one on day 21
 WARM = {1: 2, 2: 3, 3: 7, 4: 9}  # replied, then went quiet: day 2, 5, 12, then a last one on day 21
@@ -140,7 +140,7 @@ def cmd_add(a, d, today):
                 people = list(csv.DictReader(h))
         for r in people:
             low = {(k or "").strip().lower(): (v or "").strip() for k, v in r.items() if isinstance(v, str)}
-            new.append({c: low.get(c, "") if c in COLS[:6] + ["notes"] else "" for c in COLS})
+            new.append({c: low.get(c, "") if c in COLS[:7] + ["notes"] else "" for c in COLS})
     elif a.name:
         new = [{c: (getattr(a, c, "") or "") for c in COLS}]
     else:
@@ -154,18 +154,18 @@ def cmd_add(a, d, today):
         old = next((x for x in rows if same(x, r)), None)
         if old and (old["closed"] or old["first_sent"]):
             why = f"closed: {old['closed']}" if old["closed"] else f"first message {old['first_sent']}"
-            print(f"ALREADY CONTACTED, don't send a first message: {label(old)} ({why})")
+            print(f"ALREADY CONTACTED, don't send a first message: {label(old)} ({why})" + (f". New reason to use in a follow-up: {r['signal']}" if r["signal"] else ""))
         elif old:
             known += 1
-            for c in COLS[:6]:
-                old[c] = old[c] or r[c]
+            for c in COLS[:7]:  # not contacted yet, so the newest facts win
+                old[c] = r[c] or old[c]
         else:
             r["touches"] = "0"
             rows.append(r)
             added += 1
     save(d, rows)
     print(f"Added {added}." + (f" {known} were already on the list and are still waiting for a first message." if known else "")
-          + f" {len(rows)} people on the list.")
+          + f" {len(rows)} on the list.")
 
 
 def cmd_batch(a, d, today):
@@ -261,14 +261,14 @@ def cmd_today(a, d, today):
     n = lambda r: int(r["touches"] or 0)
     calls = [r for r in live if r["booked"] and due(r)]
     if calls:
-        print(f"\nCALL COMING UP, SEND THE SHORT REMINDER: {len(calls)}")
+        print(f"\nBOOKED CALLS THAT NEED A MESSAGE TODAY: {len(calls)}")
         for r in calls:
             print(f"- {label(r)}" + (f" [{r['notes']}]" if r["notes"] else ""))
     for title, group, extra in [
         ("1. ANSWER THESE FIRST", ans, lambda r: "said yes, offer two times" if r["yes"] else "replied " + r["replied"]),
         ("2. THEY TALKED TO YOU, THEN WENT QUIET", warm, lambda r: f"your last message {r['last_sent']}, next: {NEXT.get(n(r), '')}"),
         ("3. FOLLOW UP", quiet, lambda r: f"last message {r['last_sent']}, next: {NEXT.get(n(r), '')}" if n(r) else "accepted, send your first message"),
-        ("4. NEW, NOT CONTACTED YET", new, lambda r: r["signal"]),
+        ("4. NEW, NOT CONTACTED YET", new, lambda r: r["signal"] + (", NOT CHECKED YET" if r["signal"] and not r["source"].startswith("http") else "")),
         ("INVITE NOT ACCEPTED YET (try email or InMail, or wait)", stuck, lambda r: "sent " + r["first_sent"])]:
         print(f"\n{title}: {len(group)}")
         for r in group[:a.limit]:
@@ -403,6 +403,8 @@ def cmd_times(a, d, today):
         return x, y if y > x else y + 1440  # hours can run past midnight, like 18-02
 
     (m0, m1), (t0, t1) = span(a.hours), span(a.their_hours)
+    week = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+    days = {week.index(x.strip()[:3].lower()) for x in a.days.split(",") if x.strip()[:3].lower() in week} or set(range(7))
     now, picks = datetime.now(them), []
     d0 = today + timedelta(days=1)
     for n in range(21):
@@ -417,18 +419,19 @@ def cmd_times(a, d, today):
             mine = s.astimezone(me)
             mm = mine.hour * 60 + mine.minute
             ok = any(m0 <= x and x + a.minutes <= m1 for x in (mm, mm + 1440))
-            if s > now and t0 <= q and q + a.minutes <= t1 and ok:
+            if s > now and t0 <= q and q + a.minutes <= t1 and ok and mine.weekday() in days:
                 picks.append(s)
                 break
     if len(picks) < 2:
-        fail("Your hours and theirs don't overlap. Add earlier or later hours.")
+        fail("Your days and hours don't overlap with theirs. Add another day, or earlier or later hours.")
     clock = lambda s: s.strftime("%I:%M %p").lstrip("0").replace(":00", "")
     for s in picks:
         mine = s.astimezone(me)
         print(f"{s:%A} {s.day} {s:%B}, {clock(s)} for the buyer = {mine:%A}, {clock(mine)} for you")
     if any((s.month, s.day) >= (12, 24) or (s.month, s.day) <= (1, 2) for s in picks):
         print("Many people are away between 24 December and 2 January. Check the buyer is working, or offer the week after.")
-    print(f"\nReady to paste, in the buyer's time:\nDoes {picks[0]:%A} {clock(picks[0])} or {picks[1]:%A} {clock(picks[1])} your time work for {a.minutes} minutes? If so, what's the best email for the invite?")
+    day = lambda s: f"{s:%A}, {s.day} {s:%B} at {clock(s)}" if (s.date() - today).days > 5 else f"{s:%A} {clock(s)}"
+    print(f"\nReady to paste, in the buyer's time:\nDoes {day(picks[0])} or {day(picks[1])} your time work for {a.minutes} minutes? If so, what's the best email for the invite?")
 
 
 PAGE = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -444,7 +447,9 @@ label{font-size:15px;display:flex;gap:6px;align-items:center;margin-left:auto}</
 <script>const K="gym:"+__KEY__;let S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 document.querySelectorAll("article").forEach((x,i)=>{const k=x.querySelector("input");
 k.checked=!!S[i];x.classList.toggle("d",k.checked);k.onchange=()=>{S[i]=k.checked;x.classList.toggle("d",k.checked);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-x.querySelectorAll(".c").forEach((b,j)=>{const m=x.querySelectorAll(".m")[j],w=b.textContent;b.onclick=async()=>{try{await navigator.clipboard.writeText(m.textContent)}catch(e){const r=document.createRange();r.selectNodeContents(m);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy")}b.textContent="Copied";setTimeout(()=>b.textContent=w,1500)}})})</script></html>"""
+x.querySelectorAll(".c").forEach((b,j)=>{const m=x.querySelectorAll(".m")[j],w=b.textContent;b.onclick=async()=>{const t=m.textContent,x=document.createElement("textarea");x.value=t;x.style.cssText="position:fixed;opacity:0";document.body.append(x);x.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}x.remove();
+if(!ok)try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+if(!ok){getSelection().selectAllChildren(m);b.textContent="Press Ctrl or Cmd + C";return}b.textContent="Copied";setTimeout(()=>b.textContent=w,1500)}})})</script></html>"""
 
 
 def cmd_page(a, d, today):
@@ -484,7 +489,7 @@ def main():
     new = lambda n: sub.add_parser(n, parents=[base])
     new("init")
     p = new("add")
-    for x in COLS[:5] + ["notes", "file"]:
+    for x in COLS[:6] + ["notes", "file"]:
         p.add_argument("--" + x)
     p.add_argument("--how", choices=HOW)
     p = new("log")
@@ -509,6 +514,7 @@ def main():
     p.add_argument("--me", required=True)
     p.add_argument("--them", required=True)
     p.add_argument("--hours", default="09-21")
+    p.add_argument("--days", default="", help="your days for calls, like tue,wed,thu")
     p.add_argument("--their-hours", default="09-17")
     p.add_argument("--minutes", type=int, default=20)
     p = new("page")

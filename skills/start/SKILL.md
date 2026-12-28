@@ -56,7 +56,7 @@ Say: "I'll ask you a few short questions, one at a time. Say skip whenever you l
 2. Say the count for each, then do the first one with them: draft the replies with the `reply` agent, then follow-ups with `follow-up`, then new messages with `first-message`.
 3. New messages: during the challenge, 10 on Day 2, then 30 to 40 people a day from Day 3, no more than 14 of them new connection requests. Before 4 January, don't push numbers: get the offer, the profile and the buyer ready. After the challenge, use the daily number in their goal, or 20. If the list has too few new people, offer `/gym:find-leads`.
 4. If something is missing, that comes first: no offer line, `/gym:offer`. No `buyer.md`, `/gym:buyer`. If call times, the free thing or the samples are blank in `me.md`, ask for one of them now and save it.
-5. If a call is coming up, write the short reminder first: the time in the buyer's time zone, and one useful thing the member will bring.
+5. If a call is coming up, write the short reminder first: the time in the buyer's time zone, and one useful thing the member will bring. When it's sent, log `sent`.
 
 If today is between 4 and 17 January 2027, also say which day it is and what it is for:
 

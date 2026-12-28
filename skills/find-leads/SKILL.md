@@ -19,7 +19,7 @@ Use the first one that works:
 
 **Money:** say the price before every paid search, start with one small run of 5 to 10, and show what came back before you do more. Never go past the amount they agreed. If neither tool is there, use the free way. Offer to help connect one later, and never ask for a key in the chat.
 
-A file they give you (Sales Navigator, Apify, anything) also works: clean it, then go on from step 3. A file isn't proof: check each fact on a real page before you use it. If you can't, write "not checked" in `source` and don't count it as a strong signal.
+A file they give you (Sales Navigator, Apify, anything) also works: clean it, then go on from step 3. A file isn't proof: check each fact on a real page before you use it. If you can't, write "not checked" in `source` and don't count it as a strong signal. The list then shows NOT CHECKED YET next to that person.
 
 ## 3. Check every one
 - It's a real company, still working, and in the right country and size.

@@ -43,14 +43,14 @@ Give one answer, and a second only if there's a real choice to make. Then one li
 
 ## 4. Offer two times
 Find where the buyer is, from the profile or the chat. If you can't tell, ask the member. If their call times or call length are blank in `me.md`, ask and save them. Use their real call length everywhere. Then run:
-`gym.py times --me <their zone> --them <buyer zone> --hours <call hours> --minutes <length>`
+`gym.py times --me <their zone> --them <buyer zone> --hours <call hours> --days <call days, like tue,wed,thu> --minutes <length>`
 Tell the member to check their own calendar before sending. Never send a booking link unless the buyer asks for one.
 
 The helper prints a line that is ready to paste, in the buyer's time. The "for you" times are only for the member.
 
-After they pick: send the invite, then a short message the day before with one useful thing you'll bring. Log `booked --next <the day before> --note "call <day, date, time>, their time"`, so it shows up that morning. If they don't show up: "Missed you today, no worries at all. Does [time] or [time] work instead?"
+After they pick: send the invite, then a short message the day before with one useful thing you'll bring. Log `booked --next <the day before> --note "call <day, date, time>, their time"`, so it shows up that morning. Once the reminder is sent, log `sent`. If they don't show up: "Missed you today, no worries at all. Does [time] or [time] work instead?"
 
 ## 5. Check and save
-Run `gym.py check --kind reply "<text>"`. If they aren't on the list yet, add `--add --company "<company>"`. Then log it: `replied` or `yes` now, `answered` once it's sent, `booked` when a time is agreed, `no` or `stop` if it ended.
+Run `gym.py check --kind reply "<text>"`. If they aren't on the list yet, add `--add --company "<company>"`. Then log it: `replied` now, or `yes` if they want details, a price or a call (a price question counts as `yes`, even when you ask one question before offering times), `answered` once it's sent, `booked` when a time is agreed, `no` or `stop` if it ended.
 "Not now, try March": log `answered --next <date> --note "<their words>"`.
 Next step: the next open reply. If a call is booked, `/gym:practice-call`.

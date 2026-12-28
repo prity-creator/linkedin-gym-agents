@@ -20,7 +20,7 @@ Ask only what you can't already see, one at a time:
 If you can search the web, look up each person's company: jobs page, news, website, reviews, podcasts, their own posts if public. Use the freshest one from the last 60 days. Keep the link and the date.
 - Make sure it's the right person and the right company. Same names are common.
 - Work through a list in groups of 10. Show the first 3 messages and ask "Does this sound like you?" before you write the rest.
-- Lead lists already come with a `signal` and a `source`. Open the source and check it's still true before you use it.
+- People from a lead list already have a `signal` and a `source` in `people.csv`. Open the source and check it's still true before you use it. If it says "not checked", find proof first. No proof? Use another fact, or put them in the "needs a fact" list.
 - Found nothing? Say so. Put them in a "needs a fact" list and tell the member what to look for on the profile. Don't write a general message to fill the gap.
 
 ## 3. Write it, in 4 parts
