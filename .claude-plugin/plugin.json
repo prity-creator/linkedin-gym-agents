@@ -1,6 +1,6 @@
 {
   "name": "gym",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "18 agents for the LinkedIn Gym: offer, proof, buyer, profile, warm list, leads, messages, replies, follow-ups, call prep, practice calls, proposals, campaigns, lead magnets, posts and mock-ups. They ask about your business first, then work for it.",
   "author": {
     "name": "Prity Kar",
@@ -8,6 +8,7 @@
   },
   "homepage": "https://github.com/prity-creator/linkedin-gym-agents",
   "repository": "https://github.com/prity-creator/linkedin-gym-agents",
+  "license": "MIT with Commons Clause",
   "keywords": [
     "linkedin",
     "outreach",

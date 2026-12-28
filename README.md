@@ -89,4 +89,6 @@ Your answers and your list of people stay as they are.
 
 For funny, personal pictures in your DMs, see [meme-outreach](https://github.com/prity-creator/meme-outreach).
 
-MIT License. No agent can promise you replies or clients. They help you do the right work faster.
+**Free to use, not to sell.** Use these agents in your own business, change them, and share them for free. You can't sell them. See [LICENSE](LICENSE) (MIT with the Commons Clause).
+
+No agent can promise you replies or clients. They help you do the right work faster.
