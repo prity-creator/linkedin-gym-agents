@@ -1,6 +1,8 @@
 # Day 1: build my first campaign
 
-The goal: by tonight the niche, the offer and the price are fixed, the profile is live, 3 small campaigns are written, and the 20 people who know them have a message. About 2 hours. They can stop after any step.
+The goal: by tonight the niche, the offer and the price are fixed, the profile is live, 3 small campaigns are written, and the 20 people who know them have a message. About 3 hours, in two or three sittings. They can stop after any step.
+
+Only the profile today? That's "start Day 1": follow `${CLAUDE_SKILL_DIR}/../_shared/days/day-01-profile.md`. Only the 20 messages? That's "write to my 20 people": `day-01b-20-people.md` in the same folder. This page is for people who want niche, offer, price, profile, campaigns and messages in one go.
 
 A **small campaign** is one kind of person, one sign, one message and 20 to 30 people. Small enough to finish today, and small enough to see what works.
 
@@ -24,7 +26,7 @@ Ask: "What did I get wrong?" Fix it. Then take the gaps one at a time, with the 
 | 2 | One offer line, the first win, 2 extras | `offer`, steps 1 to 5, then save with step 6 | 15 minutes |
 | 3 | A price they can say out loud | `offer`, the price part of step 5, then save | 5 minutes |
 | 4 | 3 signs, tested on real companies | `buyer` | 10 minutes |
-| 5 | The profile: headline, banner, About, Featured | `profile` | 20 minutes |
+| 5 | The profile: photo, banner, headline, button, About, Featured, services | `../_shared/days/day-01-profile.md` | 60 minutes |
 | 6 | 3 small campaigns | the part below | 10 minutes |
 | 7 | A message for each of the 20 people | `warm-list`, steps 3 and 4 | 20 minutes |
 | 8 | Send them | the member, by hand | 20 minutes |

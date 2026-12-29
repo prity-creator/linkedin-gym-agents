@@ -1,6 +1,6 @@
 ---
 name: start
-description: 'Sets up the LinkedIn Gym agents for one member, then runs their day. Asks about their business, buyers, results, call times and writing style, and builds their card/second brain: one folder on their computer that every other gym agent reads. It also gets everything ready on Day 0, looks at their competitors, and on Day 1 builds their first campaign: niche, offer, price, profile, 3 small campaigns and 20 messages. After set-up it says who to answer, who to follow up with and how many new messages to send. Use when someone says "start", "set me up", "make my card", "build my second brain", "use my card", "use my second brain", "add this to my second brain", "get me ready", "finish my Day 0", "am I ready for Day 1", "find my competitors", "build my first campaign", "do my Day 1", "show me my second brain", "start my day", "what do I do today", "log this", "I sent these", "he replied", "how am I doing", "my numbers" or opens the gym for the first time.'
+description: 'Sets up the LinkedIn Gym agents for one member, then runs their day. Asks about their business, buyers, results, call times and writing style, and builds their card/second brain: one folder on their computer that every other gym agent reads. It also gets everything ready on Day 0, runs each day of the 14-day challenge, and says who to answer, who to follow up with and how many new messages to send. Use when someone says "start", "set me up", "make my card", "build my second brain", "use my card", "use my second brain", "add this to my second brain", "get me ready", "finish my Day 0", "am I ready for Day 1", "find my competitors", "build my first campaign", "do my Day 1", "start Day 5" (any day from 1 to 14), "write to my 20 people", "carry on with my profile", "show me my second brain", "start my day", "what do I do today", "log this", "I sent these", "he replied", "how am I doing", "my numbers" or opens the gym for the first time.'
 ---
 
 # Start
@@ -9,6 +9,7 @@ First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`. Then look for their `me.md
 - No `me.md`, or they ask to change something: do **Set up**.
 - `me.md` is there: do **Today**.
 - They say "get me ready", "finish my Day 0", "am I ready" or "find my competitors": read `${CLAUDE_SKILL_DIR}/day-0.md` and follow it.
+- They say "start Day 5" (any day from 1 to 14), "Day 5", "write to my 20 people" or "carry on with my profile": do **One day**.
 - They say "build my first campaign", "do my Day 1", "finish my Day 1" or "micro campaigns": read `${CLAUDE_SKILL_DIR}/day-1.md` and follow it.
 - They say "show me my second brain", "what's in my folder" or "what's missing": run `gym.py map`, open `START-HERE.md`, and say in 3 lines what's strong, what's empty and the one thing to fill next.
 - They say "help me fill my company folder" (or brand, operations, money): do **Fill a part**.
@@ -77,6 +78,14 @@ Say: "I'll ask you a few short questions, one at a time. Say skip whenever you l
 <their own messages, exactly as pasted>
 ```
 
+## One day
+Every day of the challenge has one big prompt in `${CLAUDE_SKILL_DIR}/../_shared/days/`, and one finished result. Read `README.md` there, open the file for that day, and follow it like the member pasted it. "Start Day 1" is `day-01-profile.md`. "Write to my 20 people" is `day-01b-20-people.md`.
+- The day file decides the order and the result. The other agents help with the parts: when it says "use Reply", open the `reply` agent for that part only.
+- Never redo what's already done in the folder. Show it and ask if it's right.
+- Somebody wrote back and has no answer yet? Say so in one line first. Answers come before everything else.
+- No `me.md` yet? Do **Set up** first.
+- Save with `gym.py`, like always.
+
 ## Fill a part of the folder
 The folder follows the parts of a real business: who I am, who I help, what I sell, why they believe me, how I look and sound, how I get clients, how I work with clients, and what's private. The pages in `company/`, `offer/`, `brand/`, `operations/` and `money/` are there to fill in when it helps, not on day one.
 1. Read what they already have. Most answers are in `me.md`, `website/`, `files/` or `calls/`. Fill in all you can, with (?) after a guess.
@@ -91,17 +100,17 @@ One fact lives in one place. `me.md` is the short card. `money/price.md` holds h
 4. From 4 January, something missing comes first. Run `gym.py ready --day 1`: if the offer line, the buyer, the price or the 3 small campaigns are missing, offer to finish Day 1 (`day-1.md`). If call times, the free thing or the samples are blank in `me.md`, ask for one of them now and save it.
 5. Calls come before everything else. A reminder is due: write it, with the time in the buyer's time zone and one useful thing the member will bring, and log `sent` when it's sent. A call is today: `call-prep`. It says "How did the call go?": ask, then `after-call`.
 
-If today is on or before 17 January 2027, also say which day it is and what it is for:
+If today is on or before 17 January 2027, also say which day it is and what it is for, and offer: "Shall we do it? Say: start Day 5."
 
 | Day | Date | For today | Agent |
 |---|---|---|---|
 | 0 | before Mon 4 | Get everything ready: card/second brain, competitors, case study page, 2 lead magnets, 20 people | this agent, `day-0.md` |
-| 1 | Mon 4 | One buyer, one offer, one price. Fix the profile. Write 3 small campaigns. Message the 20 people they know | this agent, `day-1.md` |
-| 2 | Tue 5 | Answer the first replies, and find 30 people for campaign 2 | reply, then find-leads |
-| 3 | Wed 6 | Send the first 30, from campaign 2 | scripts, then first-message |
+| 1 | Mon 4 | The profile, from the photo to the services. Then a message to the 20 people they know. The live class helps with buyer, offer and price | this agent, **One day**, `day-01-profile.md` and `day-01b-20-people.md` |
+| 2 | Tue 5 | Answer the first replies, and find 40 people for campaign 2. Mark the 10 best ones for Day 6 | reply, then find-leads |
+| 3 | Wed 6 | Send the first 30 of the 40, from campaign 2 | scripts, then first-message |
 | 4 | Thu 7 | Turn a reply into a booked call | reply |
 | 5 | Fri 8 | Follow up with everyone | follow-up |
-| 6 | Sat 9 | Find a real reason to write to 10 people, for campaign 3 | first-message with research on |
+| 6 | Sat 9 | One real fact for each of the 10 best people from Day 2 | first-message with research on |
 | 7 | Sun 10 | Find what is blocking calls | fix |
 | 8 | Mon 11 | 2 practice sales calls | practice-call, or call-prep if one is booked |
 | 9 | Tue 12 | Connect Claude to SalesRobot | campaign, then salesrobot every day. No SalesRobot? find-leads and first-message, 30 more by hand |

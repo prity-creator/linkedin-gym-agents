@@ -1,7 +1,7 @@
 {
   "name": "gym",
-  "version": "1.6.0",
-  "description": "22 agents for the LinkedIn Gym: niche, offer, proof, buyer, profile, warm list, leads, scripts, messages, replies, follow-ups, call prep, practice calls, proposals, campaigns, a daily SalesRobot check, a schedule, lead magnets, posts and mock-ups. They ask about your business first, save it in a card/second brain folder on your computer, then work from it. Say \"build my first campaign\" to go from no niche to 20 messages in one day.",
+  "version": "1.7.0",
+  "description": "22 agents for the LinkedIn Gym: niche, offer, proof, buyer, profile, warm list, leads, scripts, messages, replies, follow-ups, call prep, practice calls, proposals, campaigns, a daily SalesRobot check, a schedule, lead magnets, posts and mock-ups. They ask about your business first, save it in a card/second brain folder on your computer, then work from it. In the 14 days, say \"start Day 1\", \"start Day 2\" and so on: one finished result a day.",
   "author": {
     "name": "Prity Kar",
     "url": "https://github.com/prity-creator"

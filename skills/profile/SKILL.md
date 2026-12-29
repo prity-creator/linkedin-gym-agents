@@ -1,11 +1,13 @@
 ---
 name: profile
-description: 'Rewrites a LinkedIn profile for one buyer: headline, banner words, About section, Featured section and photo check. Use when someone says "fix my profile", "write my headline", "rewrite my About", "my banner", "LinkedIn bio", or pastes their profile and asks what to change.'
+description: 'Redoes a LinkedIn profile for one buyer, step by step: photo, a designed banner, headline, the button, About, Featured and the services page. Use when someone says "fix my profile", "write my headline", "rewrite my About", "my banner", "LinkedIn bio", or pastes their profile and asks what to change.'
 ---
 
 # Profile
 
 First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md`, `buyer.md` and, if they're there, `proof.md` and `website/`. If there is no offer line yet, run the `offer` agent first, because the profile repeats that line. If there is no `buyer.md`, ask two things: who is this profile for, and what do they complain about? Use the answers, and send them to the `buyer` agent next.
+
+**The whole profile, or "start Day 1"?** Follow `${CLAUDE_SKILL_DIR}/../_shared/days/day-01-profile.md`. It has 7 parts and asks one question at a time. The steps below are for one part only, or when they have 10 minutes.
 
 People open the profile right after they read the message. It has 5 seconds to answer: is this for me, and can I trust them?
 

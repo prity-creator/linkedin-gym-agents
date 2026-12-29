@@ -81,12 +81,13 @@ You don't have to remember the commands. Say it in your own words and the right 
 | | Type this | Or say | What you get |
 |---|---|---|---|
 | **Set up** | `/gym:start` | "Set me up", "Start my day" | Set-up once. After that: who to answer, who to follow up with, how many new messages |
+| | `/gym:start` | "Start Day 1", up to "Start Day 14" | The whole day, step by step, with one finished result |
 | | `/gym:start` | "Build my first campaign" | Day 1 in one go: niche, offer, price, profile, 3 small campaigns, and a message for each of the 20 people who know you |
 | | `/gym:niche` | "Help me pick my niche" | Your options scored, and one kind of buyer for 14 days |
 | | `/gym:offer` | "Help me with my offer" | One buyer, one offer that's easy to say yes to, and a price you can say out loud |
 | | `/gym:proof` | "I have no case study" | One line, a short story and a case study. No results yet? The fastest honest way to earn one |
 | | `/gym:buyer` | "Who should I message?" | Your buyer, 3 signs they need help now, and the searches to find them |
-| | `/gym:profile` | "Fix my profile" | Headline, a banner picture, About and Featured, and where to click |
+| | `/gym:profile` | "Fix my profile" | Photo, a designed banner, headline, button, About, Featured and services, one step at a time |
 | **Get replies** | `/gym:warm-list` | "Who do I already know?" | 20 people who know you, and a message for each |
 | | `/gym:find-leads` | "Find me people who need me this week" | A checked list with the reason to write now |
 | | `/gym:scripts` | "Write my scripts" | Two full sets of messages, built on 8 scripts from Prity's real campaigns |
@@ -106,7 +107,7 @@ You don't have to remember the commands. Say it in your own words and the right 
 
 **Getting ready before Day 1?** Say "set me up for the LinkedIn Gym", then "find my competitors", "make my case study page", "make my 2 lead magnets" and "warm list". At the end, ask "am I ready for Day 1?"
 
-**Day 1?** Say "build my first campaign". It goes through niche, offer, price, signs, profile and messages in the right order, and uses what you wrote down in the live class. After that, say "start my day" and it picks for you.
+**In the 14 days?** Say "start Day 1", "start Day 2" and so on. Every day has one big prompt and one finished result. No agents? The same prompts are on the [gym website](https://linkedin-gym-kit.vercel.app/prompts.html), with a copy button, and in [skills/_shared/days](skills/_shared/days). On Day 1 there are two: "start Day 1" for your profile, and "write to my 20 people". After the 14 days, say "start my day" and it picks for you.
 
 ## Good to know
 
