@@ -23,7 +23,7 @@ A sign is something that just happened to a person or a company, so they need me
 
 ## Step 2. Try it with 5
 
-1. Before you search, tell me in one line where you'll look and what it costs. The normal web search is free. If Firecrawl is connected, use it to search the web and to read company websites, news pages and job pages. My free Firecrawl plan has a limit, so tell me about how many pages you'll read. Never spend money without my yes.
+1. Before you search, tell me in one line where you'll look and what it costs. The normal web search is free. If Firecrawl is connected, use its instant search (the cheap one) and use it to read company websites, news pages and job pages. No PDFs. My free Firecrawl plan has a limit, so tell me about how many pages you'll read. Never spend money without my yes.
 2. Don't open LinkedIn with a tool. When we need LinkedIn, give me the exact words to paste in the LinkedIn search bar and which filter to click. I look, and I paste back what I see.
 3. Find 5 people. Open every page yourself and check that it's true and fresh.
 4. Show me the 5 in a table: name, job, company, what happened, the date, the link. Under the table, tell me who you threw out and why.
