@@ -5,7 +5,7 @@ description: 'Gets the member ready for a real sales call in 5 minutes: who the 
 
 # Call prep
 
-First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md`, `buyer.md` and, if they're there, `proof.md` and `case-studies/`. Then read `${CLAUDE_SKILL_DIR}/../practice-call/call-plan.md`.
+First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md`, `buyer.md` and, if they're there, `proof.md`, `case-studies/`, `offer/` and `money/price.md`. Then read `${CLAUDE_SKILL_DIR}/../practice-call/call-plan.md`.
 
 ## 1. Get the facts
 Ask for the chat so far and the time of the call. If you can search the web, look up the person and the company: what they sell, how many people, what happened in the last 90 days, anything they said in public about this problem. Keep the links. Check it's the right person. If you found little, say so.

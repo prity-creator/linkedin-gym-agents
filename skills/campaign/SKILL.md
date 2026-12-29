@@ -5,13 +5,13 @@ description: 'Sets up and runs a SalesRobot campaign from Claude: checks the con
 
 # Campaign
 
-First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md` and `buyer.md`. A campaign makes a good message go further. It can't save a weak one. If fewer than 50 people got the message by hand, or nobody answered it, use `/gym:fix` first.
+First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md` and `buyer.md`. Look in `campaigns/` too: the small campaigns they already tried by hand are the ones to make bigger, the best one first. (A small campaign is 20 to 30 people by hand. This one is bigger, and a tool sends it.) A campaign makes a good message go further. It can't save a weak one. If fewer than 50 people got the message by hand, or nobody answered it, use `/gym:fix` first.
 **No SalesRobot, or they don't want it?** That's fine, and nothing is lost. Take the message that got the most replies, find 30 more people with `/gym:find-leads`, and send it by hand. Stop here.
 
 **Say this once, before the first campaign:** "LinkedIn's rules don't allow automation tools. Many people use them carefully, but LinkedIn can limit an account, and that risk is yours. We'll stay well under the limits." Go on only if they're fine with it.
 
 ## 1. Check the connection
-Look for SalesRobot tools in this session, and ask for the list of campaigns. If it's not connected, give these steps, one at a time:
+Look for SalesRobot tools in this session, and ask for the list of campaigns. If it's not connected, do step 2 first: show the plan on one screen, marked PAUSED, so they see what they get. Don't ask for a key. Connect it after that, or another day, with these steps, one at a time:
 1. In SalesRobot: Settings, Admin Settings, API Key. Copy it. LinkedIn must already be connected there.
 2. On claude.ai: Settings, Connectors, Add custom connector. Name: SalesRobot. Address: `https://mcp.salesrobot.co`
 3. Claude opens a SalesRobot page. Paste the key **there**. Never in this chat.

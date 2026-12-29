@@ -1,6 +1,6 @@
 ---
 name: scripts
-description: 'Writes a full set of outreach scripts for the member, built on 8 scripts from Prity's real campaigns and about 300 real chats: invite note, first message, follow-ups and what to say after yes. One script for a whole group of people, with blanks to fill. Use when someone says "write my scripts", "winning scripts", "what should my sequence say", "give me an outreach sequence", "which script should I use", "use Prity''s scripts" or "write my campaign messages".'
+description: 'Writes a full set of outreach scripts for the member, built on 8 scripts from Prity''s real campaigns and about 300 real chats: invite note, first message, follow-ups and what to say after yes. One script for a whole group of people, with blanks to fill. Use when someone says "write my scripts", "winning scripts", "what should my sequence say", "give me an outreach sequence", "which script should I use", "use Prity''s scripts" or "write my campaign messages".'
 ---
 
 # Scripts
@@ -58,5 +58,5 @@ Read each one as a busy buyer:
 Run `gym.py check` on the filled examples if you saved them as messages.
 
 ## 5. Save and test
-Save both sets in `messages/my-scripts.md`. Then say how to test: send script A to 25 people and script B to 25 people of the same kind, in the same days. Keep the one with more replies. Change one line at a time after that.
+Save both sets in `messages/my-scripts.md`. If they belong to a small campaign, put them on its page in `campaigns/` too. Then say how to test: send script A to half of the list and script B to the other half, the same kind of people, in the same days. 25 each is enough to see something. Keep the one with more replies. Change one line at a time after that.
 Next step: "Say: write messages for these people", or for a tool, "set up my SalesRobot campaign".

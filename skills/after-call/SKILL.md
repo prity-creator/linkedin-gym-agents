@@ -35,4 +35,4 @@ When one is sent, log `sent`.
 
 ## 5. Learn from it (5 minutes)
 From a transcript, count roughly how much each person spoke. Score from 1 to 10, each with a line they really said: opening, questions, listening, price, next step. Quote the moment it turned, and write what they could have said. One thing to keep, one thing to change next time. Save the scores in `practice.md`.
-Won: log `won`, ask for the first payment and the start date, then in 30 days run `/gym:proof`. Lost: thank them, log `no`, and write down the reason in their words.
+Won: log `won`, run `gym.py client "<company>"` to make their folder and fill in what the call told you, ask for the first payment and the start date, then in 30 days run `/gym:proof`. Lost: thank them, log `no`, and write down the reason in their words.

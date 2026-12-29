@@ -70,5 +70,5 @@ Then price, together. Ask what they charge now, and say it stays private.
 You are helping them think, not guaranteeing what the market will pay. Say that once.
 
 ## 6. Save
-Fill in these lines in `me.md`: offer line, what they get, what's not included, first win, bonuses, what they never promise, the free thing, where buyers answer, the price, and how they say the price. The proposal, call and follow-up agents use every one. If they came to the live call, tell them to bring the line to be approved.
-Next step: `/gym:proof` if they have no strong result to show yet. If they do, `/gym:buyer`.
+Fill in these lines in `me.md`: offer line, what they get, what's not included, first win, bonuses, what they never promise, the free thing, where buyers answer, the price, and how they say the price. The proposal, call and follow-up agents use every one. Then fill in, from the same answers: `money/price.md` (how you got to the price), `offer/how-it-works.md` (the steps after a yes) and `offer/questions.md` (their answers to the 6 things buyers ask most: how do you charge and what's included, what's the plan for a business like mine, who does the work, what do you promise, do you have an example from a company like mine, can I start small). Draft the answers yourself, short and true, and ask what's wrong.
+Doing their Day 1 (`../start/day-1.md`)? Go straight on to the 3 signs. If not, the next step is `/gym:proof` if they have no strong result to show yet, or `/gym:buyer`.

@@ -1,6 +1,6 @@
 ---
 name: start
-description: 'Sets up the LinkedIn Gym agents for one member, then runs their day. Asks about their business, buyers, results, call times and writing style, and builds their card/second brain: one folder on their computer that every other gym agent reads. It also gets everything ready on Day 0 and looks at their competitors. After set-up it says who to answer, who to follow up with and how many new messages to send. Use when someone says "start", "set me up", "make my card", "build my second brain", "use my card", "use my second brain", "add this to my second brain", "get me ready", "finish my Day 0", "am I ready for Day 1", "find my competitors", "start my day", "what do I do today", "log this", "I sent these", "he replied", "how am I doing", "my numbers" or opens the gym for the first time.'
+description: 'Sets up the LinkedIn Gym agents for one member, then runs their day. Asks about their business, buyers, results, call times and writing style, and builds their card/second brain: one folder on their computer that every other gym agent reads. It also gets everything ready on Day 0, looks at their competitors, and on Day 1 builds their first campaign: niche, offer, price, profile, 3 small campaigns and 20 messages. After set-up it says who to answer, who to follow up with and how many new messages to send. Use when someone says "start", "set me up", "make my card", "build my second brain", "use my card", "use my second brain", "add this to my second brain", "get me ready", "finish my Day 0", "am I ready for Day 1", "find my competitors", "build my first campaign", "do my Day 1", "show me my second brain", "start my day", "what do I do today", "log this", "I sent these", "he replied", "how am I doing", "my numbers" or opens the gym for the first time.'
 ---
 
 # Start
@@ -9,6 +9,10 @@ First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`. Then look for their `me.md
 - No `me.md`, or they ask to change something: do **Set up**.
 - `me.md` is there: do **Today**.
 - They say "get me ready", "finish my Day 0", "am I ready" or "find my competitors": read `${CLAUDE_SKILL_DIR}/day-0.md` and follow it.
+- They say "build my first campaign", "do my Day 1", "finish my Day 1" or "micro campaigns": read `${CLAUDE_SKILL_DIR}/day-1.md` and follow it.
+- They say "show me my second brain", "what's in my folder" or "what's missing": run `gym.py map`, open `START-HERE.md`, and say in 3 lines what's strong, what's empty and the one thing to fill next.
+- They say "help me fill my company folder" (or brand, operations, money): do **Fill a part**.
+- They say "I won a client": run `gym.py client "<name>"` (add `--past` for a client from before), fill in what you know from `calls/` and `people.csv`, then ask only for the gaps.
 - They tell you what they sent or who replied: do **Log it**.
 - They say "use my card" or "use my second brain", with or without a job: read `me.md` and what fits, then do the job with the right agent below. No job? Say in 5 short lines who they are, who they help, their best result, their free thing and what's still empty.
 - They paste a card, a case study, a link, a price list or a file, or say "add this to my second brain": run `gym.py init` if there's no folder, save it in the right place (see the table in `rules.md`), and say where in one line. Ask only for what's empty and needed today.
@@ -16,7 +20,7 @@ First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`. Then look for their `me.md
 ## Set up: build their card/second brain (8 questions, about 20 minutes)
 Say: "I'll ask you a few short questions, one at a time. Say skip whenever you like. Your answers go in a folder on your own computer. That's your card, or your second brain. Claude reads it to help you, like anything you type here. Prity and the other members can't see it."
 
-1. Run `gym.py init`. It makes the folder, with a place for case studies, website, writing and files. If they already have one, use that one and ask only for what's empty.
+1. Run `gym.py init`. It makes the folder, with a place for every part of their business, and `START-HERE.md`, a page that shows what's in it. If they already have one, use that one and ask only for what's empty.
 2. Ask in this order. Wait for each answer. If they answer only half, ask for the other half. Skip what they already told you.
    1. "What's your name, which city are you in, and is your LinkedIn free or Premium?" Work out the time zone yourself.
    2. "What do people pay you for? Say it the way you'd tell a friend." Then read `${CLAUDE_SKILL_DIR}/../_shared/by-business.md` and find the closest row. Answer too thin? Ask that row's first question, unless question 4 will answer it.
@@ -35,9 +39,9 @@ Say: "I'll ask you a few short questions, one at a time. Say skip whenever you l
    - `writing/`: their messages and posts, exactly as pasted.
    - `files/`: copies of the files they gave you. Copy, never move. Read them, and put the facts in the right page.
    Two facts that don't match (a price on the website and another in the price list)? Show both and ask which one is right. Empty places are fine on day one.
-4. Show them 4 lines: who they are, who they help, their best result, their free thing. Ask: "Did I get anything wrong?" Fix it. Then: "How many calls do you want to book in these 14 days?" Save it as their goal.
-5. Show the folder as a short list, with one plain line on what each part is for. Say: "Anything new you tell me goes in there. Got a case study or a link later? Say: add this to my second brain."
-6. End with: "You won't need to remember any commands. Just say what you want to do, or say 'start my day'." Then one next step. Before 4 January 2027: "Next, let's look at your competitors. Say: find my competitors." That's Day 0, see `day-0.md`. From 4 January: "Next, let's find your one offer. Say: help me with my offer." Once, tell them they can also type / and look for gym.
+4. Show them 4 lines: who they are, who they help, their best result, their free thing. Ask: "Did I get anything wrong?" Fix it. Then: "How many calls do you want to book in these 14 days?" Save it as their goal, in `me.md` and `money/goals.md`. Their brand colour goes in `brand/brand.md` too. Nobody should be asked the same thing twice.
+5. Run `gym.py map` and open `START-HERE.md`. Show the parts that have something in them as a short list, with one plain line on what each is for. Say the empty ones are fine, and don't ask them to fill those today. Say: "Anything new you tell me goes in there. Got a case study or a link later? Say: add this to my second brain."
+6. End with: "You won't need to remember any commands. Just say what you want to do, or say 'start my day'." Then one next step. Before 4 January 2027: "Next, let's look at your competitors. Say: find my competitors." That's Day 0, see `day-0.md`. From 4 January: "Next, let's build your first campaign. Say: build my first campaign." That's Day 1, see `day-1.md`. Once, tell them they can also type / and look for gym.
 
 ```
 # My card
@@ -73,11 +77,18 @@ Say: "I'll ask you a few short questions, one at a time. Say skip whenever you l
 <their own messages, exactly as pasted>
 ```
 
+## Fill a part of the folder
+The folder follows the parts of a real business: who I am, who I help, what I sell, why they believe me, how I look and sound, how I get clients, how I work with clients, and what's private. The pages in `company/`, `offer/`, `brand/`, `operations/` and `money/` are there to fill in when it helps, not on day one.
+1. Read what they already have. Most answers are in `me.md`, `website/`, `files/` or `calls/`. Fill in all you can, with (?) after a guess.
+2. Show the page. Ask: "What did I get wrong?" Then ask for the gaps, one at a time, 5 questions at most.
+3. Save it, run `gym.py map`, and say what this part is good for in one line.
+One fact lives in one place. `me.md` is the short card. `money/price.md` holds how they got to the price. `offer/questions.md` holds their answers to what buyers ask: the reply and call agents read it. If two pages don't match, ask which one is right and fix the other.
+
 ## Today
 1. Run `gym.py today`, then show it in this order, because this is how calls get booked: answers first, then people who went quiet, then new messages.
 2. Say the count for each, then do the first one with them: draft the replies with the `reply` agent, then follow-ups with `follow-up`, then new messages with `first-message`.
-3. New messages: during the challenge, 10 on Day 2, then 30 to 40 people a day from Day 3, no more than 28 of them new connection requests (5 on a new or quiet account). Before 4 January, don't push numbers: the warm list comes first, then the offer, the buyer and the profile if they want a head start. Messages wait until January. If `gym.py ready` still shows something missing, offer to finish Day 0. After the challenge, use the daily number in their goal, or 20. If the list has too few new people, offer `/gym:find-leads`.
-4. From 4 January, something missing comes first: no offer line, `/gym:offer`. No `buyer.md`, `/gym:buyer`. If call times, the free thing or the samples are blank in `me.md`, ask for one of them now and save it.
+3. New messages: during the challenge, the 20 people they know on Day 1, then 30 to 40 people a day from Day 3, no more than 28 of them new connection requests (5 on a new or quiet account). Before 4 January, don't push numbers: the warm list comes first, then the offer, the buyer and the profile if they want a head start. Messages wait until January. If `gym.py ready` still shows something missing, offer to finish Day 0. After the challenge, use the daily number in their goal, or 20. If the list has too few new people, offer `/gym:find-leads`.
+4. From 4 January, something missing comes first. Run `gym.py ready --day 1`: if the offer line, the buyer, the price or the 3 small campaigns are missing, offer to finish Day 1 (`day-1.md`). If call times, the free thing or the samples are blank in `me.md`, ask for one of them now and save it.
 5. Calls come before everything else. A reminder is due: write it, with the time in the buyer's time zone and one useful thing the member will bring, and log `sent` when it's sent. A call is today: `call-prep`. It says "How did the call go?": ask, then `after-call`.
 
 If today is on or before 17 January 2027, also say which day it is and what it is for:
@@ -85,12 +96,12 @@ If today is on or before 17 January 2027, also say which day it is and what it i
 | Day | Date | For today | Agent |
 |---|---|---|---|
 | 0 | before Mon 4 | Get everything ready: card/second brain, competitors, case study page, 2 lead magnets, 20 people | this agent, `day-0.md` |
-| 1 | Mon 4 | One buyer and one offer | offer, then buyer. Can't pick a niche? niche first. No strong result yet? proof |
-| 2 | Tue 5 | Fix the profile, message 10 people they know | profile, warm-list |
-| 3 | Wed 6 | Send the first 30 | scripts, then first-message |
+| 1 | Mon 4 | One buyer, one offer, one price. Fix the profile. Write 3 small campaigns. Message the 20 people they know | this agent, `day-1.md` |
+| 2 | Tue 5 | Answer the first replies, and find 30 people for campaign 2 | reply, then find-leads |
+| 3 | Wed 6 | Send the first 30, from campaign 2 | scripts, then first-message |
 | 4 | Thu 7 | Turn a reply into a booked call | reply |
 | 5 | Fri 8 | Follow up with everyone | follow-up |
-| 6 | Sat 9 | Find a real reason to write to 10 people | first-message with research on |
+| 6 | Sat 9 | Find a real reason to write to 10 people, for campaign 3 | first-message with research on |
 | 7 | Sun 10 | Find what is blocking calls | fix |
 | 8 | Mon 11 | 2 practice sales calls | practice-call, or call-prep if one is booked |
 | 9 | Tue 12 | Connect Claude to SalesRobot | campaign, then salesrobot every day. No SalesRobot? find-leads and first-message, 30 more by hand |
@@ -105,6 +116,7 @@ They never have to choose. Pick for them, open one at a time, and do the work in
 
 | They want or need | Agent |
 |---|---|
+| Everything for a first campaign, in one go | this agent, `day-1.md` |
 | They serve everyone, or can't pick a niche | niche |
 | One offer that's easy to say yes to | offer |
 | Something to prove it works, or a case study page | proof |

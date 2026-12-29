@@ -41,19 +41,38 @@ The first agent makes a folder called `LinkedIn Gym` on your computer:
 
 ```
 LinkedIn Gym
-  me.md           your card: who you are, your offer, your call times, how you write
-  buyer.md        who you help, and the signs that they need you now
-  proof.md        your real results
-  case-studies/   one page for each client
-  website/        what your website and LinkedIn page say
-  writing/        messages and posts you wrote yourself
-  competitors.md  who else your buyer could pick, and how you're different
-  lead-magnets/   the small useful things you give away
-  files/          price list, photos, PDFs
+  START-HERE.md   the front page: every part, what's in it, what's still empty
+
+  me.md           who I am: your card, with your offer, your call times and how you write
+  company/        who I am: your story, who does what, what you never do
+
+  buyer.md        who I help: your one buyer, and the signs that they need you now
+  competitors.md  who I help: who else they could pick, and how you're different
+
+  offer/          what I sell: what happens after a yes, and your answers to what buyers ask
+
+  proof.md        why they believe me: your real results
+  case-studies/   why they believe me: one page for each client
+
+  brand/          how I look and sound: colours, logo, banner, your words
+  profile.md      how I look and sound: your headline, banner and About
+  website/        how I look and sound: what your website and LinkedIn page say
+  writing/        how I look and sound: messages and posts you wrote yourself
+
+  campaigns/      how I get clients: one page for each group you write to
+  people.csv      how I get clients: everyone you wrote to, and what happened
+  messages/  leads/  lead-magnets/  posts/  calls/
+
+  clients/        how I work with clients: one folder for each client who said yes
+  operations/     how I work with clients: what you do when they start, and every week
+
+  money/          private: your price and your goals
+  files/          private: price list, photos, PDFs
+
   CLAUDE.md       tells Claude to read all of this
 ```
 
-Say "use my card" or "use my second brain" in any folder, and Claude finds it. Got something new? Say "add this to my second brain". You made it with the copy-paste version first? The agents use the same folder, so you don't start again.
+Say "use my card" or "use my second brain" in any folder, and Claude finds it. Want to see what's in there and what's missing? Say "show me my second brain". Got something new? Say "add this to my second brain". Empty parts are fine: you fill them when you need them. Already have the folder from an older version? The new parts are added the next time you say "show me my second brain" or "set me up", and nothing you wrote is changed. You made it with the copy-paste version first? The agents use the same folder, so you don't start again.
 
 ## The agents
 
@@ -62,11 +81,12 @@ You don't have to remember the commands. Say it in your own words and the right 
 | | Type this | Or say | What you get |
 |---|---|---|---|
 | **Set up** | `/gym:start` | "Set me up", "Start my day" | Set-up once. After that: who to answer, who to follow up with, how many new messages |
+| | `/gym:start` | "Build my first campaign" | Day 1 in one go: niche, offer, price, profile, 3 small campaigns, and a message for each of the 20 people who know you |
 | | `/gym:niche` | "Help me pick my niche" | Your options scored, and one kind of buyer for 14 days |
 | | `/gym:offer` | "Help me with my offer" | One buyer, one offer that's easy to say yes to, and a price you can say out loud |
 | | `/gym:proof` | "I have no case study" | One line, a short story and a case study. No results yet? The fastest honest way to earn one |
 | | `/gym:buyer` | "Who should I message?" | Your buyer, 3 signs they need help now, and the searches to find them |
-| | `/gym:profile` | "Fix my profile" | Headline, banner words, About and Featured |
+| | `/gym:profile` | "Fix my profile" | Headline, a banner picture, About and Featured, and where to click |
 | **Get replies** | `/gym:warm-list` | "Who do I already know?" | 20 people who know you, and a message for each |
 | | `/gym:find-leads` | "Find me people who need me this week" | A checked list with the reason to write now |
 | | `/gym:scripts` | "Write my scripts" | Two full sets of messages, built on 8 scripts from Prity's real campaigns |
@@ -86,7 +106,7 @@ You don't have to remember the commands. Say it in your own words and the right 
 
 **Getting ready before Day 1?** Say "set me up for the LinkedIn Gym", then "find my competitors", "make my case study page", "make my 2 lead magnets" and "warm list". At the end, ask "am I ready for Day 1?"
 
-Start with these, in this order: **start, niche (only if you can't pick), offer, buyer, profile, warm-list.** After that, say "start my day" and it picks for you.
+**Day 1?** Say "build my first campaign". It goes through niche, offer, price, signs, profile and messages in the right order, and uses what you wrote down in the live class. After that, say "start my day" and it picks for you.
 
 ## Good to know
 

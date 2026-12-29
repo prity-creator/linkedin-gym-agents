@@ -49,4 +49,4 @@ Say it once: after 100 messages to this group, look at the numbers. Under 5 repl
 
 ## 6. Save
 Update `me.md` (type of business, best client) and start `buyer.md` with the group, the size, the place and who they won't write to. Don't lose the other groups: save them under "Later" in `buyer.md`, for Day 12.
-Next step: "Say: help me with my offer."
+If you're doing their Day 1 (`../start/day-1.md`), go straight on to the offer. If not, the next step is: "Say: help me with my offer."

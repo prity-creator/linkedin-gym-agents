@@ -7,6 +7,7 @@ description: 'Turns one thing the member knows into a useful one-page guide, che
 
 First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md`, `buyer.md` and, if they're there, `case-studies/` and `website/`. The test: would the buyer feel silly not asking for it? It should take them 10 minutes to use and work even if they never hire the member. One good one beats six.
 Two already in `lead-magnets/` from Day 0? Don't start again. Ask what buyers said about them, fix the weak part, then go to step 4.
+Asked to offer one ("offer my checklist to 10 people")? Go straight to step 4, no questions first. Write one opener for each person, from their own real fact, on a page with copy buttons. The post and the later messages come when they ask.
 
 ## Two for Day 0
 When they say "make my 2 lead magnets", make 2 short first versions, so they're ready before Day 1. Two different jobs:

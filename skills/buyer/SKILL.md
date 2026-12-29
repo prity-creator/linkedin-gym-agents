@@ -39,7 +39,7 @@ If you can search the web, run signal 2 yourself and find 3 real companies that 
 - Their problem, in their words:
 - What it costs them:
 - What they hate about the usual fix:
-- Never message:
+- Who I never message:
 
 ## Signals
 ### 1. <name>
@@ -48,7 +48,7 @@ Why now / Where to click / Search to paste / Fresh for / Example first line
 ### 3.
 ```
 Show 5 lines, not the whole file.
-Next step: `/gym:first-message` with the first 10 warm people.
+Doing their Day 1 (`../start/day-1.md`)? Go on to the profile. If not: "Want me to turn these 3 signs into 3 small campaigns? Say: build my first campaign."
 
 ## A second buyer (Day 12)
 Only when the first one is running. Ask which message got the most replies. Keep its shape. Change the buyer, the problem and the signal. Say which lines in the old message wouldn't be true for the new buyer. Add it to `buyer.md` under `# My second buyer`.

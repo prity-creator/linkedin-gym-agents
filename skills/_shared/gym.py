@@ -3,7 +3,9 @@
 
   gym.py init                                    make the card/second brain folder and the people list
   gym.py where                                   say which folder is used
-  gym.py ready                                   what is done for Day 0, and what is still missing
+  gym.py ready                                   what is done for Day 0, and what is still missing (--day 1 for Day 1)
+  gym.py map                                     write START-HERE.md: every part of the folder, what's in it, what's empty
+  gym.py client "Acme"                           a folder for a client who said yes, --past for one from before
   gym.py add --name "Ana Diaz" --company Acme --role Founder --signal "hiring an editor" --how invite
   gym.py add --file leads/2027-01-06.csv         add many people (.csv or a messages .json), skips anyone already there
   gym.py log "Ana Diaz" sent                     sent, accepted, replied, answered, yes, booked, called, won, no, stop
@@ -26,12 +28,14 @@ Add --date YYYY-MM-DD to act as if it were another day.
 """
 import argparse
 import csv
+import hashlib
 import html
 import json
 import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
@@ -43,6 +47,7 @@ CALLED = {1: 3, 2: 5}  # after a call: the first message on day 2, then day 5 an
 NEXT_CALLED = {0: "answer their worry", 1: "something useful", 2: "an easy out"}
 NEXT = {1: "one question", 2: "something useful", 3: "an easy no", 4: "the last one"}
 HOW = ["invite", "dm", "inmail", "email", "whatsapp", "campaign", "other"]  # campaign: a sending tool does the follow-ups
+OLD_NOTES = {"ceaa6f0b12aa57755d00bb863ebcf9c1e64de352", "8b5b15462f06d40ab28dcef0427549b365671940"}  # CLAUDE.md from 1.4 and 1.5
 EVENTS = ["sent", "accepted", "replied", "answered", "yes", "booked", "called", "won", "no", "stop"]
 
 
@@ -114,6 +119,19 @@ def read_messages(path, d):
         fail(f"{p.name} isn't valid JSON: {e}")
 
 
+def plain(s):
+    """José and Jose are the same person."""
+    return " ".join("".join(c for c in unicodedata.normalize("NFKD", s or "") if not unicodedata.combining(c)).lower().split())
+
+
+KNOWN = re.compile(r"^(memory|gmail|e-?mail|whatsapp|phone|friend|(linkedin )?connections?)\b|^$", re.I)
+
+
+def known(rows):
+    """People who know the member. Strangers from a lead list don't count."""
+    return [r for r in rows if KNOWN.match(r["source"])]
+
+
 def link_key(u):
     u = re.sub(r"[?#].*$", "", u.strip().lower())
     return re.sub(r"^(https?://)?([a-z]{2,3}\.)?", "", u).rstrip("/")
@@ -122,17 +140,17 @@ def link_key(u):
 def same(a, b):
     if a["link"] and b["link"]:
         return link_key(a["link"]) == link_key(b["link"])
-    if a["name"].lower() != b["name"].lower():
+    if plain(a["name"]) != plain(b["name"]):
         return False
     # one row may not know the company yet: the same name is then the same person, so nobody gets two first messages
-    return a["company"].lower() == b["company"].lower() or not a["company"] or not b["company"]
+    return plain(a["company"]) == plain(b["company"]) or not a["company"] or not b["company"]
 
 
 def find(rows, name, company="", missing_ok=False):
-    n = name.strip().lower()
-    hits = [r for r in rows if r["name"].lower() == n] or [r for r in rows if n and n in r["name"].lower()]
+    n = plain(name)
+    hits = [r for r in rows if plain(r["name"]) == n] or [r for r in rows if n and n in plain(r["name"])]
     if company:
-        hits = [r for r in hits if company.lower() in r["company"].lower()]
+        hits = [r for r in hits if plain(company) in plain(r["company"])]
     if len(hits) == 1:
         return hits[0]
     if not hits and missing_ok:
@@ -153,15 +171,189 @@ def label(r):
     return ", ".join(x for x in [r["name"], r["role"], r["company"]] if x)
 
 
-def cmd_init(a, d, today):
-    for x in ("case-studies", "website", "writing", "files", "messages", "leads", "lead-magnets"):
+# Every part of the folder, in the order a business grows. (group, place, what it is for, what to say to fill it)
+PLACES = [
+    ("Who I am", "me.md", "my card: who I am, my offer, my call times, how I write", "set me up"),
+    ("Who I am", "company", "my story, who does what, what I never do", "help me fill my company folder"),
+    ("Who I help", "buyer.md", "my one buyer, and the signs that they need me now", "who should I message?"),
+    ("Who I help", "competitors.md", "who else they could pick, and how I'm different", "find my competitors"),
+    ("What I sell", "offer", "what happens after a yes, and my answers to what buyers ask", "help me with my offer"),
+    ("Why they believe me", "proof.md", "my real results, one line each", "help me find proof"),
+    ("Why they believe me", "case-studies", "a page for each client I helped", "make my case study page"),
+    ("How I look and sound", "brand", "my colours, my logo, words I use and words I don't", "help me fill my brand folder"),
+    ("How I look and sound", "profile.md", "my LinkedIn headline, banner and About", "fix my profile"),
+    ("How I look and sound", "website", "what my website and LinkedIn page say", "add my website to my second brain"),
+    ("How I look and sound", "writing", "messages and posts I wrote myself", "add this to my second brain"),
+    ("How I get clients", "campaigns", "one page for each group of people I write to", "build my first campaign"),
+    ("How I get clients", "people.csv", "everyone I wrote to, and what happened", "warm list"),
+    ("How I get clients", "messages", "messages waiting to be sent", "write messages for these people"),
+    ("How I get clients", "leads", "lists of people to write to", "find me leads"),
+    ("How I get clients", "lead-magnets", "the useful things I give away", "make my 2 lead magnets"),
+    ("How I get clients", "posts", "posts I wrote or planned", "write a post"),
+    ("How I get clients", "calls", "call plans, notes and proposals", "I have a call tomorrow"),
+    ("How I work with clients", "clients", "one folder for each client who said yes", "I won a client"),
+    ("How I work with clients", "operations", "what I do when a client starts, and every week", "help me fill my operations folder"),
+    ("Private", "money", "my price, how I got to it, and my goals", "help me with my price"),
+    ("Private", "files", "my price list, photos and PDFs", "add this to my second brain"),
+]
+START = {  # first pages for the new folders. A line with nothing after the : counts as empty.
+    "company/about.md": """# My company
+- How it started, in 2 lines:
+- What we do, in one line:
+- Who does what:
+- Where our clients are:
+- What we never do:
+""",
+    "offer/how-it-works.md": """# What happens after they say yes
+- Day 1:
+- Week 1, their first win:
+- Every week after that:
+- What I need from them:
+- How we stay in touch:
+""",
+    "offer/questions.md": """# What buyers ask, and what I say
+- How do you charge, and what's included?
+- What would the plan be for a business like mine?
+- Who does the work?
+- Do you have an example from a company like mine?
+- What do you promise?
+- Can I start small?
+""",
+    "brand/brand.md": """# How I look and sound
+- Main colour:
+- Second colour:
+- Font:
+- Logo file:
+- Words I use:
+- Words I never use:
+""",
+    "operations/new-client.md": """# When a client says yes
+- Before we start:
+- First call, what I ask:
+- What I set up:
+- First thing I hand over:
+- When I ask for a review:
+""",
+    "operations/every-week.md": """# Every week
+- What I do for each client:
+- What I send them:
+- What I check:
+- Tools I use, and what for:
+""",
+    "money/price.md": """# My price (private, never in a message)
+- What the problem costs them in a year:
+- One project, price:
+- Every month, price:
+- Small first step, price:
+- How I say it:
+""",
+    "money/goals.md": """# My goals (private)
+- Calls I want in these 14 days:
+- Clients I want this month:
+- What I want to earn a month:
+""",
+    "clients/_template/client.md": """# <Client>
+- What they do:
+- Who I talk to:
+- What they bought:
+- Started on:
+- The problem, in their words:
+- What was true before (numbers):
+- First win, and the date:
+- What changed so far:
+- What they said about it:
+- Can I use their name?
+""",
+}
+
+
+def rooms(d):
+    """Make every part of the folder that isn't there yet. Never write over a page they already have."""
+    for x in ("case-studies", "website", "writing", "files", "messages", "leads", "lead-magnets", "campaigns", "posts", "calls"):
         (d / x).mkdir(parents=True, exist_ok=True)
+    for name, text in START.items():
+        if not (d / name).exists():
+            (d / name).parent.mkdir(parents=True, exist_ok=True)
+            (d / name).write_text(text, encoding="utf-8")
     note = d / "CLAUDE.md"  # Claude reads this by itself whenever the folder is open
-    if not note.exists():
-        note.write_text((Path(__file__).parent / "second-brain.md").read_text(encoding="utf-8"), encoding="utf-8")
+    text = (Path(__file__).parent / "second-brain.md").read_text(encoding="utf-8")
+    if not note.exists() or hashlib.sha1(note.read_bytes().replace(b"\r\n", b"\n")).hexdigest() in OLD_NOTES:  # an older version nobody changed
+        note.write_text(text, encoding="utf-8")
     if not (d / "people.csv").exists():
         save(d, [])
+
+
+def cmd_init(a, d, today):
+    rooms(d)
+    cmd_map(a, d, today, quiet=True)
     print(f"Ready: {d}")
+
+
+def inside(d, name):
+    """What a part of the folder really holds: (is there anything, a few words about it)."""
+    p = d / name
+    if name == "people.csv":
+        n = len(load(d))
+        return n > 0, f"{n} people" if n != 1 else "1 person"
+    if name.endswith(".md"):
+        n = len(filled(d, name))
+        return n > 0, f"{n} line{'s' * (n != 1)}"
+    files = [f for f in p.rglob("*") if f.is_file() and not f.name.startswith(".") and "_template" not in f.parts] if there(p) else []
+    if name == "clients":
+        n = len({f.relative_to(p).parts[0] for f in files})
+        return n > 0, f"{n} client{'s' * (n != 1)}"
+    full = [f for f in files if f.suffix.lower() != ".md" or answers(f)]
+    return bool(full), f"{len(full)} file{'s' * (len(full) != 1)}" + (f", {len(files) - len(full)} still empty" if len(files) > len(full) else "")
+
+
+def answers(f):
+    """The lines someone filled in. A bare question from the first page doesn't count."""
+    bare = {x.strip().lstrip("- ").strip() for t in START.values() for x in t.splitlines()}
+    return [x for x in said(f.read_text(encoding="utf-8-sig", errors="replace")) if x not in bare]
+
+
+def cmd_map(a, d, today, quiet=False):
+    """START-HERE.md: the front door of the folder. Made again every time, so it's never out of date."""
+    if not quiet:
+        rooms(d)  # a folder from an older version gets the new parts, nothing else changes
+    out, empty, group = [], [], ""
+    for g, place, what, say in PLACES:
+        ok, note = inside(d, place)
+        if g != group:
+            out += ["", f"## {g}", "", "| Open | What is in it | Now |", "|---|---|---|"]
+            group = g
+        link = place if "." in place else place + "/"
+        out.append(f"| [{link}]({link}) | {what} | {note if ok else 'empty'} |")
+        if not ok:
+            empty.append((link, say))
+    full = len(PLACES) - len(empty)
+    lines = ["# Start here", "", f"This folder is my card/second brain. {full} of {len(PLACES)} parts have something in them. Checked on {today}.",
+             "", "This page writes itself, so don't type here. To make it new, say: show me my second brain."] + out
+    if empty:
+        lines += ["", "## Still empty", "", "Empty is fine. Fill one when you need it.", ""] + [f"- **{x}** Say: \"{say}\"" for x, say in empty]
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "START-HERE.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if not quiet:
+        print(f"{full} of {len(PLACES)} parts have something in them.")
+        for g, place, what, say in PLACES:
+            ok, note = inside(d, place)
+            print(f"{'FULL ' if ok else 'EMPTY'}  {place} ({note if ok else 'say: ' + say})")
+        print(d / "START-HERE.md")
+
+
+def cmd_client(a, d, today):
+    name = re.sub(r"[^\w-]+", "-", unicodedata.normalize("NFC", a.name).strip().lower()).strip("-_")
+    if not name:
+        fail("Give the client a name.")
+    name = next((x.name for x in (d / "clients").glob("*") if plain(x.name) == plain(name)), name) if there(d / "clients") else name
+    f = d / "clients" / name / "client.md"
+    if f.exists():
+        print(f"Already there: {f}")
+        return
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(START["clients/_template/client.md"].replace("<Client>", a.name.strip()).replace("- Started on:", "- Started on:" if a.past else f"- Started on: {today}"), encoding="utf-8")
+    cmd_map(a, d, today, quiet=True)
+    print(f)
 
 
 def cmd_where(a, d, today):
@@ -179,8 +371,57 @@ def said(text):
     return [x for x in lines if x and x[0] not in "#`|" and not x.endswith(":") and not re.search(r":\s*(<.*>|\(empty.*\)|later|skip)\.?$", x, re.I)]
 
 
+def value(d, name, label):
+    """What stands after a label in a page, or nothing."""
+    p = d / name
+    text = p.read_text(encoding="utf-8-sig", errors="replace") if there(p) else ""
+    # "Who:" must not find "Who I never message:", but "My price (private):" is still the price
+    hit = re.search(rf"^[-* ]*(?:\*\*)?(?:my )?{re.escape(label)}(?: *[(,][^:\n]*)?(?:\*\*)? *:(?:\*\*)?[ \t]*(.+)$", text, re.M | re.I)
+    return hit[1].strip() if hit and said("x: " + hit[1]) else ""
+
+
+def signs(text):
+    """How many signs are written down, whether they are ###, ## or 1. 2. 3."""
+    full = lambda parts: sum(1 for x in parts if len(said(x.partition("\n")[2])) >= 2 or len(x.split()) > 12)
+    after = re.split(r"^.*\bsigns?\b.*$", text, maxsplit=1, flags=re.M | re.I)[1:]
+    listed = re.findall(r"^\s*(?:[-*] )?(?:\*\*)?\d[.)]\s*(.+)$", after[0], re.M) if after else []
+    return max(full(re.split(r"^### +", text, flags=re.M)[1:]), full(re.split(r"^## +", after[0], flags=re.M)[1:]) if after else 0,
+               sum(1 for x in listed if len(x.split()) >= 3 and said("x: " + x)))
+
+
+def first_day(d):
+    """Day 1: from a buyer to 20 messages sent."""
+    buyer = there(d / "buyer.md") and (d / "buyer.md").read_text(encoding="utf-8-sig", errors="replace") or ""
+    found = signs(buyer)
+    camps = [f.stem for f in sorted((d / "campaigns").glob("*.md")) if len(said(f.read_text(encoding="utf-8-sig", errors="replace"))) >= 5] if there(d / "campaigns") else []
+    mine = known(load(d))
+    ready = set()
+    for f in (d / "messages").glob("*.json") if there(d / "messages") else []:
+        try:
+            ready |= {plain(m.get("name", "")) for m in json.loads(f.read_text(encoding="utf-8-sig")) if m.get("message") and m.get("kind") == "warm"}
+        except (ValueError, AttributeError):
+            continue
+    sent = sum(1 for r in mine if r["first_sent"])
+    want = min(20, len(mine)) or 20
+    price = (value(d, "me.md", "Price") or value(d, "money/price.md", "One project") or value(d, "money/price.md", "Every month"),
+             value(d, "me.md", "How I say the price") or value(d, "money/price.md", "How I say it"))
+    # an older page may just say it in a sentence, without "Who:"
+    who = value(d, "buyer.md", "Who") or value(d, "buyer.md", "Buyer") or next(
+        (x for x in filled(d, "buyer.md")[:3] if ":" not in x[:40] and not re.match(r"\d[.)]", x)), "")
+    return [("One buyer", bool(who), who[:70] or "not chosen yet", "help me pick my niche"),
+            ("One offer line", bool(value(d, "me.md", "Offer line")), value(d, "me.md", "Offer line")[:90] or "not written yet", "help me with my offer"),
+            ("A price you can say", all(price), "saved, private" if all(price) else "no price yet" if not price[0] else "the sentence is missing", "help me with my price"),
+            ("3 signs that they need you now", found >= 3, f"{found} saved", "who should I message?"),
+            ("Your profile", len(filled(d, "profile.md")) >= 3, "saved" if filled(d, "profile.md") else "not done yet", "fix my profile"),
+            ("3 small campaigns", len(camps) >= 3, ", ".join(camps) or "none yet", "build my first campaign"),
+            ("A message for each of your 20 people", len(ready) >= want or sent >= want, f"{max(len(ready), sent)} of {want} written", "write to my 20 people"),
+            ("Sent", sent >= want, f"{sent} of {want} sent", "I sent these")]
+
+
 def cmd_ready(a, d, today):
-    """Day 0 in one look. It counts what is really in the folder, not what was planned."""
+    """Day 0 or Day 1 in one look. It counts what is really in the folder, not what was planned."""
+    if a.day == 1:
+        return show(first_day(d), "Your first campaign is out. Tomorrow, say: start my day.")
     me = filled(d, "me.md")
     rivals = d / "competitors.md"
     parts = re.split(r"^#{1,2} +", rivals.read_text(encoding="utf-8-sig", errors="replace"), flags=re.M)[1:] if there(rivals) else []
@@ -195,18 +436,22 @@ def cmd_ready(a, d, today):
 
     (page, page_web), (gifts, gifts_web) = pages("case-studies"), pages("lead-magnets")
     web = lambda x: f". Not a PDF yet: {', '.join(x)}" if x else ""
-    known = [r for r in load(d) if not r["source"].startswith("http")]  # strangers from a lead list don't count
-    people = sum(1 for r in known if r["signal"])
-    blank = f", {len(known) - people} more need a line on how you know them" if len(known) > people else ""
+    mine = known(load(d))
+    people = sum(1 for r in mine if r["signal"])
+    blank = f", {len(mine) - people} more need a line on how you know them" if len(mine) > people else ""
     steps = [("Card/second brain", len(me) >= 6, f"{len(me)} lines filled in", "set me up"),
              ("Competitors", len(names) >= 3, f"{len(names)} saved, 3 is enough", "find my competitors"),
              ("Case study page, or How I work page", bool(page), (", ".join(page) or "none yet") + web(page_web), "make my case study page"),
              ("2 lead magnets", len(gifts) >= 2, f"{len(gifts)} saved" + (f": {', '.join(gifts)}" if gifts else "") + web(gifts_web), "make my 2 lead magnets"),
              ("20 people who know you", people >= 20, f"{people} saved{blank}", "warm list")]
+    show(steps, "Ready for Day 1.")
+
+
+def show(steps, end):
     for name, ok, note, _ in steps:
         print(f"{'DONE   ' if ok else 'MISSING'}  {name} ({note})")
     todo = [s for s in steps if not s[1]]
-    print(f"{len(steps) - len(todo)} of {len(steps)} done. " + (f"Next, say: {todo[0][3]}" if todo else "Ready for Day 1."))
+    print(f"{len(steps) - len(todo)} of {len(steps)} done. " + (f"Next, say: {todo[0][3]}" if todo else end))
 
 
 def cmd_add(a, d, today):
@@ -236,8 +481,9 @@ def cmd_add(a, d, today):
             print(f"ALREADY CONTACTED, don't send a first message: {label(old)} ({why})" + (f". New reason to use in a follow-up: {r['signal']}" if r["signal"] else ""))
         elif old:
             known += 1
-            for c in COLS[:7]:  # not contacted yet, so the newest facts win
-                old[c] = r[c] or old[c]
+            for c in COLS[:7]:  # not contacted yet, so the newest facts win. Someone who knows them stays someone who knows them
+                if not (c == "source" and old[c] and KNOWN.match(old[c])):
+                    old[c] = r[c] or old[c]
         else:
             r["touches"] = "0"
             rows.append(r)
@@ -250,11 +496,17 @@ def cmd_add(a, d, today):
 def cmd_batch(a, d, today):
     """Mark everyone in a messages file as sent. Someone who already replied is marked answered."""
     _, items = read_messages(a.path, d)
-    skip = [x.strip().lower() for x in (a.skip or "").split(",") if x.strip()]
+    skip = [x.strip() for x in (a.skip or "").split(",") if x.strip()]
     rows, done, missing = load(d), 0, []
+    lost = [x for x in skip if not any(plain(x) in plain(m.get("name", "")) for m in items)]
+    if lost:
+        fail(f"Nothing saved. I didn't find {', '.join(lost)} in this file. Check the name after --skip and try again.")
     for m in items:
         probe = {"name": m.get("name", ""), "company": m.get("company", ""), "link": m.get("link", "")}
-        if any(x in probe["name"].lower() for x in skip):
+        if any(plain(x) in plain(probe["name"]) for x in skip):
+            continue
+        if not (m.get("message") or "").strip():
+            print(f"Skipped {probe['name'] or 'one row'}: there is no message for them yet.")
             continue
         r = next((x for x in rows if same(x, probe)), None)
         if not r:
@@ -265,6 +517,8 @@ def cmd_batch(a, d, today):
             print(f"Skipped {r['name']}: the invite is already out, and they haven't accepted yet.")
         elif r["last_sent"] == today.isoformat():
             print(f"Skipped {r['name']}: already saved today.")
+        elif m.get("kind") in ("first", "warm", "note") and r["first_sent"] and not (r["how"] == "invite" and r["accepted"] and r["touches"] == "0"):
+            print(f"Skipped {r['name']}: this first message was saved on {r['first_sent']}.")
         else:
             update(r, "answered" if r["replied"] else "sent", today)
             done += 1
@@ -419,16 +673,18 @@ CALL = re.compile(
     r"(hop|jump|get) on (a )?(\w+ )?(call|chat|zoom|teams|meet|meeting)|"
     r"(a|an|quick|short|brief|intro|discovery|zoom|schedule|book) (call|chat|zoom|demo|meeting)\b(?! (cent(er|re)|back|goes|went|from|came))|"
     r"(for|have|got|spare|quick|grab|free) (a )?(quick )?\d+[- ]?min(ute)?s?\b(?! (video|clip|recording|read|audit|review)))|"
-    r"\b\d+ ?min(ute)?s?( (this|next) week)?\s*\?", re.I)
+    r"\b\d+ ?min(ute)?s?( (this|next) week)?\s*\?|"
+    r"\b(tienes|tiene|tem|teria|auriez|hast du|haben sie) \d+ min|\b(una|uma) (video)?(llamada|chamada|ligação|reuni[oó]n|reunião)\b|\bagendar\b", re.I)
+OTHER = re.compile(r"[¿¡ñãõ]|\b(que|para|con|como|una|uma|por|los|las|você|vous|les|des|pour|und|nicht|ist)\b", re.I)  # not English
 LINK = re.compile(r"https?://|www\.|\b[a-z0-9-]+\.(com|io|co|ai|me|app|so|in|net|org)\b", re.I)
-PRICE = re.compile(r"[$€£₹]\s?\d|\b(rs\.?|inr|usd|eur|gbp)\s?\d|\b\d[\d,.]*\s?(usd|inr|eur|gbp|dollars|rupees|lakh|per month|a month)\b|"
+PRICE = re.compile(r"[$€£₹]\s?\d|\b(rs\.?|inr|usd|eur|gbp)\s?\d|\b\d[\d,.]*\s?(usd|inr|eur|gbp|dollars?|euros?|pounds?|rupees|lakhs?|aed|reais|per month|a month|al mes|por mes)\b|\d\s?[$€£₹]|"
                    r"\d\s?/-|\d\s?/\s?(month|mo|hour|hr|project|video|post)\b|\b\d[\d.]*k\b(?!\s+(\w+\s+)?(followers|views|people|employees|users|subscribers|downloads|students|members|customers|likes))", re.I)
 HYPE = ["unlock", "game-changer", "game changer", "revolutioni", "leverage", "seamless", "cutting-edge", "cutting edge",
         "supercharge", "delve", "synergy", "hope this finds you", "hope you're doing well", "hope you are doing well"]
 EMPTY = ["checking in", "following up on this", "just following up", "circling back", "touching base", "touch base", "bumping this"]
 YOU = re.compile(r"\b(you|your|yours|you're|you've|you'll|you'd)\b", re.I)
 ME = re.compile(r"\b(i|i'm|i've|i'll|i'd|me|my|we|we're|we've|we'll|our|us)\b", re.I)
-LIMITS = {"first": (25, 60), "warm": (8, 50), "note": (5, 45), "followup": (4, 50), "reply": (3, 70)}
+LIMITS = {"first": (25, 60), "warm": (8, 45), "note": (5, 45), "followup": (4, 50), "reply": (3, 70)}
 
 
 def problems(text, kind):
@@ -455,7 +711,7 @@ def problems(text, kind):
             out.append("has a link")
         if CALL.search(re.sub(r"(no rush on|instead of|no need for) a call|would you be open to a (short |quick )?(chat|conversation)\?", "", t, flags=re.I)):
             out.append("asks for a call or names a time too early")
-    if kind in ("first", "note") and len(ME.findall(t)) > 2 * len(YOU.findall(t)):
+    if kind in ("first", "note") and len(OTHER.findall(t)) < 3 and len(ME.findall(t)) > 2 * len(YOU.findall(t)):
         out.append("talks about you more than about them")
     if kind in ("first", "warm") and not re.search(r"\?[\"')\s]*$", t):
         out.append("doesn't end with a question")
@@ -480,13 +736,16 @@ def cmd_check(a, d, today):
         n, out = problems(text, kind)
         bad += bool(out)
         print(f"{'FIX' if out else 'OK '} {name} ({n} words)" + (": " + "; ".join(out) if out else ""))
-    seen = {}
+    ends, starts = {}, {}
     for name, text, _ in items:
-        k = " ".join(re.sub(r"[^\w\s]", "", text.lower()).split()[-8:])
-        seen.setdefault(k, []).append(name)
-    for v in seen.values():
-        if len(v) > 3:
-            print(f"NOTE {len(v)} messages end the same way. Change some so they don't read like a template.")
+        body = re.sub(r"^\W*(hey|hi|hello|hola|ol[aá])\s[^.,!\n]{1,40}[.,!]+\s*", "", text.strip(), flags=re.I)
+        words = re.sub(r"[^\w\s]", "", body.lower()).split()
+        ends.setdefault(" ".join(words[-8:]), []).append(name)
+        starts.setdefault(" ".join(words[:5]), []).append(name)
+    for how, seen in (("start", starts), ("end", ends)):
+        for v in seen.values():
+            if len(v) > 3:
+                print(f"NOTE {len(v)} messages {how} the same way. Change some so they don't read like a template: {', '.join(v)}")
     print(f"\n{len(items) - bad} of {len(items)} ready.")
 
 
@@ -574,8 +833,13 @@ def cmd_page(a, d, today):
     for m in items:
         _, out = problems(m.get("message", ""), m.get("kind") or "first")
         url, proof, after = web(m.get("link")), web(m.get("source")), m.get("after")
+        why = "How you know them" if m.get("kind") == "warm" else "Why now"
+        way = {"whatsapp": "Send on WhatsApp", "email": "Send by email", "dm": "Send on LinkedIn", "inmail": "Send as an InMail",
+               "invite": "Not connected yet: send the invite, and this after they accept" if m.get("kind") == "warm" else "Send an invite"}.get((m.get("how") or "").lower(), "")
+        url = "" if (m.get("how") or "").lower() in ("whatsapp", "email") else url
         cards.append(f'<article><h2>{e(m.get("name", ""))}</h2><p class="s">{e(", ".join(x for x in [m.get("role"), m.get("company")] if x))}</p>'
-                     + (f'<p class="s">Why now: {e(m["signal"])}' + (f' <a href="{proof}" target="_blank" rel="noopener">See it</a>' if proof else "") + "</p>" if m.get("signal") else "")
+                     + (f'<p class="s">{why}: {e(m["signal"])}' + (f' <a href="{proof}" target="_blank" rel="noopener">See it</a>' if proof else "") + "</p>" if m.get("signal") else "")
+                     + (f'<p class="s"><b>{way}</b></p>' if way else "")
                      + ('<p class="s">Connection note</p>' if m.get("kind") == "note" else "")
                      + f'<p class="m">{e(m.get("message", ""))}</p>'
                      + (f'<p class="s">Send this after they accept</p><p class="m">{e(after)}</p>' if after else "")
@@ -641,7 +905,12 @@ def main():
     new = lambda n: sub.add_parser(n, parents=[base])
     new("init")
     new("where")
-    new("ready")
+    p = new("ready")
+    p.add_argument("--day", type=int, choices=[0, 1], default=0)
+    new("map")
+    p = new("client")
+    p.add_argument("name")
+    p.add_argument("--past", action="store_true", help="someone you worked with before: leaves the start date empty")
     p = new("add")
     for x in COLS[:6] + ["notes", "file"]:
         p.add_argument("--" + x)
@@ -678,7 +947,11 @@ def main():
     p.add_argument("path")
     p.add_argument("--pdf", action="store_true")
     p.add_argument("--size", default="1080x1350")
-    a = ap.parse_args()
+    argv, front = sys.argv[1:], []
+    while argv and argv[0].split("=")[0] in ("--date", "--dir"):  # these also work before the command
+        k = 1 if "=" in argv[0] else 2
+        front, argv = front + argv[:k], argv[k:]
+    a = ap.parse_args(argv[:1] + front + argv[1:])
     today = day(a.date) if a.date else date.today()
     if not today:
         fail("Write --date as YYYY-MM-DD.")

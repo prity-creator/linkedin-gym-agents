@@ -38,6 +38,7 @@ What people pay me for:
 My offer line: (empty until I use the Offer agent)
 What they get, the first win and the bonuses: (empty until then)
 My price (private, never in a message):
+How I say the price: (empty until I use the Offer agent)
 My best real result:
 My small free thing:
 My 2 lead magnets (title and file): (empty until I make them)
@@ -50,6 +51,15 @@ A folder called case-studies: one page for each client I told you about: the pro
 A folder called website: what my website and my LinkedIn page say, in short.
 A folder called writing: my messages and posts, exactly as I wrote them.
 A folder called files: copies of the files I gave you.
+More folders, one for each part of my business. Put one short page in each, with labels and nothing after them, so I can fill them in later. Don't ask me about them today:
+- company: how it started, who does what, what I never do.
+- offer: what happens after a yes, and my answers to what buyers ask.
+- brand: my colours, my logo, words I use and words I don't.
+- campaigns: one page for each group of people I write to. Empty for now.
+- clients: one folder for each client who says yes, with a blank page to copy.
+- operations: what I do when a client starts, and every week.
+- money: private. My price, how I got to it, my goals.
+START-HERE.md: the front page. Every part of the folder, one line on what it's for, and if it's empty. Make it new each time something changes.
 Later I'll add competitors.md, warm-list.md and a folder called lead-magnets. Don't make them yet.
 CLAUDE.md: write this in it, word for word:
 
@@ -58,7 +68,7 @@ This folder is my card/second brain. When I say "use my card", "use my second br
 - Use only facts from this folder, facts I tell you, or a page you can link to. Never make up a fact, a number or a result.
 - Never say I tried, read or saw something unless I did. Tell me to do it first.
 - First messages: 25 to 60 words, about them, one easy question. No link, no call time, no price.
-- Never put my price in a message. No em dashes, no hype words, no "just checking in".
+- Never put my price, or anything from the money folder, in a message, a post or a page. No em dashes, no hype words, no "just checking in".
 - Write like my samples.
 - When you learn something new about me, save it in the right file and tell me in one line. Ask me before you delete anything. Never send anything for me.
 
@@ -159,6 +169,34 @@ Then write:
 4. What to put in Featured: one result, one useful free thing, one way to talk.
 
 Put each one in its own block so I can copy it. Then ask me which headline I'd say out loud, and save the final version in my folder as profile.md.
+```
+
+### My first campaign
+Day 1 in one go: your niche, your offer, your price, 3 small campaigns, and a message for each of your 20 people. About 2 hours.
+```
+Use my card/second brain. Help me build my first campaign today.
+
+First read my whole folder. Then ask me one thing: was I at the live class? If yes, I'll paste my niche line, my offer line and my price. Use those and only make them sharper.
+
+Then show me one page called My first draft, with (?) after every guess:
+1. My niche line: I work with [job title] at [kind of company, size, place] when [something just happened].
+2. My offer line: I help [one buyer] get [one result] without [the thing they hate].
+3. My first win: what I hand over in week one.
+4. My price: what the problem costs them in a year, and one sentence I can say: "It's [price] for [result], and we start with [first piece of paid work]."
+5. 3 signs that they need me now. If you can search the web, find 3 real companies for one of them, with links and dates.
+Ask what you got wrong. Fix it, then ask for the gaps, one at a time. Save it all in my folder: my card, buyer.md, offer and money.
+
+Then write 3 small campaigns and save each one as a page in my campaigns folder. A small campaign is one kind of person, one sign, one message and 20 to 30 people:
+1. People who know me: my 20 names from Day 0. It goes out today.
+2. My best sign about a company. It starts on Day 3.
+3. My best sign about a person. It starts on Day 6.
+On each page: who, the sign, why now, where to find them, what I offer first for free, the first message with blanks, the same message filled in for 2 people, what to send on day 3, 7, 14 and 21, and what to say when they say yes.
+
+Then stop and check my profile with me. If profile.md isn't in my folder, tell me to use the Profile agent first and come back. People open my profile right after they read a message.
+
+Then write to my 20 people, 5 at a time. Ask me for one real memory for each person. If I never spoke to someone, look at their company's website instead. Under 45 words each, friendly, one easy question, no pitch, no price, no link. Never pretend I remember something. Ask "Does this sound like you?" after each 5.
+
+At the end give me a table: name, message, where to send it. Tell me to send 10 now and 10 after a break. I send them myself. When I say "sent", write it down with today's date, and tell me when to follow up.
 ```
 
 ## Get replies

@@ -18,21 +18,29 @@ Everything is in one folder on their computer, called LinkedIn Gym. `me.md` is t
 
 | Where | What is in it |
 |---|---|
+| `START-HERE.md` | the front page: every part, what's in it, what's empty. `gym.py map` writes it, so never edit it by hand |
 | `me.md` | their card: who they are, their offer line, real results, price, call times, how they write |
+| `company/` | their story, who does what, what they never do |
 | `buyer.md` | their one buyer, that buyer's problem, the signals, where to look |
 | `proof.md`, `case-studies/` | their results, and one page for each client. The page they can send is the PDF in there |
 | `competitors.md` | who else their buyer could pick, and how the member is different |
+| `offer/` | what happens after a yes, and their answers to what buyers ask |
+| `campaigns/` | one page for each small campaign: who, the sign, the message, what happened |
+| `brand/` | colours, logo, banner, words they use and don't |
 | `website/`, `profile.md` | what their website and LinkedIn page say |
 | `writing/` | messages and posts they wrote themselves |
 | `files/` | price list, photos, logo, PDFs |
 | `people.csv` | everyone they contacted, and what happened |
 | `messages/`, `leads/` | messages waiting to be sent, and lists of people to contact |
 | `fixes.md`, `practice.md` | what they changed, their call scores |
+| `clients/` | one folder for each client who said yes |
+| `operations/`, `money/` | how they work with clients, and their price and goals. `money/` is private: never put it in a message, a post or a page |
 | `calls/`, `posts/`, `lead-magnets/`, `creative/` | call plans and proposals, posts, guides, mock-ups |
 | `CLAUDE.md` | tells Claude how to use this folder, even without these agents |
 
 When someone says "use my card" or "use my second brain", read `me.md`, then every file above that fits the job, before you answer. A case study, a line from their website or a message they wrote beats anything general.
 Some people made their folder with the copy-paste version of Start. The labels may be a little different. Keep their words, and add only what's missing.
+An empty part is fine. Never stop a job because one is empty, and never ask them to fill a part they don't need today. When you save something in a new place, run `gym.py map`.
 A `buyer.md` with no signs in it yet is only a start: treat it as missing, so the `buyer` agent still gets its turn.
 
 If `me.md` is missing, don't send them away. Ask only what you need for this job, save the answers to `me.md`, and carry on. At the end, tell them `/gym:start` finishes the set-up.

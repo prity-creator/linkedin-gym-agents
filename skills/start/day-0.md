@@ -20,7 +20,7 @@ After each step say what's done in one line, and how many are left. If they're t
 
 Something still missing on Monday? They can still start Day 1. Say what they'll miss: without competitors, the offer may sound like everyone else's. Without the page, they have nothing to send on Day 4.
 
-When all 5 are done, say: "You're ready for Day 1." Then one line on each thing and the day it's used: competitors on Day 1 and Day 3, the page on Day 4 and Day 8, the 20 people on Day 2, the lead magnets on Day 10 and any time someone says yes to them. Nothing gets sent on Day 0. Two things wait on purpose: the offer and the buyer are finished on the first live call, and SalesRobot is for Day 9. It's optional and its free trial is 14 days, so starting it today would waste it.
+When all 5 are done, say: "You're ready for Day 1." Then one line on each thing and the day it's used: competitors on Day 1 and Day 3, the page on Day 4 and Day 8, the 20 people on Day 1, the lead magnets on Day 10 and any time someone says yes to them. Nothing gets sent on Day 0. Two things wait on purpose: the offer and the buyer are finished on the first live call, and SalesRobot is for Day 9. It's optional and its free trial is 14 days, so starting it today would waste it.
 
 # Find my competitors
 
@@ -57,6 +57,7 @@ Checked on: <date>
 
 ## <Name>
 - Link:
+- Their headline and banner on LinkedIn, word for word:
 - Helps:
 - Promises:
 - Price:

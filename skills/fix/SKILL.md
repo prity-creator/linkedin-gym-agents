@@ -30,5 +30,5 @@ For each of the 5: is there a real fact, does it talk about the buyer, is the qu
 
 ## 4. Do it now
 Don't end with advice. Do the fix in this chat: the new headline, 10 rewritten messages, or two times for every open chat.
-Write in `fixes.md`: the date, the number before, the one change, and when to look again (3 days, or 50 more people).
+Write in `fixes.md`: the date, the number before, the one change, and when to look again (3 days, or 25 more people).
 End with what is already working. There is always something: say it with the number.

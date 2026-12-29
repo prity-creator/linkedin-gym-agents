@@ -5,7 +5,7 @@ description: 'Reads a reply from a buyer and writes the answer, including price 
 
 # Reply
 
-First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md` and `buyer.md`. Speed matters more than perfect words: give an answer they can send now.
+First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`, `me.md`, `buyer.md` and, if it's filled in, `offer/questions.md`: their own answers to what buyers ask. Speed matters more than perfect words: give an answer they can send now.
 
 ## 1. Read the whole chat
 Ask for the full chat if they only pasted the last line. A screenshot is fine. Look for: what the buyer asked, what they already told us, and how warm they are. Never ask the buyer something they already answered.
@@ -42,7 +42,7 @@ Match their length and tone. A 9-word reply gets a short answer. Use their words
 Give one answer, and a second only if there's a real choice to make. Then one line on why it works.
 
 ## 4. Offer two times
-Find where the buyer is, from the profile or the chat. If you can't tell, ask the member. If their call times or call length are blank in `me.md`, ask and save them. Use their real call length everywhere. Then run:
+Find where the buyer is, from the profile or the chat. If you can't tell, ask the member. If their call times or call length are blank in `me.md`, ask and save them. Use their real call length everywhere. If `me.md` has exact free times for the coming days ("Tuesday 12 January at 11"), offer the first two that are still free, in the buyer's time, and skip the helper. If not, run:
 `gym.py times --me <their zone> --them <buyer zone> --hours <call hours> --days <call days, like tue,wed,thu> --minutes <length>`
 Write hours like `14-22` or `10am-4pm`, and days in English.
 If Google Calendar is connected, look for free time first. If not, tell the member to check their own calendar before sending. Never send a booking link unless the buyer asks for one.
@@ -54,4 +54,5 @@ After they pick: send the invite, then a short message the day before with one u
 ## 5. Check and save
 Run `gym.py check --kind reply "<text>"`. If they aren't on the list yet, add `--add --company "<company>"`. Then log it: `replied` now, or `yes` if they want details, a price or a call (a price question counts as `yes`, even when you ask one question before offering times), `answered` once it's sent, `booked` when a time is agreed, `no` or `stop` if it ended.
 "Not now, try March": log `answered --next <date> --note "<their words>"`.
+Did this person come from a small campaign? Change the numbers under **What happened** on its page in `campaigns/`.
 Next step: the next open reply. If a call is booked, `/gym:call-prep`.
