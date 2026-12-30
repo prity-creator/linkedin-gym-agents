@@ -12,12 +12,12 @@ Say what you'll look for, where, how many and what it costs. For example: "I'll 
 
 ## 2. Pick the way
 Use the first one that works:
-1. **Treg**, if the `treg` tool or command is there. Search its catalog for the job in plain words (`treg catalog search "job postings"`), then look at the price and how often it finds something (`treg catalog get <id>`). Don't use a tool name from memory: the list changes.
+1. **Treg**, if the `treg` tool or command is there. Tell them "Treg is connected". It's also how you read LinkedIn: jobs, posts, people and profiles. Not there? Say so, and offer to connect it (the steps are in rules.md). Search its catalog for the job in plain words (`treg catalog search "job postings"`), then look at the price and how often it finds something (`treg catalog get <id>`). Don't use a tool name from memory: the list changes.
 2. **Apify**, if its connector is on. Search its store for the job, and pick one that is well rated, recently updated, and doesn't need a LinkedIn login or cookies.
 3. **Free web search** with the searches in the recipe.
-4. **By hand:** give them the exact link or search to open, and ask them to paste what they see.
+4. **By hand**, only if they said no to Treg: give them the link to open, and ask them to paste what they see.
 
-**Money:** say the price before every paid search, start with one small run of 5 to 10, and show what came back before you do more. Never go past the amount they agreed. If neither tool is there, use the free way. Offer to help connect one later, and never ask for a key in the chat.
+**Money:** say the price before every paid search, start with one small run of 5 to 10, and show what came back before you do more. Never go past the amount they agreed. If they say "skip" to connecting Treg, use the free way. Never ask for a key in the chat.
 
 A file they give you (Sales Navigator, Apify, anything) also works: clean it, then go on from step 3. A file isn't proof: check each fact on a real page before you use it. If you can't, write "not checked" in `source` and don't count it as a strong signal. The list then shows NOT CHECKED YET next to that person.
 
@@ -32,7 +32,7 @@ A file they give you (Sales Navigator, Apify, anything) also works: clean it, th
 Throw out what fails, and say how many. Half is normal.
 
 ## 4. Find the person
-The person who feels the problem or signs for it, from `buyer.md`. In a company under 50 people it's usually the founder. Look on the company's team page and in public search results. If you're not sure they still work there, write "check".
+The person who feels the problem or signs for it, from `buyer.md`. In a company under 50 people it's usually the founder. Look on the company's team page first. Not there? Ask Treg who works at that company with that job title, then read their LinkedIn profile: the right person, the right company, still there? Keep the link to the profile. If you're not sure they still work there, write "check".
 No name found? Keep the company in a short "find the person" list with the job title to look for. Don't put it in the leads file until there's a name.
 Email only if the member needs it, and only one you saw written down or one a paid finder marked as checked. Never guess an email.
 

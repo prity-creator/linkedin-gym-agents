@@ -33,7 +33,7 @@ Save it as buyer-2.md. Don't change buyer.md.
 
 ## Step 4. Find 10 people
 
-First look in leads. If I already have people like this, use them. If not, use the web, and Firecrawl if it's connected. Tell me first where you look and what it costs. Do 3 first and ask me if they fit. Then go to 10. Each one has a name, a fresh sign, a date and a link that you opened. Don't open LinkedIn with a tool. Keep them in their own group, so we can compare.
+First look in leads. If I already have people like this, use them. If not, use the web, Firecrawl for websites, and Treg for LinkedIn, if they're connected. Tell me first where you look and what it costs. Do 3 first and ask me if they fit. Then go to 10. Each one has a name, a fresh sign, a date and a link that you opened. Don't open LinkedIn yourself. Keep them in their own group, so we can compare.
 
 ## Step 5. Write 10 messages
 

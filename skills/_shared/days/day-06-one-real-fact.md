@@ -24,7 +24,7 @@ Take my 10 special people from the newest list in leads that has them. If they'r
 ## Step 2. Find one fact for each
 
 1. For each person, look in this order: their website and news page, their team page, their opening hours, their job posts, their reviews, a local newspaper, a podcast or a talk. If Firecrawl is connected, use it to read these pages. Tell me first about how many pages you'll read.
-2. Don't open LinkedIn with a tool. If the best fact could be in their posts, tell me what to look for, and I paste it.
+2. Their LinkedIn posts go through Treg. It reads somebody's last posts for less than 1 cent. Tell me the price first, and wait for my yes. Don't open LinkedIn yourself, and don't send me there to search by hand. Is Treg not connected? Ask me once: "Shall we connect Treg, or skip it?" The steps are here: https://docs.google.com/document/d/1uSFUZXQBFDWXpaTKXWk1sjTltjI5ERuHDd2E-B3v0mQ/view. If I say "skip", use the other places.
 3. Take only facts from the last 60 days. Write down the date and the link.
 4. If you find nothing after 5 pages, say "No fact yet". Don't fill the hole with something general.
 

@@ -115,7 +115,7 @@ You don't have to remember the commands. Say it in your own words and the right 
 - **Your answers stay in a folder on your computer:** `LinkedIn Gym`, usually in Documents. Claude reads them when you use an agent.
 - **It never asks for your LinkedIn password.** SalesRobot is optional. LinkedIn's rules don't allow automation tools, so using one is your choice and your risk.
 - **It doesn't make up facts or results.** If it can't find a real reason to write, it tells you.
-- **Finding leads is free with web search.** It can also use Treg or Apify if you have them. They can cost money, so it says the price first.
+- **Finding leads is free with web search.** To read LinkedIn, it uses Treg (treg.to). If Treg isn't connected, it shows you how. Most searches cost less than 1 cent, and it always says the price first. It can also use Apify if you have it.
 - **It can use the tools you connected to Claude:** your calendar for free call times, your mail and Drive to find people and files, Firecrawl to read websites. It writes drafts only, and never sends an email.
 - It works in the language you write in.
 

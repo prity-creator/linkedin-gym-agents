@@ -424,12 +424,14 @@ People who need you this week, each with the reason and a link.
 ```
 Use my card/second brain. Search the web. If you can't, tell me how to turn it on first. Find 10 people or companies that need me this week.
 
-First tell me what you'll look for, where and in which country. Wait for my yes.
+First check if you can use Treg (treg.to), and tell me: connected, or not connected. Treg reads LinkedIn for us: jobs, posts, people and profiles. Not connected? Help me connect it, one step at a time: an account on treg.to, then in Claude: Connectors, "Add custom connector", name Treg, address https://treg.to/mcp/, sign in, close Claude and open it again. If I say "skip", go on without it.
+
+Then tell me what you'll look for, where, in which country and what it costs. Most Treg searches cost less than 1 cent. Wait for my yes.
 
 For each one:
 - The sign that they need help now, with the date and the link where you saw it. Last 30 days only.
 - Why it matters to them.
-- The person to write to, and their role. Write CHECK if you're not sure they still work there.
+- The person to write to, their role and their LinkedIn profile. Look on the company's team page first, then ask Treg and read the profile. Write CHECK if you're not sure they still work there.
 - A score out of 100: fit 40, fresh 25, strong sign 25, easy to reach 10.
 
 Leave out anyone under 60, anyone who sells what I sell, and anything you can't prove with a link. If you only find 4 good ones, give me 4. Never guess an email.
