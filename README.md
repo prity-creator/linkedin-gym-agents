@@ -107,7 +107,7 @@ You don't have to remember the commands. Say it in your own words and the right 
 
 **Getting ready before Day 1?** Say "set me up for the LinkedIn Gym", then "find my competitors", "make my case study page", "make my 2 lead magnets" and "warm list". At the end, ask "am I ready for Day 1?"
 
-**In the 14 days?** Say "start Day 1", "start Day 2" and so on. Every day has one big prompt and one finished result. No agents? The same prompts are on the [gym website](https://linkedin-gym-kit.vercel.app/prompts.html), with a copy button, and in [skills/_shared/days](skills/_shared/days). On Day 1 there are two: "start Day 1" for your profile, and "write to my 20 people". After the 14 days, say "start my day" and it picks for you.
+**In the 14 days?** Say "start Day 1", "start Day 2" and so on. Every day has one big prompt and one finished result. No agents? The same prompts are on the [gym website](https://linkedin-gym-kit.vercel.app/prompts.html), with a copy button, and in [skills/_shared/days](skills/_shared/days). On Day 1 there are two: "start Day 1" for your profile, and "write to my 20 people". On Day 2 there are two as well: "start Day 2", and "write notes for my LinkedIn people" for the people you found yourself. After the 14 days, say "start my day" and it picks for you.
 
 ## Good to know
 

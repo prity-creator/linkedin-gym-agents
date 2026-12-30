@@ -17,7 +17,7 @@ Go from the top and stop at the first one that is weak:
 | What you see | What's wrong | The fix, done now |
 |---|---|---|
 | Few people messaged | The daily habit | One fixed hour, 10 at a time, messages written the night before |
-| Under 1 in 4 accept | The profile, or the wrong people | New headline with `profile`, or a warmer signal with `buyer` |
+| Under 1 in 5 accept (1 in 4 or more is good) | The profile, or the wrong people | New headline with `profile`, or a warmer signal with `buyer` |
 | They accept, under 1 in 10 reply | The first line or the signal | Rewrite 10 messages. Use the reason saved for each person, look one up, or ask. No fact, no message |
 | They reply, but don't want more | Pitching too soon, or the free thing is dull | One question about them first, and a better free thing |
 | They want more, no call | No time was offered | Two exact times to every warm chat today |

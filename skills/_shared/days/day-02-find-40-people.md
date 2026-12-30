@@ -12,6 +12,7 @@ A sign is something that just happened to a person or a company, so they need me
 4. Simple words and short lines, like a friendly text. No hype words, no long dashes, no "just checking in".
 5. You never send anything. I read it, I copy it, I send it. Never ask me for a password or a key.
 6. If the gym agents are installed, use Buyer and Find leads. If not, do it yourself with the steps below.
+7. Am I on my phone, or can't you open my folder? Don't stop, and don't send me to a computer. Ask me only for what's missing, one small question at a time. I can type, talk, or send a screenshot or a photo. Make a short card from my answers and use that. When a step says "save it" or "make a page", put the finished text here in the chat. At the end, give me one box called "Save this", so I can put it in my folder later.
 
 ## First, check my tools
 
@@ -54,7 +55,7 @@ Is there already a list from today in leads? Then skip this part.
 
 ## Step 3. Find the rest
 
-1. Now go to 40. Work in rounds of 10, and tell me after each round how many are good and how many you threw out.
+1. Ask me: "All 40 from me, or 20 from me and 20 from you on LinkedIn?" If I take 20 and 20, stop at 20. The other 20 come from the second prompt of Day 2, called "20 people from LinkedIn". Then go on. Work in rounds of 10, and tell me after each round how many are good and how many you threw out.
 2. Keep somebody only if all of this is true:
    - The sign is fresh. Use the days we agreed on.
    - I can open the link and see it.

@@ -46,7 +46,7 @@ Log every one with `gym.py log`. Put the booked calls in too, so the reminder co
 
 ## 5. Look after the campaign
 - Fewer than 2 days of people left: say it, and offer `find-leads`.
-- After 50 people: under 1 in 4 accept, or under 1 in 10 reply? Say the one thing to change, and offer `fix`.
+- After 50 people: under 1 in 5 accept, or under 1 in 10 reply? Say the one thing to change, and offer `fix`.
 - Over 28 invites on a day, or near 200 in 7 days: say it, and ask to lower the number. New accounts: 5 a day.
 - A warning from LinkedIn: ask to pause everything that day.
 Finish with one line: what changed since yesterday. If nothing did, say that.

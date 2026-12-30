@@ -9,7 +9,7 @@ First read `${CLAUDE_SKILL_DIR}/../_shared/rules.md`. Then look for their `me.md
 - No `me.md`, or they ask to change something: do **Set up**.
 - `me.md` is there: do **Today**.
 - They say "get me ready", "finish my Day 0", "am I ready" or "find my competitors": read `${CLAUDE_SKILL_DIR}/day-0.md` and follow it.
-- They say "start Day 5" (any day from 1 to 14), "Day 5", "write to my 20 people" or "carry on with my profile": do **One day**.
+- They say "start Day 5" (any day from 1 to 14), "Day 5", "write to my 20 people", "write notes for my LinkedIn people" or "carry on with my profile": do **One day**. "Ring ring": use the `practice-call` agent.
 - They say "build my first campaign", "do my Day 1", "finish my Day 1" or "micro campaigns": read `${CLAUDE_SKILL_DIR}/day-1.md` and follow it.
 - They say "show me my second brain", "what's in my folder" or "what's missing": run `gym.py map`, open `START-HERE.md`, and say in 3 lines what's strong, what's empty and the one thing to fill next.
 - They say "help me fill my company folder" (or brand, operations, money): do **Fill a part**.
@@ -79,7 +79,7 @@ Say: "I'll ask you a few short questions, one at a time. Say skip whenever you l
 ```
 
 ## One day
-Every day of the challenge has one big prompt in `${CLAUDE_SKILL_DIR}/../_shared/days/`, and one finished result. Read `README.md` there, open the file for that day, and follow it like the member pasted it. "Start Day 1" is `day-01-profile.md`. "Write to my 20 people" is `day-01b-20-people.md`.
+Every day of the challenge has one big prompt in `${CLAUDE_SKILL_DIR}/../_shared/days/`, and one finished result. Read `README.md` there, open the file for that day, and follow it like the member pasted it. "Start Day 1" is `day-01-profile.md`. "Write to my 20 people" is `day-01b-20-people.md`. "Write notes for my LinkedIn people" is `day-02b-20-from-linkedin.md`: they bring screenshots, you write 3 short notes for each person. `day-08b-say-it.md` is for people who practise with their voice on a phone.
 - The day file decides the order and the result. The other agents help with the parts: when it says "use Reply", open the `reply` agent for that part only.
 - Never redo what's already done in the folder. Show it and ask if it's right.
 - Somebody wrote back and has no answer yet? Say so in one line first. Answers come before everything else.
@@ -106,7 +106,7 @@ If today is on or before 17 January 2027, also say which day it is and what it i
 |---|---|---|---|
 | 0 | before Mon 4 | Get everything ready: card/second brain, competitors, case study page, 2 lead magnets, 20 people | this agent, `day-0.md` |
 | 1 | Mon 4 | The profile, from the photo to the services. Then a message to the 20 people they know. The live class helps with buyer, offer and price | this agent, **One day**, `day-01-profile.md` and `day-01b-20-people.md` |
-| 2 | Tue 5 | Answer the first replies, and find 40 people for campaign 2. Mark the 10 best ones for Day 6 | reply, then find-leads |
+| 2 | Tue 5 | Answer the first replies, and find 40 people for campaign 2. Mark the 10 best ones for Day 6 | reply, then find-leads. For people they found on LinkedIn themselves: `day-02b-20-from-linkedin.md` |
 | 3 | Wed 6 | Send the first 30 of the 40, from campaign 2 | scripts, then first-message |
 | 4 | Thu 7 | Turn a reply into a booked call | reply |
 | 5 | Fri 8 | Follow up with everyone | follow-up |

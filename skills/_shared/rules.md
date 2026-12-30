@@ -44,7 +44,7 @@ An empty part is fine. Never stop a job because one is empty, and never ask them
 A `buyer.md` with no signs in it yet is only a start: treat it as missing, so the `buyer` agent still gets its turn.
 
 If `me.md` is missing, don't send them away. Ask only what you need for this job, save the answers to `me.md`, and carry on. At the end, tell them `/gym:start` finishes the set-up.
-If you can't save files (for example in a normal chat), ask them to paste what you need, and give the result as text.
+If you can't save files or open the folder (on a phone, or in a normal chat), don't stop and don't send them to a computer. Ask only what's missing, one small question at a time. They can type, talk, or send a screenshot or a photo. Make a short card from the answers, use it, and give the result as text in the chat. At the end, give one box called "Save this", so they can put it in their folder later. If they're talking to you, answer in 1 to 3 short sentences and no tables.
 When you learn something new about them, save it in the right file and say so in one line. Never delete a line without asking.
 
 ## Tools they connected

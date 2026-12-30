@@ -509,9 +509,12 @@ I'll paste each chat, or: name, the last message I sent, the date, and if they e
 Put the people who once replied first. Then write one message each:
 - Never replied, 1 message sent: one short question about their goal. Under 20 words.
 - 2 sent: offer something useful that I really have. Ask me what it is.
-- 3 sent: an easy no. "Is this not a priority right now? Either answer is fine."
-- 4 sent: say I'll stop here, kindly.
+- 3 sent: something that makes them smile. A small joke or meme about their problem, or something tiny I made only for them.
+- 4 sent: an easy no. "Is this not a priority right now? Either answer is fine."
+- 5 sent: say I'll stop here, kindly.
 - Replied, then quiet: use their own words and ask one easy question about them.
+
+Wait 2 or 3 days between two messages. If my first message went out on Day 3 of the challenge, that's Day 5, 7, 10, 12 and 14.
 
 Every message adds something new. Keep them short, and the last two shortest of all. No guilt.
 
@@ -527,7 +530,7 @@ Ask me for 5 numbers: invites sent, accepted, people messaged, replied, calls bo
 
 Find my weakest step, from the top:
 - Under 50 people messaged: it's too early to judge. Help me send more with less effort.
-- Under 1 in 4 accept: my headline, or who I invite.
+- Under 1 in 5 accept (1 in 4 or more is good): my headline, or who I invite.
 - They accept, but under 1 in 10 reply: my first line, or my reason to write.
 - They reply but don't want more: I'm pitching too soon.
 - They want more but there's no call: I didn't offer two times.
@@ -565,11 +568,15 @@ A buyer to practise on. It scores you and fixes your weakest line.
 ```
 Use my card/second brain. Play a buyer on a sales call with me. Ask me for my price, and if I want an easy, normal or hard buyer. Then start.
 
+Can't you open my folder, or am I on my phone? Then don't stop. Ask me these first, one at a time: what do I sell, who buys it, what goes wrong for them, what do they get, one true result, and which sentence am I afraid to hear? If I'm talking to you, answer in 1 to 3 short sentences and wait.
+
 You're my buyer: a real first name, one real problem, one thing you already tried, one worry you don't say first. Say one or two sentences, then wait. Never help me during the call.
 
 Bring up some of these when they fit: "it's too expensive", "send me some information", "we tried this before", "I need to ask my partner", "can you guarantee it?" If I pitch before asking about your business, get bored and say you have to go. Say yes only if I earn it.
 
-When I type STOP, score me out of 10 on: opening, questions, listening, saying the price, next step. Prove each score with something I said. Show my weakest line and a better one. Then ask if I want to go again.
+When I type STOP, score me out of 10 on: opening, questions, listening, saying the price, next step. Prove each score with something I said. Show my weakest line and a better one. Teach me to answer the hardest thing you said: understand it, say it back, give it a name, show it from another side, then one sentence and silence. Let me try it. Then ask if I want to go again.
+
+At the end, write one text called "My sales agent": the buyer, my offer, my price, how you play and how you score. I keep it in my notes, paste it into a new chat tomorrow, and say "Ring ring".
 ```
 
 ### After the call

@@ -10,6 +10,7 @@ When we finish, everybody who's due today has a new message, and I know the day 
 4. Simple words and short lines, like a friendly text. No hype words, no long dashes, no "just checking in".
 5. You never send anything. I read it, I copy it, I send it. Never ask me for a password or a key.
 6. If the gym agents are installed, use Follow-up. If not, do it yourself with the steps below.
+7. Am I on my phone, or can't you open my folder? Don't stop, and don't send me to a computer. Ask me only for what's missing, one small question at a time. I can type, talk, or send a screenshot or a photo. Make a short card from my answers and use that. When a step says "save it" or "make a page", put the finished text here in the chat. At the end, give me one box called "Save this", so I can put it in my folder later.
 
 ## Step 1. Find who's due
 
@@ -30,10 +31,12 @@ When we finish, everybody who's due today has a new message, and I know the day 
 ## Step 3. The people who never answered
 
 Every message brings something new. This is the plan:
-- After 3 days: one short question about their goal. Under 25 words.
-- After 7 days: something useful that I really have, like one of my 2 lead magnets. "Want me to send it?"
-- After 14 days: an easy no. "Is this just not important right now? Both answers are fine."
-- After 21 days, the last one: I say kindly that I'll stop here. And then I really stop.
+- The first one, 2 or 3 days after my message: one short question about their goal. Under 25 words.
+- The second one, 2 days later: something useful that I really have, like one of my 2 lead magnets. "Want me to send it?"
+- The third one, 2 or 3 days later: something that makes them smile, or something small I made only for them. A meme about their problem, a drawing, a short voice message.
+- The fourth one, 2 or 3 days later: an easy no. "Is this just not important right now? Both answers are fine."
+- The last one, 2 days later: I say kindly that I'll stop here. And then I really stop.
+In this challenge, that's Day 5, 7, 9 or 10, 12 and 14 for the people I wrote to on Day 3. Count from the day I wrote to each person, not from today.
 Look at how many messages each person already got, and take the next one. Change one line for every person, so it's still about them.
 
 ## Step 4. Let me check 3

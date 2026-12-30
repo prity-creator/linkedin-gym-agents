@@ -10,18 +10,19 @@ When we finish, one thing is better, and the next 25 people get the new version.
 4. Simple words and short lines, like a friendly text. No hype words, no long dashes, no "just checking in".
 5. You never send anything. I read it, I copy it, I send it. Never ask me for a password or a key.
 6. If the gym agents are installed, use Fix. If not, do it yourself with the steps below.
+7. Am I on my phone, or can't you open my folder? Don't stop, and don't send me to a computer. Ask me only for what's missing, one small question at a time. I can type, talk, or send a screenshot or a photo. Make a short card from my answers and use that. When a step says "save it" or "make a page", put the finished text here in the chat. At the end, give me one box called "Save this", so I can put it in my folder later.
 
 ## Step 1. My 5 numbers
 
 1. Count them from people.csv: how many invites I sent, how many said yes to the invite, how many people could read my message, how many answered, and how many calls are booked.
-2. Show me the numbers and ask: "Is that right, or is somebody missing?" If the file is empty, ask me for the 5 numbers, one by one. They're on my tracker.
+2. Show me the numbers and ask: "Is that right, or is somebody missing?" If the file is empty, ask me for the 5 numbers, one by one, or let me send a screenshot of my tracker.
 3. Tell me what already works. Start with something good, and make it true.
 
 ## Step 2. Find the leak
 
 Think of a bucket with holes. We look for the biggest hole, from the top to the bottom:
 - I wrote to fewer than 50 people: it's too early to say. The fix is to send more, not to change the words.
-- Fewer than 1 in 4 say yes to my invite: it's my headline, my photo, or the people I pick.
+- Fewer than 1 in 5 say yes to my invite: it's my headline, my photo, or the people I pick. 1 in 5 is the least we want. 1 in 4 or more is good.
 - They say yes, but fewer than 1 in 10 answer: it's my first line, or my reason to write.
 - They answer, but they don't want more: I talk about me too early.
 - They want more, but there's no call: I didn't offer two times.

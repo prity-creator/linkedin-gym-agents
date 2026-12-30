@@ -10,6 +10,7 @@ When we finish, 10 messages are ready, and each one has one real fact with a lin
 4. Simple words and short lines, like a friendly text. No hype words, no long dashes, no "just checking in".
 5. You never send anything. I read it, I copy it, I send it. Never ask me for a password or a key.
 6. If the gym agents are installed, use First message. If not, do it yourself with the steps below.
+7. Am I on my phone, or can't you open my folder? Don't stop, and don't send me to a computer. Ask me only for what's missing, one small question at a time. I can type, talk, or send a screenshot or a photo. Make a short card from my answers and use that. When a step says "save it" or "make a page", put the finished text here in the chat. At the end, give me one box called "Save this", so I can put it in my folder later.
 
 ## What's a real fact?
 

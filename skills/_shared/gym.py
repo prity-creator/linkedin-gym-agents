@@ -41,11 +41,12 @@ from pathlib import Path
 
 COLS = ["name", "role", "company", "link", "signal", "source", "how", "first_sent", "last_sent", "touches",
         "accepted", "replied", "last_reply", "yes", "booked", "call_day", "called", "closed", "waiting_on", "next_touch", "notes"]
-GAPS = {1: 3, 2: 4, 3: 7, 4: 7}  # never replied: next message on day 3, 7, 14, then a last one on day 21
+GAPS = {1: 2, 2: 2, 3: 3, 4: 2, 5: 2}  # never replied. First message on Day 3 of the challenge: then Day 5, 7, 10, 12 and a last one on Day 14
 WARM = {1: 2, 2: 3, 3: 7, 4: 9}  # replied, then went quiet: day 2, 5, 12, then a last one on day 21
 CALLED = {1: 3, 2: 5}  # after a call: the first message on day 2, then day 5 and day 10
 NEXT_CALLED = {0: "answer their worry", 1: "something useful", 2: "an easy out"}
-NEXT = {1: "one question", 2: "something useful", 3: "an easy no", 4: "the last one"}
+NEXT = {1: "one question", 2: "something useful", 3: "something that makes them smile", 4: "an easy no", 5: "the last one"}
+NEXT_WARM = {1: "one question", 2: "something useful", 3: "an easy no", 4: "the last one"}
 HOW = ["invite", "dm", "inmail", "email", "whatsapp", "campaign", "other"]  # campaign: a sending tool does the follow-ups
 OLD_NOTES = {"ceaa6f0b12aa57755d00bb863ebcf9c1e64de352", "8b5b15462f06d40ab28dcef0427549b365671940"}  # CLAUDE.md from 1.4 and 1.5
 EVENTS = ["sent", "accepted", "replied", "answered", "yes", "booked", "called", "won", "no", "stop"]
@@ -613,7 +614,7 @@ def cmd_today(a, d, today):
                 print(f"- {label(r)}" + (f", call {r['call_day']}" if r["call_day"] else "") + (f" [{r['notes']}]" if r["notes"] else ""))
     for title, group, extra in [
         ("1. ANSWER THESE FIRST", ans, lambda r: "said yes, offer two times" if r["yes"] else "replied " + r["replied"]),
-        ("2. THEY TALKED TO YOU, THEN WENT QUIET", warm, lambda r: f"call on {r['called']}, next: {NEXT_CALLED.get(n(r), '')}" if r["called"] else f"your last message {r['last_sent']}, next: {NEXT.get(n(r), '')}"),
+        ("2. THEY TALKED TO YOU, THEN WENT QUIET", warm, lambda r: f"call on {r['called']}, next: {NEXT_CALLED.get(n(r), '')}" if r["called"] else f"your last message {r['last_sent']}, next: {NEXT_WARM.get(n(r), '')}"),
         ("3. FOLLOW UP", quiet, lambda r: f"last message {r['last_sent']}, next: {NEXT.get(n(r), '')}" if n(r) else "accepted, send your first message"),
         ("4. NEW, NOT CONTACTED YET", new, lambda r: r["signal"] + (", NOT CHECKED YET" if r["signal"] and not r["source"].startswith("http") and r["source"] != "memory" else "")),
         ("INVITE NOT ACCEPTED YET (try email or InMail, or wait)", stuck, lambda r: "sent " + r["first_sent"])]:

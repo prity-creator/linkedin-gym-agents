@@ -1,6 +1,6 @@
 ---
 name: follow-up
-description: 'Finds everyone who went quiet and writes the next message for each, always adding something new, for day 3, 7, 14 and a last one, plus messages that wake up old chats. Use when someone says "follow up", "they didn''t reply", "who went quiet", "what do I send next", "wake up my old chats", "they stopped answering", "they offered a time and vanished", or "last message".'
+description: 'Finds everyone who went quiet and writes the next message for each, always adding something new, every 2 or 3 days until a kind last one, plus messages that wake up old chats. Use when someone says "follow up", "they didn''t reply", "who went quiet", "what do I send next", "wake up my old chats", "they stopped answering", "they offered a time and vanished", or "last message".'
 ---
 
 # Follow-up
@@ -19,10 +19,13 @@ Never repeat the first message in other words. The helper counts how many messag
 
 | Messages sent | Kind | Shape | Words |
 |---|---|---|---|
-| 1 (about day 3) | One question | "Hi [name], is [their goal] still the plan for [the next real period]?" | under 20 |
-| 2 (day 7) | Something useful | "I put together [real useful thing] for [type of company] like yours. Want me to send it?" | 25 to 45 |
-| 3 (day 14) | An easy no | "I'm guessing [problem] isn't a priority right now? Either answer is fine." | under 25 |
-| 4 (day 21) | Last one | "I'll stop here. If [problem] comes back on the list, I'm one message away." | under 30 |
+| 1 (2 days later) | One question | "Hi [name], is [their goal] still the plan for [the next real period]?" | under 20 |
+| 2 (2 days after that) | Something useful | "I put together [real useful thing] for [type of company] like yours. Want me to send it?" | 25 to 45 |
+| 3 (3 days after that) | A smile | A small joke or meme about their problem, or something tiny you made only for them. It says: a real person is here | under 30 |
+| 4 (2 days after that) | An easy no | "I'm guessing [problem] isn't a priority right now? Either answer is fine." | under 25 |
+| 5 (2 days after that) | Last one | "I'll stop here. If [problem] comes back on the list, I'm one message away." | under 30 |
+
+In the 14-day challenge, someone who got the first message on Day 3 hears from us on Day 5, 7, 10, 12 and 14.
 
 **They replied, then went quiet** (day 2, 5, 12, then a last one). Read the chat first and pick up where it stopped:
 
@@ -44,7 +47,7 @@ Read why it stopped, then pick one:
 - **An easy way out:** "No rush on a call. Should I send a short outline here instead?"
 - **Our fault:** "You offered a time and I never locked it in. That's on me. Does [time] or [time] work?"
 - **They said "in March":** go back on that date and use their words.
-- **A meme or a joke:** only with someone who already said yes to something, and only if the member would send it to a client.
+- **A meme or a joke:** kind, about the problem and never about the person, and only if the member would send it to a client. `/gym:creative` makes it.
 
 ## 4. Check and hand over
 Keep them short, and the last two shortest of all. No guilt, no "I've written 3 times", no "just checking in".

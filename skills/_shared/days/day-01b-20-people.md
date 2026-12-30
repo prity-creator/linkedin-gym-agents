@@ -10,12 +10,15 @@ When we finish, 20 messages are written and sent. Not one of them sells anything
 4. Simple words and short lines, like a friendly text. Under 45 words. No pitch, no price, no link, no long dashes.
 5. You never send anything. I read it, I copy it, I send it. Never ask me for a password.
 6. If the gym agents are installed, use Warm list. If not, do it yourself with the steps below.
+7. Am I on my phone, or can't you open my folder? Don't stop, and don't send me to a computer. Ask me 3 small questions: what do I do, who do I help, and how do I talk to a friend? Then go on. When a step says "save it" or "make a page", put the finished text here in the chat.
 
 ## Step 1. My 20 people
 
 1. Look in people.csv for the 20 names from Day 0. Show them to me and ask: "Is somebody missing?"
 2. No list? Then ask me, one question at a time: Who paid you before? Who asked for something and then went quiet? Who did you work or study with? Who is connected with you, but you never really talked?
-3. Never fill the list with strangers. 12 real people are better than 20.
+3. I can also give you screenshots: their profile, or our old chat. Up to 10 at a time. Read the name, the job and the last thing we talked about, show me a small table, and ask: "Did I read that right?" If you see an old chat, use their own words in the message.
+4. No idea who to pick? Tell me these clicks: on LinkedIn, My Network, then Connections. I scroll down slowly, and I make a screenshot of everybody who could be my buyer, or who knows my buyers. And I open Messaging and look for people who wanted something in 2026, and then it went quiet.
+5. Never fill the list with strangers. 12 real people are better than 20.
 
 ## Step 2. Four kinds of people, four kinds of messages
 

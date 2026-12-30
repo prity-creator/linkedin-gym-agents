@@ -10,6 +10,7 @@ When we finish, 30 messages are ready on one page with copy buttons, and I send 
 4. Simple words and short lines, like a friendly text. No hype words, no long dashes, no "just checking in".
 5. You never send anything. I read it, I copy it, I send it. Never ask me for a password or a key.
 6. If the gym agents are installed, use Scripts and First message. If not, do it yourself with the steps below.
+7. Am I on my phone, or can't you open my folder? Don't stop, and don't send me to a computer. Ask me only for what's missing, one small question at a time. I can type, talk, or send a screenshot or a photo. Make a short card from my answers and use that. When a step says "save it" or "make a page", put the finished text here in the chat. At the end, give me one box called "Save this", so I can put it in my folder later.
 
 ## The message has 4 small parts
 
@@ -27,7 +28,7 @@ A bad example:
 "Hi Nuno, hope you're doing well! We're a leading web agency with 8 years of experience. Can we have a quick 30-minute call this week? Here's my calendar."
 It's bad because it's only about the sender, it could go to anybody, and it asks for 30 minutes from a stranger.
 
-The rules: 25 to 60 words. More "you" than "I". No link, no price, no call time, no calendar. No "I read your post" or "I tried your page" if I didn't do it. If I have to do it first, tell me.
+The rules: 25 to 50 words. More "you" than "I". No link, no price, no call time, no calendar. No "I read your post" or "I tried your page" if I didn't do it. If I have to do it first, tell me.
 
 ## Step 1. Pick 2 scripts
 
@@ -40,21 +41,29 @@ Look at my sign and at what I can offer. Pick 2 of these, tell me why in one lin
 
 15 people get the first script, and 15 get the second one. In a few days we see which one gets more answers.
 
-## Step 2. Write 3 and let me fix them
+## Step 2. First, look at my own 5
+
+1. Ask me: "Did you write 5 messages by hand?" I take a photo of my notebook, or I type them. If I didn't, ask me to write 1 now, in 3 minutes, and don't write it for me.
+2. Read them back to me, so I see that you read my handwriting right. If you can't read a word, ask.
+3. Give each message a score from 0 to 10 for 5 things: a true fact about them, the small problem, a new idea, an easy question, and whether it sounds like me. Tell me what's right, what's wrong, and which word would make them stop reading.
+4. Keep my best sentences. Make each message better, and show me the old one and the new one next to each other.
+5. Tell me in one line what I do well, and one thing I should do in every message from now on. Use that for all 30.
+
+## Step 3. Write 3 and let me fix them
 
 1. Use the friend prompt. First read the messages I wrote myself, in writing and on my card. Tell me in 2 lines how I talk to somebody I like. Then write as if a friend told me this news at lunch, and I text them on the way home. Then read it out loud and take out every word I'd never say at lunch.
 2. Write the first 3 messages like that. Under each one, put the link to the fact.
 3. Ask me: "Do they sound like you? Which word would you never say?" Change it, and remember it for all the others.
 4. Don't go on before I say yes.
 
-## Step 3. Write all 30
+## Step 4. Write all 30
 
 1. Write the other 27. Every message has one thing that only this person could get. If I can send it to their competitor and it still works, write it again.
 2. Don't start them all the same way. The last question can stay the same for everybody with the same script.
 3. If somebody has no real fact, don't pretend. Put them on a list called "Needs a fact" and take the next person.
 4. Check every message yourself: the number of words, one question ("Still looking?" may come before it), every word true, no link, no price. Fix it before I see it.
 
-## Step 4. Tell me how to send each one
+## Step 5. Tell me how to send each one
 
 Look in people.csv who I'm already connected to. Only if it's not in there, let me tick them on the list. Then write next to every person:
 - Connected: send the message now.
@@ -62,7 +71,7 @@ Look in people.csv who I'm already connected to. Only if it's not in there, let 
 - My account is new or quiet: only 5 invites a day. For the others, email, if their website shows one.
 Not more than 28 invites a day, and under 200 in 7 days, all together. If LinkedIn shows a warning, I stop for today.
 
-## Step 5. Make the page
+## Step 6. Make the page
 
 1. Make one page I can open in my browser: 30 people, the message, a copy button, the link to the fact, how to send it, and a box to tick when it's sent.
 2. Save the messages in messages and put them in people.csv as "ready".

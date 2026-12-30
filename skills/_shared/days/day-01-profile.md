@@ -14,6 +14,7 @@ When we finish, my profile is really updated on LinkedIn. Not a plan. Not a list
 8. Never ask for my LinkedIn password, and don't open my LinkedIn yourself. I do the clicks. You tell me where. If a button has a different name on my screen, tell me to pick the closest one.
 9. At the end of every part, show me where we are, like this: "Part 3 of 7 is done. Next: your button."
 10. Save every finished part in profile.md, with the date. If I stop and come back later, I'll say "Carry on with my profile". Then read profile.md and start at the first part that isn't done, or that says "later".
+11. Am I on my phone, or can't you open my folder? Don't stop, and don't send me to a computer. Ask me only for what's missing, one small question at a time. I can type, talk, or send a screenshot or a photo. Make a short card from my answers and use that. When a step says "save it" or "make a page", put the finished text here in the chat. If you can't make a picture there, give me the exact words and sizes, so I can make it in Canva. At the end, give me one box called "Save this", so I can put it in my folder later.
 
 ## First, read my folder
 
@@ -48,9 +49,10 @@ Then say which part costs me the most people today. We still go from top to bott
 
 The rule: it should look like the person who joins the call.
 
-1. Ask me for 1 to 3 normal pictures of me. A phone picture is perfect. Pick the best one and say why in one line. You want: my whole face, my eyes open and looking at the camera, soft light, nothing in front of my face, only me, and not older than 2 years.
+1. Ask me for 1 to 3 normal pictures of me. A phone picture is perfect. A picture of my whole body is fine too, because we can cut it to my head and shoulders. Pick the best one and say why in one line. You want: my whole face, my eyes open and looking at the camera, soft light, nothing in front of my face, only me, and not older than 2 years.
 2. If none of them works, tell me how to take one in 2 minutes. Stand in front of a window and look at the light. Phone at the height of my eyes, about 1.5 metres away. Press 2x on the camera, so my face doesn't look stretched. A plain wall behind me. A plain top with no logo. Think of a friend who makes me laugh. Take 10.
-3. Now write my photo prompt. Take the text between the lines below. Fill in the parts in [brackets] for my picture and my banner colour. Then tell me: "Open gemini.google.com, add your picture, paste this and press Enter."
+3. Ask me: "Do you want to change one more thing?" Only things I could really do myself in the morning: tidy hair, another top, a calm office behind me, a little make-up. If I say yes, write it as number 6 in the list "Change only", change the lines about the background, the clothes or the make-up so they fit, and never touch my face.
+4. Now write my photo prompt. Take the text between the lines below. Fill in the parts in [brackets] for my picture and my banner colour. Then tell me: "Open gemini.google.com, add your picture, paste this and press Enter."
 
 ---
 Edit the photo I added. Make it look like a friend with a good eye took it on a new iPhone, next to a big window. A real photo of me on a good day. Not a studio poster, and not an AI portrait.
@@ -71,14 +73,16 @@ Never do this: smooth or plastic skin, bigger eyes, a thinner face, whiter teeth
 Make one picture. Then tell me in one line what you changed.
 ---
 
-4. When I bring the new picture back, look at both pictures next to each other. Check 5 things: Is it still my face? Is the skin real? Is the background calm? Is the head inside the circle? Would a friend say "nice picture", and not "what app is that"? If one of these is a no, tell me, and give me one line to fix it:
+5. Tell me this before I start: "Every time you want a change, begin again. Open a new chat in Gemini, add your first photo, paste the whole prompt, and add the one change at the end. Don't keep changing the new picture, because then the face slowly becomes somebody else."
+6. When I bring the new picture back, look at both pictures next to each other. Check 5 things: Is it still my face? Is the skin real? Is the background calm? Is the head inside the circle? Would a friend say "nice picture", and not "what app is that"? If one of these is a no, tell me, and give me one line to fix it:
    - It doesn't look like me: "Go back to my first photo. Use my exact face. Change only the light and the background."
    - The skin is too smooth: "Bring back my real skin from the first photo, with pores and lines."
+   - It looks like AI: "Make it less perfect. A normal picture from an iPhone, a bit less sharp, real daylight. Don't change my face."
    - It looks like a studio: "Make it simpler. A normal wall, normal daylight, taken on a phone."
    - The head is too big or too small: "Show my head and my shoulders, with a bit of space above my hair."
    After 3 tries, take my first photo, cut it to a square and use that. A real photo beats a strange one.
-5. Save it as brand/photo.
-6. My clicks: Me, View profile, click my photo, Add photo or Edit, choose the file, Save photo. Then check in the same window that everybody can see it.
+7. Save it as brand/photo.
+8. My clicks: Me, View profile, click my photo, Add photo or Edit, choose the file, Save photo. Then check in the same window that everybody can see it.
 
 Wait until I say "done".
 
