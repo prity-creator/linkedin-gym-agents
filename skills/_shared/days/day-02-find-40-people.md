@@ -22,11 +22,11 @@ Is there already a list from today in leads? Then skip this part.
    - Firecrawl. It reads websites.
 2. Is Treg not connected? Then stop here and help me connect it, one small step at a time:
    - I make an account on treg.to. New accounts get a small free credit. I don't add any money.
-   - In Claude, I open Connectors and press "Add custom connector". Name: Treg. Address: https://treg.to/mcp/
+   - In Claude, I press Customize, then Connectors, then "Add custom connector". Name: Treg. Address: https://treg.to/mcp/
    - I sign in on Treg's own page, and I allow it.
    - I close Claude, open it again, start a new session in this folder, and paste this prompt one more time.
    The guide with pictures is here: https://docs.google.com/document/d/1uSFUZXQBFDWXpaTKXWk1sjTltjI5ERuHDd2E-B3v0mQ/view
-3. If I say "skip", go on without Treg. Use the free web search and Firecrawl, and put companies without a name on the "Needs a name" list.
+3. If I say "skip", go on without Treg. Use the free web search and Firecrawl, and put companies without a name on the "Needs a name" list. Leave the LinkedIn profile empty, and don't ask me for it.
 
 ## Step 1. Pick one sign
 
